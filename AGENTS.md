@@ -10,4 +10,14 @@
 - Identify bugs, security concerns, and privacy risks during development and review.
 - Commit and push updates to GitHub only after receiving the user's approval.
 
-For a release, update the HTML version metadata, `APP_VERSION`, `version.json`, and `CHANGELOG.md` together. Keep the existing app URL and storage keys available to users. After editing the inline script, regenerate its Content Security Policy hash as described in the README. Record which browser checks ran and which still need a physical device.
+## Release workflow
+
+Use the existing local Git repository and its configured Git authentication. Do not require a separate GitHub cloud integration.
+
+After the user approves an update:
+
+1. Run the functional tests. Record which checks ran and which still need a physical device.
+2. Update `CHANGELOG.md` and the application version in the HTML metadata, `APP_VERSION`, and `version.json`. Keep the existing app URL and storage keys. After editing the inline script, regenerate its Content Security Policy hash as described in the README. Rerun relevant tests if these release edits affect runtime behavior.
+3. Review the staged diff and commit only the approved changes.
+4. From the local terminal, push with `git push origin main`. Never force-push or publish unapproved changes.
+5. Verify that the push succeeded and that `git ls-remote origin refs/heads/main` reports the release commit.

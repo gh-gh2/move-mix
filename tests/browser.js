@@ -50,7 +50,9 @@ async function open(state,legacyKey){
   win.URL.createObjectURL=blob=>{const url=create(blob);downloadBlobs.set(url,blob);return url;};
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
-  assert(at('meta[name="move-mix-version"]').content==='1.26.0','Version meta');
+  const version=at('meta[name="move-mix-version"]').content;
+  assert(version==='1.31.2','Version meta');
+  assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
 function files(selector,file){
@@ -80,6 +82,7 @@ async function exportBackup(){
   return JSON.parse(await downloads.at(-1).blob.text());
 }
 const profile={type:'profile',pushups:23,situps:31,injuries:[{area:'leg',part:'knee'}]};
+async function finishHomeWarmup(){assert(at('#warmupDone')?.disabled,'Warm-up did not start disabled');win.advance(read().homeWarmup*60000);await wait(300);click('#warmupDone');}
 async function importPartner(data=profile){
   click('#scanQR');
   upload('.modal.open input[type="file"]',data);
@@ -171,6 +174,79 @@ async function run(){
       assert(substitute,'Substitution control');substitute.click();
       assert(read().current.id!=='pushups'&&read().current.group==='upper','Equipment substitution group');
     });
+    await test('One-sided sets extend the timer and cue a switch at halfway',async()=>{
+      await open(runningStage('RB',{current:{id:'hinge'},moveEnd:0,durations:{'100:hinge':60}}));
+      assert(read().moveLength===80,'A 60-second single-leg set must become 1:20');
+      win.advance(36000);
+      await wait(150);
+      assert(!at('#moveStatus').textContent.includes('Switch legs in'),'Countdown started more than three seconds early');
+      for(const seconds of [3,2,1]){
+        win.advance(1000);
+        await eventually(()=>at('#moveStatus').textContent==='Switch legs in '+seconds,'Missing switch countdown: '+seconds);
+        assert(at('#ringNumber').textContent===String(seconds),'Wrong switch timer number');
+      }
+      win.advance(1000);
+      await eventually(()=>at('#moveStatus').textContent==='Switch legs','Missing midpoint leg switch');
+      win.advance(40000);
+      await eventually(()=>at('#moveStatus').textContent.startsWith('Set complete'),'Set did not end at 1:20');
+
+      await open(runningStage('RB',{
+        mode:'home',current:{id:'dbrow'},gear:['Dumbbells'],moveEnd:0,sessionEnd:now+1200000
+      }));
+      assert(read().moveLength===47,'A 35-second single-arm set must round to 47 seconds');
+      win.advance(23500);
+      await eventually(()=>at('#moveStatus').textContent==='Switch arms','Missing midpoint arm switch');
+
+      await open(runningStage('RB',{current:{id:'calfraise'},moveEnd:0,preferences:{calfraise:1}}));
+      assert(read().moveLength===35&&at('#moveStatus').textContent==='Keep moving with good form','Two-leg variant received a longer timer');
+      await open(runningStage('RB',{current:{id:'lunge'},moveEnd:0}));
+      assert(read().moveLength===35,'Alternating lunges received a longer timer');
+    });
+    await test('Movement bank exclusions persist and guide automatic rotation',async()=>{
+      await open(runningStage('RB'));
+      click('#bankBtn');
+      const movementIds=[...doc.querySelectorAll('[data-rotation-id]')].map(input=>input.dataset.rotationId);
+      const excluded=movementIds.includes('pushups')?'pushups':movementIds[0];
+      assert(movementIds.length>1&&excluded,'Movement bank rotation controls');
+      set('[data-rotation-id="'+excluded+'"]',false);
+      assert(read().rotationExclusions.includes(excluded),'Rotation exclusion was not saved');
+      const manualChoice=doc.querySelector('.chooseMove[data-id="'+excluded+'"]');
+      assert(manualChoice,'Excluded movement disappeared from manual choices');manualChoice.click();
+      assert(read().current.id===excluded,'Excluded movement could not be selected manually');
+      click('#endWorkout');click('#progressBtn');
+      const saved=await exportBackup();
+      assert(saved.settings.rotationExclusions.includes(excluded),'Rotation preference was omitted from backup');
+      const included=movementIds.find(id=>id!==excluded);
+      await open({place:'RB',rotationExclusions:movementIds.filter(id=>id!==included)});
+      click('#startBtn');
+      assert(read().current.id===included,'Automatic selection ignored rotation exclusions');
+    });
+    await test('Group PT warm-up timing, resume and leader handoff',async()=>{
+      await open({place:'RB'});
+      click('#startBtn');
+      const {warmupEnd,sessionStarted}=read();
+      assert(read().stage==='warmup'&&warmupEnd-sessionStarted===270000,'PT warm-up must start at 4:30');
+      await open();
+      assert(read().warmupEnd===warmupEnd,'Reload restarted the warm-up');
+      const steps=[
+        ['Walking knee taps',30],['Jogging in place',30],
+        ['Side-to-side steps with arm circles',15],['Side-to-side steps with arm circles · Reverse direction',15],
+        ['Jump rope',30],['High knees',30],['Calf raises with body hugs',30],
+        ['Side-to-side neck rolls',30],['Jumping jacks',30],
+        ['Wrist rolls',10],['Left ankle rolls',10],['Right ankle rolls',10]
+      ];
+      for(const [movement,seconds] of steps){
+        await eventually(()=>at('#ptWarmupMovement').textContent===movement,'Missing warm-up step: '+movement);
+        win.advance(seconds*1000);
+      }
+      await eventually(()=>at('#ptWarmupMovement').textContent==='Warm-up complete','Warm-up did not finish');
+      assert(read().stage==='warmup','Workout started before the leader handoff');
+      click('#warmupDone');
+      assert(read().stage==='move'&&at('#activeMovement'),'Warm-up completion did not open the first movement');
+      await open({place:'SFH'});
+      click('#startBtn');click('#warmupDone');
+      assert(read().stage==='move'&&read().warmupEnd===0&&at('#activeMovement'),'PT warm-up shortcut did not open the first movement');
+    });
     await test('SFH four-lap runs, randomized focus slot and meeting timer',async()=>{
       const items=[];
       for(const n of [.05,.95]){
@@ -203,7 +279,7 @@ async function run(){
       }
       click('#clearPartner');
       await importPartner();
-      click('#startBtn');click('#startNow');
+      click('#startBtn');click('#warmupDone');
       assert(at('[data-partner-id]')&&!['full','lower','cardio'].includes(read().current.group),'Partner injury filter or separate fields');
       set('[data-log-id]',11);set('[data-partner-id]',19);
       pressNext('#moveDone');
@@ -240,7 +316,7 @@ async function run(){
     await test('Weight-room selection, logging, pause and resume',async()=>{
       await open({place:'WR',mode:'pt'});
       set('[data-wod="circuit"]',true);set('[data-wod="bike"]',true);
-      click('#startBtn');set('[data-log-id="air_squat"]',8);click('#weightNext');
+      click('#startBtn');click('#warmupDone');set('[data-log-id="air_squat"]',8);click('#weightNext');
       assert(read().weightIndex===1&&read().performanceLog[0].reps===8,'Weight-room logging');
       click('#weightPause');click('#startBtn');
       assert(at('#stage h2').textContent==='Bike Intervals'&&read().weightIndex===1,'Weight room restarted on resume');
@@ -249,19 +325,103 @@ async function run(){
     });
     await test('Home focus, selected gear, optional running, quiet and recovery',async()=>{
       await open({mode:'home',startCategory:'upper',homeMinutes:10,gear:['Dumbbells'],homeRun:'optional',quiet:true});
-      click('#startBtn');click('#startNow');
+      click('#startBtn');await finishHomeWarmup();click('#startNow');
       assert(read().current.group==='upper'&&!/Plyometrics/.test(read().current.kind),'Home focus or quiet filter');
       click('#bankBtn');assert(at('[data-id="dbrow"]')&&!at('[data-id="bandrow"]'),'Equipment choices');
       click('#closeModal');pressNext('#moveDone');click('#skipHomeRun');
       assert(read().round===1,'Optional run cannot be skipped');
       await open({mode:'home',startCategory:'lower',recovery:true,homeRun:'yes'});
-      click('#startBtn');click('#startNow');
+      click('#startBtn');await finishHomeWarmup();click('#startNow');
       assert(['bridge','hinge'].includes(read().current.id),'Recovery movement filter');
       pressNext('#moveDone');
       assert(at('#stage h2').textContent==='Recovery / No running','Recovery still required a run');
-      await open({mode:'home',homeRun:'no'});
-      click('#startBtn');click('#startNow');pressNext('#moveDone');
-      assert(!at('#runFeedback')&&at('#stage h2').textContent.includes('No running'),'Home no-run option');
+      await open({mode:'home',homeRun:'no',homeWarmup:10});
+      assert(at('#warmupSelect').value==='10','10-minute warm-up preference');click('#startBtn');await finishHomeWarmup();click('#startNow');pressNext('#moveDone');
+      assert(!at('#runFeedback')&&at('#stage h2').textContent==='Rest before next exercise'&&at('#runDone').textContent.includes('Next exercise'),'Home no-run rest and next-exercise flow');
+    });
+    await test('Home time goal waits for the deadline and can be extended',async()=>{
+      await open(runningStage('RB',{
+        mode:'home',homeRun:'no',homeMinutes:20,sessionEnd:now+1200000,hrChecked:true
+      }));
+      const originalSession=read().sessionStarted;
+      win.advance(read().sessionEnd-win.Date.now()-90000);
+      pressNext('#moveDone');
+      assert(read().stage==='run'&&!read().finisher,'Home finisher started before the time goal');
+      win.advance(read().sessionEnd-win.Date.now()+200);
+      await eventually(()=>at('#homeGoalExtend'),'Time goal did not appear during rest');
+      await open();
+      assert(at('#homeGoalExtend')&&read().stage==='homeGoal','Reload lost the time goal screen');
+      assert([...at('#homeExtraMinutes').options].map(x=>x.value).join(',')==='5,10,15,20,25,30','Extension options');
+      set('#homeExtraMinutes',15);
+      click('#homeGoalExtend');
+      assert(read().sessionStarted===originalSession&&read().homeMinutes===20,'Extension changed the session or saved workout length');
+      assert(Math.abs(read().sessionEnd-win.Date.now()-900000)<1000,'Extension must add 15 minutes from the choice');
+      click('#startNow');
+      win.advance(read().sessionEnd-win.Date.now()+200);
+      await eventually(()=>at('#homeGoalDone'),'Extended time goal did not reappear');
+      click('#homeGoalDone');
+      assert(read().stage==='done'&&read().calendar.length===1,'Finishing must save one workout');
+    });
+    await test('Home goal preserves the last set and offers a shorter, harder finisher',async()=>{
+      await open(runningStage('RB',{
+        mode:'home',recovery:true,homeRun:'no',current:{id:'deadbug'},moveEnd:0,homePeakLevel:2,
+        durations:{'100:deadbug':50},rotationExclusions:['bridge','hinge','snowangel'],
+        sessionEnd:now+1200000
+      }));
+      set('[data-log-id="deadbug"]',12);
+      win.advance(read().sessionEnd-win.Date.now()+200);
+      await eventually(()=>at('#homeGoalFinisher'),'Time goal did not appear during a set');
+      click('#homeGoalFinisher');click('#startNow');
+      assert(read().stage==='finisher'&&at('#activeMovement').textContent==='Extended-leg dead bugs','Finisher must use a harder available variation');
+      assert(read().moveLength===40&&at('#stage').textContent.includes('Focus on explosiveness'),'Finisher must be 10 seconds shorter and cue explosiveness');
+      assert(read().performanceLog.length===1&&read().performanceLog[0].reps===12,'Goal screen lost the last set');
+      set('[data-log-id="deadbug"]',18);
+      click('#moveDone');
+      assert(read().stage==='done','Home finisher did not finish the workout');
+      const refreshed=new Promise(resolve=>{frame.onload=resolve;});
+      win.location.reload();
+      await refreshed;
+      doc=frame.contentDocument;
+      assert(at('#stage').textContent.includes('18 reps'),'Finisher results disappeared after refresh');
+      click('#progressBtn');
+      assert(at('#progressContent').textContent.includes('18 reps'),'Finisher results are missing from Performance history');
+      click('#closeProgress');
+      click('#backToHome');
+      assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
+      assert(read().stage==='setup'&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
+      assert(at('#appVersion').textContent==='Move Mix v1.31.2','The version was missing after returning home');
+    });
+    await test('Failed finisher saves preserve results for backup and retry',async()=>{
+      await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
+      set('[data-log-id="pushups"]',17);
+      const write=win.Storage.prototype.setItem;
+      win.Storage.prototype.setItem=function(key,value){
+        if(key===keys[0])throw new win.DOMException('Synthetic storage failure','QuotaExceededError');
+        return write.call(this,key,value);
+      };
+      click('#moveDone');
+      assert(read().stage==='finisher'&&read().performanceLog.length===0,'The storage failure fixture did not block the save');
+      assert(at('#workoutSaveStatus')?.textContent==='Session not saved','The app claimed the failed save succeeded');
+      assert(at('#stage').textContent.includes('17 reps'),'Unsaved results disappeared from the summary');
+      assert(at('#updateBanner').hidden,'The app offered a reload with unsaved results');
+      click('#backupWorkout');
+      await eventually(()=>downloads.length,'No backup was downloaded for the failed save');
+      const saved=JSON.parse(await downloads.at(-1).blob.text());
+      assert(saved.performanceLog.length===1&&saved.performanceLog[0].reps===17&&saved.calendar.length===1,'Backup lost the unsaved finisher');
+      win.Storage.prototype.setItem=write;
+      click('#retryWorkoutSave');
+      assert(at('#workoutSaveStatus').textContent==='Session saved','Retry did not confirm the save');
+      await open();
+      assert(read().calendar.length===1&&read().performanceLog.length===1&&at('#stage').textContent.includes('17 reps'),'Retry lost or duplicated results after refresh');
+    });
+    await test('Ending a finisher saves entered results and restores the completed summary',async()=>{
+      await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
+      set('[data-log-id="pushups"]',21);
+      click('#endWorkout');
+      const saved=read();
+      assert(saved.performanceLog.length===1&&saved.performanceLog[0].reps===21,'End workout discarded the entered result');
+      await open({...saved,sessionLog:[]});
+      assert(at('#stage').textContent.includes('21 reps'),'Completed summary did not recover records from the performance log');
     });
     await test('Injury exclusion and safe run transition',async()=>{
       await open(runningStage('SFH',{stage:'run',injured:true,injuries:[{area:'leg',part:'ankle'}]}));
