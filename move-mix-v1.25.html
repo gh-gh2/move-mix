@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="1.25.0">
+<meta name="move-mix-version" content="1.26.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0dJeIa6zdbH8AsQfqR4YyqAFCIjf7p2CNewPYZJutEo='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#253527 0,#101913 55%);color:var(--ink);min-height:100vh}button,select{font:inherit}button{cursor:pointer;color:inherit}.shell{width:min(720px,100%);margin:auto;padding:20px 18px 38px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:14px;background:var(--lime);color:#182015;display:grid;place-items:center;font-size:23px;font-weight:950}.eyebrow{margin:0;color:var(--lime);font-size:11px;letter-spacing:.16em;font-weight:850;text-transform:uppercase}.brand h1{font-size:21px;line-height:1.05;margin:2px 0 0;letter-spacing:-.04em}.ghost{border:1px solid var(--line);background:#172219;border-radius:12px;padding:10px 12px;color:var(--muted);font-size:13px;font-weight:750}.hero{padding:24px;border:1px solid var(--line);background:linear-gradient(140deg,#263629,#18231b 68%);border-radius:26px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;border:1px solid #61734355;right:-42px;top:-70px;box-shadow:0 0 0 20px #7a944111,0 0 0 42px #7a94410a;pointer-events:none}.hero .tag{position:relative;z-index:1}.tag{font-size:11px;color:var(--lime);font-weight:850;letter-spacing:.11em;text-transform:uppercase}.hero h2{position:relative;z-index:1;font-size:clamp(28px,8vw,42px);line-height:1.05;letter-spacing:-.055em;margin:10px 0 8px;max-width:500px}.hero p{position:relative;z-index:1;color:var(--muted);line-height:1.5;margin:0;max-width:460px;font-size:14px}.setup{padding:17px 18px;margin-top:14px;background:#17221a;border:1px solid var(--line);border-radius:var(--radius)}.row-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}.row-title h3{font-size:14px;margin:0}.row-title span{font-size:11px;color:var(--muted)}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice{position:relative;text-align:left;padding:12px;border:1px solid var(--line);background:#202c23;border-radius:14px;min-height:66px}.choice.selected{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime);background:#283722}.choice strong{display:block;font-size:13px}.choice small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.3}.choice .check{position:absolute;right:10px;top:9px;color:var(--lime);font-weight:900}.run-row{display:flex;align-items:center;justify-content:space-between;gap:14px}.run-row p{font-size:12px;color:var(--muted);margin:0}.run-row select{color:var(--ink);background:#202c23;border:1px solid var(--line);border-radius:12px;padding:11px;min-width:126px}.start{width:100%;margin-top:14px;border:0;border-radius:15px;padding:15px;background:var(--lime);color:#162012;font-weight:900;font-size:15px;box-shadow:0 5px 0 #8ba43f}.start:active{transform:translateY(2px);box-shadow:0 3px 0 #8ba43f}.session{margin-top:14px}.progressline{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:750;margin:0 2px 8px}.progress{height:7px;background:#253329;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .25s}.card{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:21px;min-height:280px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{border:1px solid #506143;color:var(--lime);background:#273522;border-radius:99px;padding:6px 9px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:900}.card h2{font-size:clamp(26px,7vw,38px);letter-spacing:-.05em;line-height:1.05;margin:19px 0 9px}.dose{font-size:19px;font-weight:850;color:var(--lime);margin:0 0 10px}.desc{font-size:14px;line-height:1.55;color:var(--muted);margin:0}.swap{margin-top:13px;background:none;border:0;color:#d8e0cc;text-decoration:underline;text-decoration-color:#75826b;text-underline-offset:3px;padding:5px 0;font-size:12px}.actions{display:grid;gap:9px;margin-top:18px}.action{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:14px;font-weight:850;font-size:14px}.action.primary{background:var(--lime);color:#162012;border:0}.action.run{background:var(--orange);color:#24180f;border:0}.runicon{font-size:50px;line-height:1;margin:20px 0 7px}.runmeta{padding:12px 14px;background:#293228;border-radius:13px;color:var(--muted);font-size:12px;line-height:1.45;margin-top:16px}.ratings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:19px}.rate{padding:12px 5px;border-radius:13px;border:1px solid var(--line);background:#202c23;font-weight:850;font-size:13px}.rate.easy{color:var(--lime)}.rate.hard{color:var(--orange)}.rate small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:4px}.note{font-size:11px;color:var(--muted);line-height:1.45;margin:13px 2px 0}.history{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}.history span{padding:6px 8px;border:1px solid var(--line);background:#18231b;border-radius:99px;color:#d8e0d1;font-size:10px}.done{text-align:center;padding:28px 4px}.done .emoji{font-size:46px}.done h2{margin:12px 0 7px}.done p{color:var(--muted);line-height:1.5;margin:0}.done strong{color:var(--lime)}.bottom{margin-top:18px;text-align:center;font-size:10px;color:#92a08f;line-height:1.5}.modal{position:fixed;inset:0;background:#07100bd9;z-index:4;display:none;align-items:flex-end;justify-content:center;padding:14px}.modal.open{display:flex}.sheet{background:#1a261e;border:1px solid var(--line);border-radius:22px 22px 15px 15px;padding:20px;width:min(650px,100%);max-height:82vh;overflow:auto}.sheethead{position:sticky;top:-20px;background:#1a261e;display:flex;justify-content:space-between;align-items:center;padding:4px 0 13px}.sheethead h2{font-size:18px;margin:0}.close{border:1px solid var(--line);background:transparent;border-radius:10px;padding:7px 10px}.exercise-list{display:grid;gap:8px}.exercise{border:1px solid var(--line);border-radius:13px;padding:11px 12px}.exercise b{font-size:13px}.exercise small{display:block;color:var(--muted);line-height:1.4;margin-top:3px}.tiny{font-size:10px;color:var(--lime);text-transform:uppercase;letter-spacing:.06em;margin-left:7px}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px}.toggle-row p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.4}.switch{position:relative;flex:0 0 auto;width:50px;height:29px}.switch input{opacity:0;width:0;height:0}.slider{position:absolute;inset:0;border-radius:99px;background:#39463b;transition:.2s;cursor:pointer}.slider:before{content:"";position:absolute;width:21px;height:21px;left:4px;top:4px;border-radius:50%;background:#e9edde;transition:.2s}.switch input:checked+.slider{background:#728c3a}.switch input:checked+.slider:before{transform:translateX(21px);background:var(--lime)}
@@ -18,6 +21,7 @@
 <body>
 <div class="shell">
   <header class="topbar"><div class="brand"><div class="mark">↗</div><div><p class="eyebrow">Cadet PT · Move Mix</p><h1>Move. Run. Rotate.</h1></div></div><button class="ghost" id="resetBtn" type="button">Reset</button></header>
+  <p id="storageStatus" role="status" class="note" style="margin:0"></p>
   <section class="update-banner" id="updateBanner" hidden role="status"><strong>Move Mix update available</strong><p id="updateMessage">A newer version is ready. Your saved workouts and preferences will be retained.</p><div class="actions"><button type="button" class="action primary" id="updateNow">Update now</button><button type="button" class="action" id="updateLater">Later</button></div></section>
   <section class="hero"><span class="tag">Your workout, mixed up</span><h2>One move. One run. A fresh station.</h2><p>Get a movement matched to RB or SFH, rate only what needs changing, complete your run, and rotate to a different target area.</p></section>
   <section class="setup"><div class="run-row"><div><h3>My Progress</h3><p>Measurements, PFRA, records and backups · stored on this device</p></div><button class="ghost" id="progressBtn" type="button">Open →</button></div></section>
@@ -29,7 +33,7 @@
   <section class="setup" id="setup"><div class="row-title"><h3>Where are you working out?</h3><span>Filters available movements</span></div><div class="choices" id="locations"></div></section>
   <section class="setup" id="weightSetup" hidden><div class="row-title"><h3>Choose weight-room workouts</h3><span>Select one or more</span></div><p class="note">Equipment and space must be available. Use appropriate loads and follow your medical restrictions. No prescribed maximum lifts.</p><div id="weightChoices" class="exercise-list"></div></section>
   <section class="setup" id="outdoorSetup"><div class="toggle-row"><div><h3 style="font-size:14px;margin:0">Outdoor routes available today?</h3><p>Turn on the loop, straightaway, and hill options when weather permits.</p></div><label class="switch" aria-label="Outdoor routes available"><input id="outdoorToggle" type="checkbox"><span class="slider"></span></label></div></section>
-  <section class="setup" id="partnerSetup"><h3>Partner PT</h3><p class="note" id="partnerStatus">Individual workout</p><button class="action" id="profileQR">Generate private partner profile QR</button> <button class="action" id="scanQR">Scan / import partner QR</button> <button class="ghost" id="clearPartner">Disconnect</button></section><section class="setup" id="extraHome" hidden><h3>Home options</h3><label>Running <select id="homeRun"><option value="yes">Include</option><option value="optional">Optional</option><option value="no">No running</option></select></label><p><label><input type="checkbox" id="quiet"> Quiet workout</label> <label><input type="checkbox" id="recovery"> Recovery workout</label></p><div id="gearChoices"></div></section><section class="setup" id="runSetup"><div class="run-row" id="homeLengthRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Session length</h3><p>At-home workouts use a timed session.</p></div><select id="lengthSelect" aria-label="Workout session length"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="run-row" id="homeSpaceRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Running space</h3></div><select id="spaceSelect" aria-label="Running space"><option value="open">Open space</option><option value="track">Track available</option></select></div><div class="run-row" id="startAreaRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Where do you want to begin?</h3><p>Choose your first movement category.</p></div><select id="startCategory" aria-label="Starting workout category"><option value="all">Surprise me</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="core">Core</option><option value="full">Full body</option><option value="cardio">Plyometrics / cardio</option></select></div><button class="start" id="startBtn" type="button">Build my first station →</button></section>
+  <section class="setup" id="partnerSetup"><h3>Partner PT</h3><p class="note" id="partnerStatus">Individual workout</p><button class="action" id="profileQR">Generate private partner profile QR</button> <button class="action" id="scanQR">Scan / import partner QR</button> <button class="ghost" id="clearPartner">Disconnect</button></section><section class="setup" id="extraHome" hidden><h3>Home options</h3><label>Running <select id="homeRun"><option value="yes">Include</option><option value="optional">Optional</option><option value="no">No running</option></select></label><p><label><input type="checkbox" id="quiet"> Quiet workout</label> <label><input type="checkbox" id="recovery"> Recovery workout</label></p><div id="gearChoices"></div></section><section class="setup" id="runSetup"><div class="run-row" id="homeLengthRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Session length</h3><p>At-home workouts use a timed session.</p></div><select id="lengthSelect" aria-label="Workout session length"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="run-row" id="homeSpaceRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Running space</h3></div><select id="spaceSelect" aria-label="Running space"><option value="open">Open space</option><option value="track">Track available</option></select></div><div class="run-row" id="startAreaRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Where do you want to begin?</h3><p>Choose your first movement category.</p></div><select id="startCategory" aria-label="Starting workout category"><option value="all">Surprise me</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="core">Core</option><option value="full">Full body</option><option value="cardio">Plyometrics / cardio</option></select></div><button class="start" id="startBtn" type="button">Build my first station →</button><button id="cancelPaused" type="button" class="ghost" hidden>End saved workout</button></section>
   <section class="session" id="session" hidden><div class="progressline"><span id="roundLabel">ROUND 1 OF 6</span><span id="levelLabel">CHALLENGE 2 / 3</span></div><div class="progress"><span id="bar"></span></div><div id="stage"></div><div class="history" id="history"></div><button class="ghost" id="endWorkout" style="margin-top:16px">End workout</button></section>
   <p class="bottom">Your workout, measurement and PFRA records stay in this browser. They are not uploaded or shared. Exports and backups are saved only when you choose to download them.<br>Scale or stop any movement if you feel pain, dizziness, or unusual shortness of breath.</p>
 </div>
@@ -40,8 +44,8 @@
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '1.25.0';
-  const DATA_SCHEMA = 11;
+  const APP_VERSION = '1.26.0';
+  const DATA_SCHEMA = 12;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
   const places = [
@@ -123,23 +127,224 @@
   const defaultState = {weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,profile:'100',durations:{},moveEnd:0,moveLength:0,place:'RB',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,activityCount:0};
 
   const injuryParts={neck:[['all','Entire neck']],arm:[['all','Entire arm'],['wrist','Wrist'],['forearm','Forearm'],['elbow','Elbow'],['upperarm','Upper arm'],['shoulder','Shoulder']],back:[['all','Entire back'],['upperback','Upper back'],['lowerback','Lower back']],leg:[['all','Entire leg'],['hip','Hip'],['thigh','Thigh'],['knee','Knee'],['shin','Shin'],['ankle','Ankle'],['foot','Foot']]};
-  let state=load();let tick=null; let partner=null, partnerResults=[], unavailable=new Set();
+  let state, tick=null, partner=null, partnerResults=[], unavailable=new Set();
+  let configuredSettings = new Set();
+  let storageBlocked = false;
+  let lastStoreValue = null;
+  let heartDialogCleanup = null;
+  const activeWorkout = (stage=state.stage) => ['move','run','transition','finisher','focus','weight'].includes(stage);
   const $=s=>document.querySelector(s);
+  const MAX_IMPORT_BYTES = 5_000_000;
+  const MAX_RECORDS = 50_000;
+  const recordCollections = ['history','performanceLog','measurements','pfraRecords','calendar'];
+  const settingKeys = ['profile','mode','place','outdoor','homeMinutes','homeSpace','startCategory','homeRun','quiet','recovery','gear','weightSelected','hrAge'];
+  const mapSettings = ['preferences','durations','easyStreak','goals','runAdjustments'];
+  const runningCategories = ['progressive','interval','tempo','group','short','easy'];
+  const nutritionGoals = ['maintain','bulk','lean','performance','endurance'];
+  const gearList = ['Dumbbells','Resistance bands','Kettlebell','Bench'];
+  const homeMovements = [
+    ['dbrow','upper','Back + biceps','Dumbbells','Supported dumbbell rows'],
+    ['bandrow','upper','Back + biceps','Resistance bands','Resistance band rows'],
+    ['kbsquat','lower','Quadriceps + glutes','Kettlebell','Light goblet squats'],
+    ['benchpush','upper','Chest + triceps','Bench','Incline push-ups']
+  ];
+  const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const owns = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
+  const inRange = (n,min,max) => Number.isFinite(n) && n >= min && n <= max;
+  const integerIn = (n,min,max) => Number.isInteger(n) && inRange(n,min,max);
+  const localDay = (date = new Date()) => `${String(date.getFullYear()).padStart(4,'0')}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+  const timestamp = value => integerIn(value,0,Date.now()+86_400_000);
+  const recordId = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(value) && !['constructor','prototype','__proto__'].includes(value);
+  const label = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 160 && !/[\x00-\x1f\x7f]/.test(value);
+  const ownMovement = id => movementBank.some(m => m.id === id);
+  const historyMovement = id => ownMovement(id) || bank.some(m => m.id === id);
+
+  function requireSchema(condition,field){
+    if(!condition)throw Error(`Invalid ${field}.`);
+  }
+  function checkFields(value,allowed,field){
+    requireSchema(isObject(value) && Object.keys(value).every(key => allowed.includes(key)),field);
+  }
+  function validDay(value){
+    if(typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+    const day = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(+day) && day.toISOString().slice(0,10) === value;
+  }
+  function goalValid(key,value){
+    const limits = {pushups:[0,300],situps:[0,200],score:[0,100],runSeconds:[1,7259]};
+    if(!owns(limits,key))return false;
+    return (key === 'score' ? inRange : integerIn)(value,...limits[key]);
+  }
+  function settingValid(key,value){
+    const choices = {profile:['100','200'],mode:['pt','home'],place:['RB','SFH','WR'],homeMinutes:[10,15,20,30,45,60],homeSpace:['open','track'],startCategory:categories.map(c=>c[0]),homeRun:['yes','optional','no']};
+    if(owns(choices,key))return choices[key].includes(value);
+    if(['outdoor','quiet','recovery'].includes(key))return typeof value === 'boolean';
+    if(key === 'hrAge')return value === null || integerIn(value,18,100);
+    const ids = key === 'gear' ? gearList : weightWods.map(w=>w.id);
+    return Array.isArray(value) && value.length <= ids.length && new Set(value).size === value.length && value.every(id => ids.includes(id));
+  }
+  function validateMap(key,value){
+    requireSchema(isObject(value),key);
+    const result = Object.create(null);
+    for(const [id,item] of Object.entries(value)){
+      if(key === 'preferences')requireSchema(historyMovement(id) && integerIn(item,1,4),key);
+      if(key === 'durations'){
+        const match = /^(100|200):(.+)$/.exec(id);
+        requireSchema(match && historyMovement(match[2]) && integerIn(item,30,60),key);
+      }
+      if(key === 'easyStreak')requireSchema(historyMovement(id) && integerIn(item,0,MAX_RECORDS),key);
+      if(key === 'goals')requireSchema(goalValid(id,item),key);
+      if(key === 'runAdjustments'){
+        requireSchema(runningCategories.includes(id),key);
+        checkFields(item,['factor','streak'],key);
+        requireSchema(inRange(item.factor,.7,1.05) && integerIn(item.streak,0,1),key);
+      }
+      result[id] = item;
+    }
+    return result;
+  }
+  function validatePerformance(row,legacy){
+    const movementId = row.movementId ?? (legacy ? row.id : undefined);
+    const metric = row.metric ?? (legacy ? (owns(row,'seconds') ? 'seconds' : 'reps') : undefined);
+    const wodMatch = Object.values(wodExercises).some(list => list.some(([id,,unit]) => id === movementId && unit === metric));
+    requireSchema(wodMatch || historyMovement(movementId) && metric === 'reps','performance exercise or unit');
+    const limits = {reps:[0,10_000],seconds:[0,86_400],weight:[0,3_000]};
+    requireSchema(owns(row,metric) || owns(row,'weight'),'performance value');
+    requireSchema(!owns(row,metric === 'reps' ? 'seconds' : 'reps'),'performance unit');
+    for(const [key,range] of Object.entries(limits)){
+      if(owns(row,key))requireSchema(inRange(row[key],...range),'performance '+key);
+    }
+    requireSchema(label(row.name) || legacy && !owns(row,'name'),'performance name');
+    return {...row,movementId,metric,name:row.name ?? movementId};
+  }
+  function validateRecord(key,row,legacy=false){
+    const fields = {
+      history:['name','group','movementId','session'],
+      performanceLog:['name','movementId','metric','session','reps','seconds','weight'],
+      measurements:['day','height','weight','waist'],
+      pfraRecords:['day','height','waist','runSeconds','pushups','situps','score'],
+      calendar:['mode','place']
+    };
+    checkFields(row,['id','date','updatedAt','createdAt',...fields[key]],key+' record');
+    const undatedHistory = key === 'history' && row.date === null && !owns(row,'session');
+    requireSchema(timestamp(row.date) || undatedHistory,key+' date');
+    for(const field of ['updatedAt','createdAt','session']){
+      if(owns(row,field))requireSchema(timestamp(row[field]),key+' '+field);
+    }
+    requireSchema(!owns(row,'id') && legacy || recordId(row.id) || key === 'calendar' && timestamp(row.id),key+' ID');
+    let result = {...row};
+    if(key === 'history'){
+      requireSchema(historyMovement(row.movementId) && label(row.name) && categories.slice(1).some(([id])=>id===row.group),'workout history movement');
+    }
+    if(key === 'performanceLog'){
+      result=validatePerformance(row,legacy);
+      if(legacy&&!row.movementId || !owns(result,'id'))result.id=stableLegacyId(key,result);
+    }
+    if(key === 'measurements' || key === 'pfraRecords'){
+      requireSchema(!owns(row,'day') || validDay(row.day) && Math.abs(Date.parse(row.day)-row.date)<172_800_000,key+' calendar date');
+      requireSchema(inRange(row.height,30,100) && inRange(row.waist,10,90),key+' height or waist');
+    }
+    if(key === 'measurements')requireSchema(inRange(row.weight,40,800),'body weight');
+    if(key === 'pfraRecords'){
+      requireSchema(integerIn(row.runSeconds,1,7259) && integerIn(row.pushups,0,300) && integerIn(row.situps,0,200),'PFRA results');
+      requireSchema(row.score === null || inRange(row.score,0,100) || legacy && !owns(row,'score'),'PFRA score');
+      result.score = row.score ?? null;
+    }
+    if(key === 'calendar')requireSchema(['pt','home'].includes(row.mode) && ['RB','SFH','WR'].includes(row.place),'calendar workout');
+    return result;
+  }
+  function validateBackup(data){
+    requireSchema(isObject(data) && data.app === 'MoveMix' && [1,2,3].includes(data.format),'Move Mix backup format');
+    const legacy = data.format < 3;
+    const collections = legacy ? ['performanceLog','measurements','pfraRecords'] : recordCollections;
+    const maps = legacy ? ['preferences','durations'] : mapSettings;
+    checkFields(data,['app','format','exportedAt',...collections,...maps,...(legacy?[]:['nutritionGoal','settings'])],'backup fields');
+    if(owns(data,'exportedAt'))requireSchema(typeof data.exportedAt === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(data.exportedAt) && timestamp(Date.parse(data.exportedAt)) && new Date(data.exportedAt).toISOString()===data.exportedAt,'backup export date');
+    const result = {};
+    for(const key of collections){
+      requireSchema(Array.isArray(data[key]) && data[key].length <= MAX_RECORDS,key);
+      result[key] = data[key].map(row => validateRecord(key,row,legacy));
+    }
+    for(const key of maps)if(owns(data,key))result[key] = validateMap(key,data[key]);
+    if(owns(data,'nutritionGoal')){
+      requireSchema(nutritionGoals.includes(data.nutritionGoal),'nutrition preference');
+      result.nutritionGoal = data.nutritionGoal;
+    }
+    if(owns(data,'settings')){
+      checkFields(data.settings,settingKeys,'workout settings');
+      for(const [key,value] of Object.entries(data.settings))requireSchema(settingValid(key,value),key);
+      result.settings = {...data.settings};
+    }
+    return result;
+  }
+  function validateTransfer(payload){
+    requireSchema(isObject(payload) && ['profile','results'].includes(payload.type),'transfer type');
+    const profile = payload.type === 'profile';
+    checkFields(payload,['type','nonce',...(profile?['pushups','situps','injuries']:['records'])],'transfer fields');
+    if(owns(payload,'nonce'))requireSchema(recordId(payload.nonce),'transfer ID');
+    if(!profile){
+      requireSchema(Array.isArray(payload.records) && payload.records.length <= MAX_RECORDS,'partner performance records');
+      return {type:'results',records:payload.records.map(row=>validateRecord('performanceLog',row))};
+    }
+    for(const [key,max] of [['pushups',300],['situps',200]]){
+      requireSchema(!owns(payload,key) || payload[key]===null || integerIn(payload[key],0,max),'partner '+key);
+    }
+    requireSchema(Array.isArray(payload.injuries) && payload.injuries.length <= 32,'partner injury restrictions');
+    for(const injury of payload.injuries){
+      checkFields(injury,['area','part'],'partner injury');
+      requireSchema(owns(injuryParts,injury.area) && injuryParts[injury.area].some(([part])=>part===injury.part),'partner injury');
+    }
+    return {type:'profile',pushups:payload.pushups??null,situps:payload.situps??null,injuries:payload.injuries};
+  }
+
+
   function load(){
     let saved={};
     try {
-      const raw=localStorage.getItem(STORE)||PREVIOUS_STORES.map(k=>localStorage.getItem(k)).find(Boolean);
-      if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))saved=parsed;}
-    } catch(e){console.warn('Saved workout data could not be read; keeping original storage untouched.',e)}
-    const result={...defaultState,...saved};
-    result.profile=result.profile==='200'?'200':'100';result.durations=saved.durations&&typeof saved.durations==='object'?saved.durations:{};
-    result.injuries=Array.isArray(saved.injuries)?saved.injuries.filter(x=>x&&['neck','arm','back','leg'].includes(x.area)).map(x=>({area:x.area,part:(injuryParts[x.area]||[]).some(p=>p[0]===x.part)?x.part:'all'})):(saved.injured&&saved.injuryArea?[{area:saved.injuryArea,part:saved.injuryPart||'all'}]:[]);
+      lastStoreValue=localStorage.getItem(STORE);
+      const raw=lastStoreValue||PREVIOUS_STORES.map(k=>localStorage.getItem(k)).find(Boolean);
+      if(raw){
+        saved=JSON.parse(raw);
+        requireSchema(isObject(saved),'local workout data');
+        requireSchema(!Number.isInteger(saved.schemaVersion) || saved.schemaVersion<=DATA_SCHEMA,'local data version');
+      }
+    }catch(e){
+      storageBlocked=true;
+      saved={};
+      console.warn('Move Mix could not open its saved data.',e);
+      $('#storageStatus').textContent='Saved data could not be opened. The stored copy is protected from writes.';
+    }
+    const result={...freshState(),...saved};
+    const recovery=isObject(saved.legacyRecovery)?{...saved.legacyRecovery}:{};
+    configuredSettings = new Set(settingKeys.filter(key => Array.isArray(saved.configuredSettings)
+      ? saved.configuredSettings.includes(key) && settingValid(key,saved[key])
+      : owns(saved,key) && settingValid(key,saved[key])));
+    for(const key of settingKeys)if(owns(saved,key) && !settingValid(key,saved[key])){
+      recovery[key]=saved[key];
+      result[key]=defaultState[key];
+    }
+    for(const key of mapSettings){
+      result[key]=Object.create(null);
+      for(const [id,value] of Object.entries(isObject(saved[key])?saved[key]:{})){
+        try{Object.assign(result[key],validateMap(key,{[id]:value}));}catch(e){recovery[key]=saved[key];}
+      }
+    }
+    if(!nutritionGoals.includes(saved.nutritionGoal)){
+      if(owns(saved,'nutritionGoal'))recovery.nutritionGoal=saved.nutritionGoal;
+      delete result.nutritionGoal;
+    }
+    result.calendar=Array.isArray(saved.calendar)?saved.calendar.filter(isObject):[];
+    result.partnerSession=!!saved.partnerSession && activeWorkout(saved.stage);
+    for(const key of ['partnerProfile','partnerResults','pendingPartnerTransfer'])delete result[key];
+    result.profile=result.profile==='200'?'200':'100';
+    const savedInjuries=Array.isArray(saved.injuries)?saved.injuries:[{area:saved.injuryArea,part:saved.injuryPart}];
+    result.injuries=savedInjuries.filter(item=>isObject(item)&&typeof item.area==='string'&&owns(injuryParts,item.area))
+      .map(({area,part})=>({area,part:injuryParts[area].some(([id])=>id===part)?part:'all'}));
     result.feedback={...initialFeedback(),...(saved.feedback||{})};
-    result.preferences=(saved.preferences&&typeof saved.preferences==='object'&&!Array.isArray(saved.preferences))?saved.preferences:{};
-    result.measurements=Array.isArray(saved.measurements)?saved.measurements:[];result.pfraRecords=Array.isArray(saved.pfraRecords)?saved.pfraRecords:[];result.history=Array.isArray(saved.history)?saved.history:[];result.performanceLog=Array.isArray(saved.performanceLog)?saved.performanceLog:[];result.sessionLog=Array.isArray(saved.sessionLog)?saved.sessionLog:[];result.sessionStarted=Number(saved.sessionStarted)||0;result.weightSelected=Array.isArray(saved.weightSelected)?saved.weightSelected.filter(x=>typeof x==='string'):[];result.weightIndex=Math.max(0,Number(saved.weightIndex)||0);
+    result.measurements=Array.isArray(saved.measurements)?saved.measurements:[];result.pfraRecords=Array.isArray(saved.pfraRecords)?saved.pfraRecords:[];result.history=Array.isArray(saved.history)?saved.history:[];result.performanceLog=Array.isArray(saved.performanceLog)?saved.performanceLog:[];result.sessionLog=Array.isArray(saved.sessionLog)?saved.sessionLog:[];result.sessionStarted=Number(saved.sessionStarted)||0;result.weightSelected=Array.isArray(saved.weightSelected)?saved.weightSelected.filter(x=>typeof x==='string'):[];result.weightIndex=integerIn(saved.weightIndex,0,weightWods.length)?saved.weightIndex:0;
     result.goal=Number(result.goal)||6;result.mode=['pt','home'].includes(result.mode)?result.mode:'pt';result.homeMinutes=[10,15,20,30,45,60].includes(Number(result.homeMinutes))?Number(result.homeMinutes):20;result.ptPeriod=result.ptPeriod==='PM'?'PM':'AM';
-    result.round=Math.max(0,Number(result.round)||0);
-    result.level=Math.max(1,Math.min(4,Number(result.level)||2));
+    result.round=integerIn(result.round,0,MAX_RECORDS)?result.round:0;
+    result.level=integerIn(result.level,1,4)?result.level:2;
     result.category=categories.some(c=>c[0]===result.category)?result.category:'all';
     // Rehydrate current exercise by ID: older versions store different exercise shapes.
     const found=movementBank.find(m=>m.id===saved.current?.id);
@@ -148,86 +353,181 @@
     if(!['setup','move','run','transition','finisher','focus','weight','done'].includes(result.stage))result.stage='setup';
     if(!result.current&&['move','run','transition','finisher','focus'].includes(result.stage))result.stage='setup';
     if(result.stage==='transition'&&(!Number.isFinite(result.transitionEnd)||!['run','move','finisher','focus'].includes(result.transitionTo)))result.stage='move';
+    for(const key of [...recordCollections,'sessionLog']){
+      if(owns(saved,key)&&(!Array.isArray(saved[key])||saved[key].some(row=>!isObject(row))))recovery[key]=saved[key];
+      result[key]=result[key].filter(isObject);
+    }
+    result.history=result.history.flatMap((row,index)=>{
+      if(!isObject(row))return [];
+      if(owns(row,'movementId'))return [row];
+      if(!historyMovement(row.id))return [row];
+      return [{id:stableLegacyId('history',{...row,index}),movementId:row.id,name:row.name,group:row.group,date:null}];
+    });
+    for(const key of ['focusSlot','activityCount','transitionLength','moveLength','sessions','lastLowerRound','sessionEnd','moveEnd','runEnd','focusEnd']){
+      if(!Number.isFinite(result[key]))result[key]=defaultState[key];
+    }
+    if(Object.keys(recovery).length)result.legacyRecovery=recovery;
     result.schemaVersion=DATA_SCHEMA;
     return result;
   }
-  function save(){try{state.schemaVersion=DATA_SCHEMA;localStorage.setItem(STORE,JSON.stringify(state))}catch(e){console.warn('Unable to save workout progress',e)}}
-  function h(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function freshState(){return JSON.parse(JSON.stringify(defaultState));}
+  function save(candidate=state){
+    if(storageBlocked)return false;
+    try{
+      candidate.schemaVersion=DATA_SCHEMA;
+      if(candidate===state)candidate.configuredSettings=[...configuredSettings];
+      if(localStorage.getItem(STORE)!==lastStoreValue){
+        $('#storageStatus').textContent=activeWorkout()?'Another Move Mix tab changed saved data. End this workout and export before reloading.':'Another Move Mix tab changed saved data. Export this tab’s changes before reloading.';
+        return false;
+      }
+      const snapshot=JSON.stringify(persistenceSnapshot(candidate));
+      if(snapshot!==lastStoreValue)localStorage.setItem(STORE,snapshot);
+      lastStoreValue=snapshot;
+      $('#storageStatus').textContent='';
+      return true;
+    }catch(e){
+      $('#storageStatus').textContent='Move Mix could not save changes. Export a backup before closing this page.';
+      console.warn('Unable to save workout progress',e);
+      return false;
+    }
+  }
+  function saveSetting(key){configuredSettings.add(key);save();}
+  function displayText(value){return ['string','number','boolean'].includes(typeof value)?String(value):'';}
+  function h(s){return displayText(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   // All progress data remains in browser storage. Exports are initiated by the cadet.
   function newRecordId(){return typeof crypto!=='undefined'&&typeof crypto.randomUUID==='function'?crypto.randomUUID():'rec-'+Date.now()+'-'+Math.random().toString(36).slice(2)}
   const numberOrNull=v=>v===''||v===null||v===undefined?null:Number(v);
-  const validNum=(n,min,max)=>n===null||(Number.isFinite(n)&&n>=min&&n<=max);
-  const dateLabel=ms=>new Date(ms).toLocaleDateString();
+  const validNum=(n,min,max)=>n===null||inRange(n,min,max);
+  const recordDate=row=>Number.isFinite(row.date)?row.date:0;
+  const dateLabel=ms=>Number.isFinite(ms)?new Date(ms).toLocaleDateString():'Unknown date';
+  const runTimeDisplay=seconds=>integerIn(seconds,1,7259)?splitClock(seconds):'—';
   const last=a=>a.length?a[a.length-1]:null;
   function deltaText(current,previous,unit='',lowerBetter=false){
-    if(current===null||previous===null||current===undefined||previous===undefined)return 'Baseline';
+    if(!Number.isFinite(current)||!Number.isFinite(previous))return 'Baseline';
     const d=+(current-previous).toFixed(3);
     return `${d>0?'+':''}${d} ${unit}${d===0?' · unchanged':(lowerBetter?(d<0?' · improved':' · increased'):(d>0?' · improved':' · decreased'))}`;
   }
-  function ratio(record){return record&&record.height&&record.waist?record.waist/record.height:null}
-  function pfraRatio(r){return r&&r.height&&r.waist?r.waist/r.height:null}
+  function ratio(record){
+    return record && inRange(record.height,30,100) && inRange(record.waist,10,90) ? record.waist/record.height : null;
+  }
+  const pfraRatio=ratio;
   function progressTable(title,rows){return `<h3>${h(title)}</h3><div style="overflow-x:auto"><table class="summary-table"><thead><tr><th>Date</th><th>Results</th><th>Change from previous</th></tr></thead><tbody>${rows||'<tr><td colspan="3">No entries yet</td></tr>'}</tbody></table></div>`}
   function renderProgress(){
-    const ms=[...state.measurements].sort((a,b)=>a.date-b.date),ps=[...state.pfraRecords].sort((a,b)=>a.date-b.date);
-    const mRows=ms.map((r,i)=>{const prev=ms[i-1];return `<tr><td>${h(r.day||dateLabel(r.date))}</td><td>Height ${r.height} in · Weight ${r.weight} lb · Waist ${r.waist} in${ratio(r)!==null?' · Ratio '+ratio(r).toFixed(3):''}</td><td>${prev?`Weight ${deltaText(r.weight,prev.weight,'lb',true)}; waist ${deltaText(r.waist,prev.waist,'in',true)}`:'Baseline'}</td></tr>`}).join('');
-    const pRows=ps.map((r,i)=>{const prev=ps[i-1];return `<tr><td>${h(r.day||dateLabel(r.date))}</td><td>2-mile ${Math.floor(r.runSeconds/60)}:${String(r.runSeconds%60).padStart(2,'0')} · HR push-ups ${r.pushups} · Sit-ups ${r.situps} · Height/waist ${r.height}/${r.waist} in (ratio ${pfraRatio(r).toFixed(3)})${r.score!==null?' · Entered score '+r.score:''}</td><td>${prev?`Run ${deltaText(r.runSeconds,prev.runSeconds,'sec',true)}; push-ups ${deltaText(r.pushups,prev.pushups)}; sit-ups ${deltaText(r.situps,prev.situps)}; ratio ${deltaText(pfraRatio(r),pfraRatio(prev),'',true)}${r.score!==null&&prev.score!==null?'; score '+deltaText(r.score,prev.score):''}`:'Baseline'}</td></tr>`}).join('');
+    const ms=[...state.measurements].sort((a,b)=>recordDate(a)-recordDate(b)),ps=[...state.pfraRecords].sort((a,b)=>recordDate(a)-recordDate(b));
+    const mRows=ms.map((r,i)=>{const prev=ms[i-1];return `<tr><td>${h(r.day||dateLabel(r.date))}</td><td>Height ${h(r.height)} in · Weight ${h(r.weight)} lb · Waist ${h(r.waist)} in${ratio(r)!==null?' · Ratio '+ratio(r).toFixed(3):''}</td><td>${prev?`Weight ${deltaText(r.weight,prev.weight,'lb',true)}; waist ${deltaText(r.waist,prev.waist,'in',true)}`:'Baseline'}</td></tr>`}).join('');
+    const pRows=ps.map((r,i)=>{const prev=ps[i-1];return `<tr><td>${h(r.day||dateLabel(r.date))}</td><td>2-mile ${runTimeDisplay(r.runSeconds)} · HR push-ups ${h(r.pushups)} · Sit-ups ${h(r.situps)} · Height/waist ${h(r.height)}/${h(r.waist)} in (ratio ${pfraRatio(r)?.toFixed(3)??'—'})${r.score!==null?' · Entered score '+h(r.score):''}</td><td>${prev?`Run ${deltaText(r.runSeconds,prev.runSeconds,'sec',true)}; push-ups ${deltaText(r.pushups,prev.pushups)}; sit-ups ${deltaText(r.situps,prev.situps)}; ratio ${deltaText(pfraRatio(r),pfraRatio(prev),'',true)}${r.score!==null&&prev.score!==null?'; score '+deltaText(r.score,prev.score):''}`:'Baseline'}</td></tr>`}).join('');
     const perf=state.performanceLog.length, workouts=new Set(state.performanceLog.map(x=>x.session).filter(Boolean)).size;
     $('#progressContent').innerHTML=`<p class="note">Private to this browser profile. Nothing is uploaded or synced. Export a backup before clearing browser data or changing phones.</p><div class="runmeta">${perf} performance entries · ${workouts} recorded workout sessions · ${ps.length} PFRA entries</div>
-    <h3>Body measurements</h3><div class="logfields"><label>Date<input id="measureDate" type="date" value="${new Date().toLocaleDateString('en-CA')}"></label><label>Height (in)<input id="measureHeight" type="number" min="30" max="100" step="0.1" inputmode="decimal"></label><label>Weight (lb)<input id="measureWeight" type="number" min="40" max="800" step="0.1" inputmode="decimal"></label><label>Waist (in)<input id="measureWaist" type="number" min="10" max="90" step="0.1" inputmode="decimal"></label></div><button class="action primary" id="saveMeasure" type="button">Save measurements</button>
+    <h3>Body measurements</h3><div class="logfields"><label>Date<input id="measureDate" type="date" value="${localDay()}"></label><label>Height (in)<input id="measureHeight" type="number" min="30" max="100" step="0.1" inputmode="decimal"></label><label>Weight (lb)<input id="measureWeight" type="number" min="40" max="800" step="0.1" inputmode="decimal"></label><label>Waist (in)<input id="measureWaist" type="number" min="10" max="90" step="0.1" inputmode="decimal"></label></div><button class="action primary" id="saveMeasure" type="button">Save measurements</button>
     ${progressTable('Measurement history',mRows)}
-    <h3>Update PFRA score</h3><p class="note">Enter your actual Air Force PFRA results. This app does not calculate an official score; enter the score reported to you. Use the same testing protocol for meaningful comparisons.</p><div class="logfields"><label>Test date<input id="pfraDate" type="date" value="${new Date().toLocaleDateString('en-CA')}"></label><label>2-mile minutes<input id="pfraMinutes" type="number" min="0" max="120" step="1" inputmode="numeric"></label><label>2-mile seconds (0–59)<input id="pfraSeconds" type="number" min="0" max="59" step="1" inputmode="numeric"></label><label>2-min hand-release push-ups<input id="pfraPushups" type="number" min="0" max="300" step="1" inputmode="numeric"></label><label>1-min sit-ups<input id="pfraSitups" type="number" min="0" max="200" step="1" inputmode="numeric"></label><label>Height (in)<input id="pfraHeight" type="number" min="30" max="100" step="0.1" inputmode="decimal" value="${last(ms)?.height||''}"></label><label>Waist (in)<input id="pfraWaist" type="number" min="10" max="90" step="0.1" inputmode="decimal" value="${last(ms)?.waist||''}"></label><label>Official PFRA score (optional)<input id="pfraScore" type="number" min="0" max="100" step="0.1" inputmode="decimal"></label></div><button class="action primary" id="savePFRA" type="button">Save PFRA result</button>
+    <h3>Update PFRA score</h3><p class="note">Enter your actual Air Force PFRA results. This app does not calculate an official score; enter the score reported to you. Use the same testing protocol for meaningful comparisons.</p><div class="logfields"><label>Test date<input id="pfraDate" type="date" value="${localDay()}"></label><label>2-mile minutes<input id="pfraMinutes" type="number" min="0" max="120" step="1" inputmode="numeric"></label><label>2-mile seconds (0–59)<input id="pfraSeconds" type="number" min="0" max="59" step="1" inputmode="numeric"></label><label>2-min hand-release push-ups<input id="pfraPushups" type="number" min="0" max="300" step="1" inputmode="numeric"></label><label>1-min sit-ups<input id="pfraSitups" type="number" min="0" max="200" step="1" inputmode="numeric"></label><label>Height (in)<input id="pfraHeight" type="number" min="30" max="100" step="0.1" inputmode="decimal" value="${h(last(ms)?.height||'')}"></label><label>Waist (in)<input id="pfraWaist" type="number" min="10" max="90" step="0.1" inputmode="decimal" value="${h(last(ms)?.waist||'')}"></label><label>Official PFRA score (optional)<input id="pfraScore" type="number" min="0" max="100" step="0.1" inputmode="decimal"></label></div><button class="action primary" id="savePFRA" type="button">Save PFRA result</button>
     ${progressTable('PFRA history and growth',pRows)}
-    <h3>Performance history</h3><p class="note">${perf} recorded exercise entries. Comparisons use the same exercise ID; changes in technique, difficulty or loading can affect comparability.</p><div style="overflow-x:auto;max-height:220px;overflow-y:auto"><table class="summary-table"><thead><tr><th>Date</th><th>Movement</th><th>Result</th></tr></thead><tbody>${state.performanceLog.slice(-30).reverse().map(r=>`<tr><td>${dateLabel(r.date)}</td><td>${h(r.name||r.id)}</td><td>${r.reps??r.seconds??'—'} ${r.metric==='seconds'?'sec':'reps'}${r.weight!==undefined?' · '+r.weight+' lb':''}</td></tr>`).join('')||'<tr><td colspan="3">No records</td></tr>'}</tbody></table></div>
-    <h3>Backup & restore</h3><p class="note">JSON backs up performance history, measurements, PFRA results, and exercise difficulty preferences. It excludes injuries and unfinished workouts. Save to the same backup file when your browser supports it; otherwise choose Replace in your device’s save dialog or delete older downloads manually. CSV is for spreadsheet analysis, not restoration.</p><div class="actions"><button class="action primary" id="exportJSON" type="button">Export JSON backup</button><button class="action" id="exportCSV" type="button">Export CSV</button></div><label class="record" style="display:block">Import JSON backup<input id="importJSON" type="file" accept=".json,application/json" style="display:block;margin-top:8px;max-width:100%"></label><p class="note" id="importStatus">Import adds missing records and updates matching IDs only when the imported record is newer. Preview before confirming.</p>`;
-    addProgress();$('#saveMeasure').onclick=()=>{const day=$('#measureDate').value,height=numberOrNull($('#measureHeight').value),weight=numberOrNull($('#measureWeight').value),waist=numberOrNull($('#measureWaist').value);if(!day||!validNum(height,30,100)||!validNum(weight,40,800)||!validNum(waist,10,90)||[height,weight,waist].some(x=>x===null)){alert('Enter a valid date, height, weight and waist measurement.');return}state.measurements.push({id:newRecordId(),date:new Date(day+'T12:00:00').getTime(),day,height,weight,waist});save();renderProgress()};
-    $('#savePFRA').onclick=()=>{const day=$('#pfraDate').value,mins=numberOrNull($('#pfraMinutes').value),secs=numberOrNull($('#pfraSeconds').value),pushups=numberOrNull($('#pfraPushups').value),situps=numberOrNull($('#pfraSitups').value),height=numberOrNull($('#pfraHeight').value),waist=numberOrNull($('#pfraWaist').value),score=numberOrNull($('#pfraScore').value);if(!day||[mins,secs,pushups,situps,height,waist].some(x=>x===null)||!validNum(mins,0,120)||!validNum(secs,0,59)||!validNum(pushups,0,300)||!validNum(situps,0,200)||!validNum(height,30,100)||!validNum(waist,10,90)||!validNum(score,0,100)||![mins,secs,pushups,situps].every(Number.isInteger)||mins*60+secs===0){alert('Check the PFRA fields, units and valid ranges.');return}state.pfraRecords.push({id:newRecordId(),date:new Date(day+'T12:00:00').getTime(),day,runSeconds:mins*60+secs,pushups,situps,height,waist,score});save();renderProgress()};
+    <h3>Performance history</h3><p class="note">${perf} recorded exercise entries. Comparisons use the same exercise ID; changes in technique, difficulty or loading can affect comparability.</p><div style="overflow-x:auto;max-height:220px;overflow-y:auto"><table class="summary-table"><thead><tr><th>Date</th><th>Movement</th><th>Result</th></tr></thead><tbody>${state.performanceLog.slice(-30).reverse().map(r=>`<tr><td>${dateLabel(r.date)}</td><td>${h(r.name||r.id)}</td><td>${h(r.reps??r.seconds??'—')} ${r.metric==='seconds'?'sec':'reps'}${r.weight!==undefined?' · '+h(r.weight)+' lb':''}</td></tr>`).join('')||'<tr><td colspan="3">No records</td></tr>'}</tbody></table></div>
+    <h3>Backup &amp; restore</h3><p class="note">JSON backs up completed workout history, performance, PFRA results, measurements, goals, preferences and the calendar. It excludes injury restrictions, unfinished workouts and pending partner transfers. Backups are readable files containing private data. Choose a local folder to keep the file off cloud storage. CSV is for spreadsheet analysis.</p><div class="actions"><button class="action primary" id="exportJSON" type="button">Export JSON backup</button><button class="action" id="exportCSV" type="button">Export CSV</button></div><label class="record" style="display:block">Import JSON backup<input id="importJSON" type="file" accept=".json,application/json" style="display:block;margin-top:8px;max-width:100%"></label><p class="note" id="importStatus">Import adds missing records and updates matching IDs only when the imported record is newer. Preview before confirming.</p>`;
+    addProgress();$('#saveMeasure').onclick=()=>{const day=$('#measureDate').value,height=numberOrNull($('#measureHeight').value),weight=numberOrNull($('#measureWeight').value),waist=numberOrNull($('#measureWaist').value);if(!validDay(day)||!timestamp(Date.parse(day+'T12:00:00'))||!validNum(height,30,100)||!validNum(weight,40,800)||!validNum(waist,10,90)||[height,weight,waist].some(x=>x===null)){alert('Enter a valid date, height, weight and waist measurement.');return}state.measurements.push({id:newRecordId(),date:new Date(day+'T12:00:00').getTime(),day,height,weight,waist});save();renderProgress()};
+    $('#savePFRA').onclick=()=>{const day=$('#pfraDate').value,mins=numberOrNull($('#pfraMinutes').value),secs=numberOrNull($('#pfraSeconds').value),pushups=numberOrNull($('#pfraPushups').value),situps=numberOrNull($('#pfraSitups').value),height=numberOrNull($('#pfraHeight').value),waist=numberOrNull($('#pfraWaist').value),score=numberOrNull($('#pfraScore').value);if(!validDay(day)||!timestamp(Date.parse(day+'T12:00:00'))||[mins,secs,pushups,situps,height,waist].some(x=>x===null)||!validNum(mins,0,120)||!validNum(secs,0,59)||!validNum(pushups,0,300)||!validNum(situps,0,200)||!validNum(height,30,100)||!validNum(waist,10,90)||!validNum(score,0,100)||![mins,secs,pushups,situps].every(Number.isInteger)||mins*60+secs===0){alert('Check the PFRA fields, units and valid ranges.');return}state.pfraRecords.push({id:newRecordId(),date:new Date(day+'T12:00:00').getTime(),day,runSeconds:mins*60+secs,pushups,situps,height,waist,score});save();renderProgress()};
     $('#exportJSON').onclick=async()=>{try{await saveBackupFile()}catch(err){alert('Backup was not saved: '+err.message)}};
     $('#exportCSV').onclick=()=>downloadFile('MoveMix_Progress_'+new Date().toISOString().slice(0,10)+'.csv',makeCSV(),'text/csv');
-    $('#importJSON').onchange=async e=>{
-      const file=e.target.files?.[0];if(!file)return;
-      try{
-        if(file.size>5_000_000)throw Error('Backup exceeds 5 MB.');
-        const data=JSON.parse(await file.text());validateBackup(data);
-        const stats={};const merged={};
-        for(const key of ['performanceLog','measurements','pfraRecords']){
-          const existing=new Map(state[key].map(r=>[recordKey(r),r]));
-          const incoming=new Map();
-          for(const r of data[key]){
-            const id=recordKey(r),old=incoming.get(id);
-            if(!old||recordRevision(r)>recordRevision(old))incoming.set(id,r);
-          }
-          let added=0,updated=0,skipped=0;
-          for(const [id,r] of incoming){
-            const old=existing.get(id);
-            if(!old){existing.set(id,r);added++}
-            else if(recordRevision(r)>recordRevision(old)){existing.set(id,r);updated++}
-            else skipped++;
-          }
-          merged[key]=[...existing.values()].sort((a,b)=>a.date-b.date);
-          stats[key]={added,updated,skipped};
-        }
-        const summary=Object.entries(stats).map(([key,v])=>`${key}: ${v.added} new, ${v.updated} updated, ${v.skipped} already present`).join('\n');
-        if(!confirm(`Import preview:\n${summary}\n\nExisting newer records are preserved. Import saved difficulty preferences only for exercises not already configured on this device. Continue?`))return;
-        for(const key of Object.keys(merged))state[key]=merged[key];
-        state.preferences={...(data.preferences||{}),...state.preferences};
-        state.durations={...(data.durations||{}),...state.durations};
-        save();renderProgress();alert('Backup merged successfully.');
-      }catch(err){alert('Import failed: '+err.message)}
-      finally{e.target.value=''}
-    };
+    $('#importJSON').onchange=e=>importBackup(e.target);
   }
-  function recordKey(r){return r.id&&typeof r.id==='string'?r.id:JSON.stringify(r)}
-  function recordRevision(r){return Number.isFinite(r.updatedAt)?r.updatedAt:(Number.isFinite(r.createdAt)?r.createdAt:r.date)}
-  function validateBackup(data){
-    if(!data||data.app!=='MoveMix'||![1,2].includes(data.format)||!['performanceLog','measurements','pfraRecords'].every(k=>Array.isArray(data[k])))throw Error('Unrecognized backup format');
-    for(const key of ['performanceLog','measurements','pfraRecords']){
-      if(data[key].length>50000||data[key].some(r=>!r||typeof r!=='object'||Array.isArray(r)||!Number.isFinite(r.date)||r.date<0||r.date>Date.now()+86400000||('updatedAt'in r&&(!Number.isFinite(r.updatedAt)||r.updatedAt<0))))throw Error('Invalid record data');
+  function stableLegacyId(key,row){
+    const values = Object.keys(row).sort().map(name=>[name,row[name]]);
+    const text = JSON.stringify(values);
+    let first = 2166136261, second = 5381;
+    for(let i=0;i<text.length;i++){
+      first = Math.imul(first ^ text.charCodeAt(i),16777619);
+      second = Math.imul(second,33) ^ text.charCodeAt(i);
     }
-    for(const key of ['preferences','durations'])if(data[key]!==undefined&&(!data[key]||typeof data[key]!=='object'||Array.isArray(data[key])))throw Error('Invalid preferences');
+    return `legacy-${key}-${(first>>>0).toString(36)}-${(second>>>0).toString(36)}`;
   }
-  function makeBackup(){return {app:'MoveMix',format:2,exportedAt:new Date().toISOString(),performanceLog:state.performanceLog,measurements:state.measurements,pfraRecords:state.pfraRecords,preferences:state.preferences,durations:state.durations}}
+  function normalizeRecord(key,row){
+    if(key === 'performanceLog' && !row.movementId){
+      return {...row,movementId:row.id,metric:row.metric??(owns(row,'seconds')?'seconds':'reps'),name:row.name??row.id,id:stableLegacyId(key,row)};
+    }
+    const normalized=key==='pfraRecords'&&!owns(row,'score')?{...row,score:null}:row;
+    return owns(normalized,'id')?normalized:{...normalized,id:stableLegacyId(key,normalized)};
+  }
+  function recordRevision(row){return row.updatedAt ?? row.createdAt ?? row.date ?? 0;}
+  function mergeRecords(key,local,incoming){
+    const rows = new Map();
+    const insert = (row,count) => {
+      const normalized = normalizeRecord(key,row);
+      const id = String(normalized.id);
+      const prior = rows.get(id);
+      if(!prior){rows.set(id,normalized);return count?'added':null;}
+      if(recordRevision(normalized)>recordRevision(prior)){rows.set(id,normalized);return count?'updated':null;}
+      return count?'skipped':null;
+    };
+    local.forEach(row=>insert(row,false));
+    const deduped = new Map();
+    for(const row of incoming){
+      const normalized = normalizeRecord(key,row);
+      const id = String(normalized.id);
+      if(!deduped.has(id) || recordRevision(normalized)>recordRevision(deduped.get(id)))deduped.set(id,normalized);
+    }
+    const stats = {added:0,updated:0,skipped:incoming.length-deduped.size};
+    deduped.forEach(row=>{stats[insert(row,true)]++;});
+    return {rows:[...rows.values()].sort((a,b)=>(a.date??0)-(b.date??0)),stats};
+  }
+  function persistenceSnapshot(candidate){
+    const snapshot = {...candidate};
+    // Only the active-session marker survives reload. A partner's data stays in memory.
+    delete snapshot.partnerProfile;
+    delete snapshot.partnerResults;
+    delete snapshot.pendingPartnerTransfer;
+    if(!activeWorkout(candidate.stage))delete snapshot.partnerSession;
+    return snapshot;
+  }
+  async function importBackup(input){
+    const file = input.files?.[0];
+    if(!file)return;
+    try{
+      requireSchema(file.size<=MAX_IMPORT_BYTES,'backup size (maximum 5 MB)');
+      const data = validateBackup(JSON.parse(await file.text()));
+      const next = {...state};
+      const summaries = [];
+      for(const key of recordCollections){
+        if(!data[key])continue;
+        const {rows,stats} = mergeRecords(key,state[key],data[key]);
+        next[key] = rows;
+        summaries.push(`${key}: ${stats.added} new, ${stats.updated} updated, ${stats.skipped} skipped`);
+      }
+      for(const key of mapSettings)if(data[key])next[key] = {...data[key],...state[key]};
+      if(data.nutritionGoal && !state.nutritionGoal)next.nutritionGoal = data.nutritionGoal;
+      const nextSettings = new Set(configuredSettings);
+      for(const [key,value] of Object.entries(data.settings||{})){
+        if(activeWorkout()&&!nextSettings.has(key))throw Error('End the current workout before restoring workout settings');
+        if(!nextSettings.has(key)){next[key]=value;nextSettings.add(key);}
+      }
+      if(!confirm(`Import preview\n${summaries.join('\n')}\n\nNewer records and existing preferences on this device take precedence. Continue?`))return;
+      next.configuredSettings = [...nextSettings];
+      if(!save(next))throw Error('Browser storage could not be written. No records were imported');
+      state = next;
+      configuredSettings = nextSettings;
+      syncSettings();
+      if($('#session').hidden)setSetup();
+      renderProgress();
+      alert('Backup merged successfully.');
+    }catch(err){alert('Import failed: '+err.message);}
+    finally{input.value='';}
+  }
+  function makeBackup(){
+    const settings = {};
+    for(const key of configuredSettings)if(settingValid(key,state[key]))settings[key] = state[key];
+    const backup = {app:'MoveMix',format:3,exportedAt:new Date().toISOString(),settings};
+    for(const key of recordCollections){
+      const finished = state[key].filter(row=>!activeWorkout() || !state.sessionStarted || row.session!==state.sessionStarted);
+      backup[key] = finished.map(row=>normalizeRecord(key,row));
+    }
+    for(const key of mapSettings)backup[key] = state[key]||{};
+    if(state.nutritionGoal)backup.nutritionGoal = state.nutritionGoal;
+    validateBackup(backup);
+    return backup;
+  }
+
   async function saveBackupFile(){
-    const content=JSON.stringify(makeBackup(),null,2),name='MoveMix_Backup.json';
+    const content=JSON.stringify(makeBackup()),name='MoveMix_Backup.json';
+    requireSchema(new Blob([content]).size<=MAX_IMPORT_BYTES,'backup size (maximum 5 MB)');
     if(typeof window.showSaveFilePicker==='function'){
       try{
         const handle=await window.showSaveFilePicker({suggestedName:name,types:[{description:'Move Mix backup',accept:{'application/json':['.json']}}]});
@@ -239,9 +539,13 @@
     alert('Backup downloaded as '+name+'. Your browser may add (1) instead of overwriting an earlier download. Replace the old file using your device’s file manager to keep only one copy.');
   }
   function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-  function csvCell(v){const s=String(v??'');return '"'+s.replace(/"/g,'""')+'"'}
-  function makeCSV(){const rows=[['type','date','exercise','reps','seconds','weight_lb','height_in','waist_in','ratio','pfra_score']];for(const r of state.performanceLog)rows.push(['exercise',dateLabel(r.date),r.name||r.id,r.reps,r.seconds,r.weight,'','','','']);for(const r of state.measurements)rows.push(['measurement',r.day||dateLabel(r.date),'','','',r.weight,r.height,r.waist,ratio(r)?.toFixed(3),'']);for(const r of state.pfraRecords)rows.push(['pfra',r.day||dateLabel(r.date),'2-mile / HRPU / sit-ups: '+r.pushups+' / '+r.situps,'',r.runSeconds,'',r.height,r.waist,pfraRatio(r)?.toFixed(3),r.score]);return rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
-  function renderPlaces(){$('#locations').innerHTML=places.map(p=>`<button type="button" class="choice ${state.place===p.id?'selected':''}" data-place="${p.id}"><strong>${p.name}</strong><small>${p.detail}</small>${state.place===p.id?'<span class="check">✓</span>':''}</button>`).join('');document.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{state.place=b.dataset.place;renderPlaces();renderRunOptions();renderMode();save()})}
+  function csvCell(value){
+    let text=displayText(value);
+    if(typeof value==='string' && /^(?:[\s\u0000-\u001f\u007f]*[=+\-@＝＋－＠]|[\t\r\n])/.test(text))text="'"+text;
+    return '"'+text.replace(/"/g,'""')+'"';
+  }
+  function makeCSV(){const rows=[['type','date','exercise','reps','seconds','weight_lb','height_in','waist_in','ratio','pfra_score']];for(const r of state.performanceLog)rows.push(['exercise',dateLabel(r.date),r.name||r.id,r.reps,r.seconds,r.weight,'','','','']);for(const r of state.measurements)rows.push(['measurement',r.day||dateLabel(r.date),'','','',r.weight,r.height,r.waist,ratio(r)?.toFixed(3),'']);for(const r of state.pfraRecords)rows.push(['pfra',r.day||dateLabel(r.date),'2-mile / HRPU / sit-ups: '+displayText(r.pushups)+' / '+displayText(r.situps),'',r.runSeconds,'',r.height,r.waist,pfraRatio(r)?.toFixed(3),r.score]);return rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
+  function renderPlaces(){$('#locations').innerHTML=places.map(p=>`<button type="button" class="choice ${state.place===p.id?'selected':''}" data-place="${p.id}"><strong>${p.name}</strong><small>${p.detail}</small>${state.place===p.id?'<span class="check">✓</span>':''}</button>`).join('');document.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{state.place=b.dataset.place;renderPlaces();renderRunOptions();renderMode();saveSetting('place')})}
      const rbPerimeter=[
      {id:'rbTempo',category:'perimeter',label:'Perimeter · Tempo',detail:'Run continuous laps at a consistent, challenging but sustainable pace. Keep to the designated one-way perimeter lane.'},
      {id:'rbIndian',category:'perimeter',label:'Perimeter · Indian Run',detail:'Run single file at a controlled pace. The last runner moves safely to the front when there is room; skip passing if crowded.'},
@@ -267,15 +571,22 @@
      const runs=availableRuns();let pool=runs;
      if(state.mode==='pt'&&state.place==='RB'){
        const category=state.lastRBRunCategory==='perimeter'?'sprint':'perimeter';
-       pool=runs.filter(r=>r.category===category);
+       pool=runs.filter(r=>(r.category||(r.id==='outdoorLoop'?'perimeter':'sprint'))===category);
        if(!pool.length)pool=runs;
      }
      const fresh=pool.filter(r=>r.id!==state.run);const choices=fresh.length?fresh:pool;
      const selected=choices[Math.floor(Math.random()*choices.length)];
-     if(selected){state.run=selected.id;if(state.mode==='pt'&&state.place==='RB'&&selected.category)state.lastRBRunCategory=selected.category;}
+     if(selected){state.run=selected.id;if(state.mode==='pt'&&state.place==='RB')state.lastRBRunCategory=selected.category||(selected.id==='outdoorLoop'?'perimeter':'sprint');}
    }
    function selectedRun(){return availableRuns().find(r=>r.id===state.run)||availableRuns()[0]}
-function setSetup(){$('#splitSetup').hidden=false;if(typeof showUpdateBanner==='function')showUpdateBanner();clearInterval(tick);$('#profileSetup').hidden=false;$('#injurySetup').hidden=false;renderInjury();$('#profileSelect').value=state.profile;$('#modeSetup').hidden=false;$('#setup').hidden=false;$('#outdoorSetup').hidden=false;$('#runSetup').hidden=false;$('#session').hidden=true;$('#outdoorToggle').checked=state.outdoor;$('#lengthSelect').value=String(state.homeMinutes);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;renderMode();renderRunOptions();$('#startBtn').textContent=['move','run','transition','finisher','weight'].includes(state.stage)?'Resume saved workout →':'Start workout →'}
+function setSetup(){$('#splitSetup').hidden=false;if(typeof showUpdateBanner==='function')showUpdateBanner();clearInterval(tick);$('#profileSetup').hidden=false;$('#injurySetup').hidden=false;renderInjury();$('#profileSelect').value=state.profile;$('#modeSetup').hidden=false;$('#setup').hidden=false;$('#outdoorSetup').hidden=false;$('#runSetup').hidden=false;$('#session').hidden=true;$('#outdoorToggle').checked=state.outdoor;$('#lengthSelect').value=String(state.homeMinutes);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;renderMode();renderRunOptions();const active=activeWorkout();
+    const reconnect=active&&state.partnerSession&&!partner;
+    $('#startBtn').textContent=active?'Resume saved workout →':'Start workout →';
+    $('#startBtn').disabled=reconnect;
+    $('#cancelPaused').hidden=!active;
+    if(reconnect)$('#partnerStatus').textContent='Reimport your partner profile to resume safely, or end this workout.';
+    for(const control of document.querySelectorAll('#profileSetup input,#profileSetup select,#injurySetup button,#injurySetup select,#modeSetup button,#setup button,#outdoorSetup input,#weightSetup input,#extraHome input,#extraHome select,#runSetup select'))control.disabled=active;
+  }
   function renderMode(){if($('#extraHome'))$('#extraHome').hidden=state.mode!=='home';if($('#partnerSetup'))$('#partnerSetup').hidden=state.mode!=='pt';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode)});$('#homeLengthRow').hidden=state.mode!=='home';$('#homeSpaceRow').hidden=state.mode!=='home';$('#outdoorSetup').hidden=state.mode!=='pt'||state.place==='WR';$('#setup').hidden=state.mode!=='pt';$('#weightSetup').hidden=state.mode!=='pt'||state.place!=='WR';$('#startAreaRow').hidden=state.mode==='pt'&&state.place==='WR';$('#runSetup').hidden=false;renderRunOptions();renderWeightChoices()}
   const weightWods=[
     {id:'circuit',name:'Foundations Circuit',format:'3 rounds · quality over speed',moves:'10 air squats · 8 incline push-ups · 12 sit-ups · 30-sec easy bike/row',areas:['leg','arm','back','neck']},
@@ -288,7 +599,7 @@ function setSetup(){$('#splitSetup').hidden=false;if(typeof showUpdateBanner==='
     {id:'emom',name:'Bodyweight EMOM',format:'12 min · every minute on the minute',moves:'Minute 1: 8 squats · Minute 2: 6 push-ups · Minute 3: 10 controlled crunches; repeat',areas:['leg','arm','back','neck']}
   ];
   function allowedWods(){const injuries=activeInjuries();return weightWods.filter(w=>!injuries.some(i=>w.areas.includes(i.area)))}
-  function renderWeightChoices(){const el=$('#weightChoices');if(!el)return;const allowed=allowedWods();el.innerHTML=allowed.length?allowed.map(w=>`<label class="exercise" style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-wod="${w.id}" ${state.weightSelected.includes(w.id)?'checked':''} style="margin-top:4px;accent-color:var(--lime)"><span><b>${h(w.name)}</b><small>${h(w.format)}<br>${h(w.moves)}</small></span></label>`).join(''):'<p class="note">No listed weight-room circuits pass the conservative injury filter. Ask PT staff for an individualized, approved alternative.</p>';el.querySelectorAll('[data-wod]').forEach(input=>input.onchange=()=>{state.weightSelected=input.checked?[...new Set([...state.weightSelected,input.dataset.wod])]:state.weightSelected.filter(x=>x!==input.dataset.wod);save()})}
+  function renderWeightChoices(){const el=$('#weightChoices');if(!el)return;const allowed=allowedWods();el.innerHTML=allowed.length?allowed.map(w=>`<label class="exercise" style="display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-wod="${w.id}" ${state.weightSelected.includes(w.id)?'checked':''} style="margin-top:4px;accent-color:var(--lime)"><span><b>${h(w.name)}</b><small>${h(w.format)}<br>${h(w.moves)}</small></span></label>`).join(''):'<p class="note">No listed weight-room circuits pass the conservative injury filter. Ask PT staff for an individualized, approved alternative.</p>';el.querySelectorAll('[data-wod]').forEach(input=>input.onchange=()=>{state.weightSelected=input.checked?[...new Set([...state.weightSelected,input.dataset.wod])]:state.weightSelected.filter(x=>x!==input.dataset.wod);saveSetting('weightSelected')})}
   const wodExercises={
     circuit:[['air_squat','Air squats','reps'],['incline_pushup','Incline push-ups','reps'],['situps','Sit-ups','reps'],['bike_row','Easy bike / row','seconds']],
     rowcore:[['rowing','Rowing','seconds'],['deadbug_plank','Dead bugs / plank','reps']],
@@ -299,14 +610,31 @@ function setSetup(){$('#splitSetup').hidden=false;if(typeof showUpdateBanner==='
     lower:[['air_squat','Air squats','reps'],['glute_bridge','Glute bridges','reps'],['calf_raise','Calf raises','reps']],
     emom:[['air_squat','Air squats','reps'],['pushups','Push-ups','reps'],['crunch','Crunches','reps']]
   };
-  function previousBest(id,metric){const values=state.performanceLog.filter(x=>(x.movementId||x.id)===id&&Number.isFinite(x[metric])&&x[metric]>=0).map(x=>x[metric]);return values.length?Math.max(...values):null}
+  function previousBest(id,metric){
+    return bestValue(state.performanceLog.filter(x=>(x.movementId||x.id)===id),metric);
+  }
+  function bestValue(rows,key){
+    return rows.reduce((best,row)=>Number.isFinite(row[key])&&row[key]>=0?Math.max(best??0,row[key]):best,null);
+  }
   function entryFields(id,metric='reps',prefix='record'){
     const bestR=previousBest(id,metric),bestW=previousBest(id,'weight');
     return `<div class="logfields"><label>${metric==='seconds'?'Time (seconds)':'Reps completed'}<input type="number" min="0" step="1" inputmode="numeric" data-log-id="${h(id)}" data-metric="${metric}" data-key="${prefix}" placeholder="Optional"></label><label>Weight used (lb)<input type="number" min="0" step="0.5" inputmode="decimal" data-weight-id="${h(id)}" data-key="${prefix}" placeholder="Optional · 0 = bodyweight"></label></div>${bestR!==null||bestW!==null?`<p class="muted-mini">Previous best: ${bestR===null?'—':bestR+' '+(metric==='seconds'?'sec':'reps')} · ${bestW===null?'—':bestW+' lb'}</p>`:''}`;
   }
-  function recordEntries(container){const root=document.querySelector(container);if(!root)return;root.querySelectorAll('[data-log-id]').forEach(input=>{const id=input.dataset.logId,metric=input.dataset.metric,weight=root.querySelector(`[data-weight-id="${id}"]`);const v=input.value.trim(),w=weight?.value.trim()||'';if(v===''&&w==='')return;const entry={id,name:input.closest('.record')?.querySelector('strong')?.textContent||state.current?.variants?.[0]||id,metric,date:Date.now(),session:state.sessionStarted};if(v!=='')entry[metric]=Number(v);if(w!=='')entry.weight=Number(w);if(!Number.isFinite(entry[metric])&&v!==''||!Number.isFinite(entry.weight)&&w!=='')return;entry.name=state.stage==='weight'?entry.name:document.querySelector('#activeMovement')?.textContent||entry.name;entry.movementId=id;entry.id=newRecordId();state.performanceLog.push(entry);state.sessionLog.push(entry)});save()}
-  function sessionSummary(){const rows=state.sessionLog||[];const grouped=new Map();for(const r of rows){const key=r.movementId||r.id;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)}return [...grouped].map(([id,entries])=>{const r=entries[entries.length-1],earlier=state.performanceLog.filter(x=>(x.movementId||x.id)===id&&x.session!==state.sessionStarted);const best=(a,k)=>{const v=a.filter(x=>Number.isFinite(x[k])).map(x=>x[k]);return v.length?Math.max(...v):null};const previousReps=best(earlier,r.metric),previousWeight=best(earlier,'weight'),currentReps=best(entries,r.metric),currentWeight=best(entries,'weight');const improvement=[];if(previousReps!==null&&currentReps!==null&&currentReps>previousReps)improvement.push('+'+(currentReps-previousReps)+' '+(r.metric==='seconds'?'sec':'reps'));if(previousWeight!==null&&currentWeight!==null&&currentWeight>previousWeight)improvement.push('+'+(currentWeight-previousWeight)+' lb');return `<tr><td>${h(r.name)}</td><td>${currentReps===null?'—':currentReps+' '+(r.metric==='seconds'?'sec':'reps')}${currentWeight===null?'':' · '+currentWeight+' lb'}</td><td>${improvement.length?`<span class="gain">${improvement.join(' · ')}</span>`:previousReps===null&&previousWeight===null?'Baseline':'—'}</td></tr>`}).join('')}
-  function renderWeight(){const ids=state.weightSelected.filter(id=>allowedWods().some(w=>w.id===id));const w=weightWods.find(w=>w.id===ids[state.weightIndex]);if(!w){completeWorkout();return}$('#roundLabel').textContent=`WEIGHT ROOM · ${state.weightIndex+1} OF ${ids.length}`;$('#levelLabel').textContent='SELF-PACED';const entries=(wodExercises[w.id]||[]).map(([id,name,metric])=>`<div class="record"><strong>${h(name)}</strong>${entryFields(id,metric,'wod')}</div>`).join('');$('#stage').innerHTML=`<article class="card"><span class="pill">Weight room · Workout ${state.weightIndex+1} of ${ids.length}</span><h2>${h(w.name)}</h2><p class="dose">${h(w.format)}</p><p class="desc">${h(w.moves)}</p><p class="note">Optional performance log: enter total reps/time and weight for each exercise. For multiple rounds, record your best completed set consistently. Weight is in pounds.</p><div id="weightRecords">${entries}</div><div class="runmeta">Choose safe loads and follow medical restrictions. Increasing weight is not required.</div><div class="actions"><button class="action primary" id="weightNext">${state.weightIndex===ids.length-1?'Finish weight-room session':'Workout complete → Next'}</button><button class="action" id="weightPause">Save &amp; come back later</button></div></article>`;addExtras();$('#weightNext').onclick=()=>{recordPartner();recordEntries('#weightRecords');state.weightIndex++;save();const advance=()=>{if(state.weightIndex>=ids.length)completeWorkout();else showSession()};if(hrDue())heartCheck(advance);else advance()};$('#weightPause').onclick=()=>{save();setSetup()}}
+  function validLogInputs(){
+    const selectors='[data-log-id],[data-weight-id],[data-partner-id],[data-partner-weight]';
+    for(const input of $('#stage').querySelectorAll(selectors)){
+      const max=input.matches('[data-weight-id],[data-partner-weight]')?3000:input.dataset.metric==='seconds'?86400:10000;
+      if(input.validity.badInput || input.value!==''&&!inRange(Number(input.value),0,max)){
+        alert(`Enter a value from 0 to ${max}, or leave the field blank.`);
+        input.focus();
+        return false;
+      }
+    }
+    return true;
+  }
+  function recordEntries(container){const root=document.querySelector(container);if(!root)return;root.querySelectorAll('[data-log-id]').forEach(input=>{const id=input.dataset.logId,metric=input.dataset.metric,weight=root.querySelector(`[data-weight-id="${id}"]`);const v=input.value.trim(),w=weight?.value.trim()||'';if(v===''&&w==='')return;const entry={id,name:input.closest('.record')?.querySelector('strong')?.textContent||state.current?.variants?.[0]||id,metric,date:Date.now(),session:state.sessionStarted};if(v!=='')entry[metric]=Number(v);if(w!=='')entry.weight=Number(w);entry.name=state.stage==='weight'?entry.name:document.querySelector('#activeMovement')?.textContent||entry.name;entry.movementId=id;entry.id=newRecordId();try{validateRecord('performanceLog',entry);}catch(e){return;}state.performanceLog.push(entry);state.sessionLog.push(entry)});save()}
+  function sessionSummary(){const rows=state.sessionLog||[];const grouped=new Map();for(const r of rows){const key=r.movementId||r.id;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)}return [...grouped].map(([id,entries])=>{const r=entries[entries.length-1],earlier=state.performanceLog.filter(x=>(x.movementId||x.id)===id&&x.session!==state.sessionStarted);const metric=r.metric==='seconds'?'seconds':'reps';const previousReps=bestValue(earlier,metric),previousWeight=bestValue(earlier,'weight'),currentReps=bestValue(entries,metric),currentWeight=bestValue(entries,'weight');const improvement=[];if(previousReps!==null&&currentReps!==null&&currentReps>previousReps)improvement.push('+'+(currentReps-previousReps)+' '+(r.metric==='seconds'?'sec':'reps'));if(previousWeight!==null&&currentWeight!==null&&currentWeight>previousWeight)improvement.push('+'+(currentWeight-previousWeight)+' lb');return `<tr><td>${h(r.name)}</td><td>${currentReps===null?'—':currentReps+' '+(r.metric==='seconds'?'sec':'reps')}${currentWeight===null?'':' · '+currentWeight+' lb'}</td><td>${improvement.length?`<span class="gain">${improvement.join(' · ')}</span>`:previousReps===null&&previousWeight===null?'Baseline':'—'}</td></tr>`}).join('')}
+  function renderWeight(){const ids=state.weightSelected.filter(id=>allowedWods().some(w=>w.id===id));const w=weightWods.find(w=>w.id===ids[state.weightIndex]);if(!w){completeWorkout();return}$('#roundLabel').textContent=`WEIGHT ROOM · ${state.weightIndex+1} OF ${ids.length}`;$('#levelLabel').textContent='SELF-PACED';const entries=(wodExercises[w.id]||[]).map(([id,name,metric])=>`<div class="record"><strong>${h(name)}</strong>${entryFields(id,metric,'wod')}</div>`).join('');$('#stage').innerHTML=`<article class="card"><span class="pill">Weight room · Workout ${state.weightIndex+1} of ${ids.length}</span><h2>${h(w.name)}</h2><p class="dose">${h(w.format)}</p><p class="desc">${h(w.moves)}</p><p class="note">Optional performance log: enter total reps/time and weight for each exercise. For multiple rounds, record your best completed set consistently. Weight is in pounds.</p><div id="weightRecords">${entries}</div><div class="runmeta">Choose safe loads and follow medical restrictions. Increasing weight is not required.</div><div class="actions"><button class="action primary" id="weightNext">${state.weightIndex===ids.length-1?'Finish weight-room session':'Workout complete → Next'}</button><button class="action" id="weightPause">Save &amp; come back later</button></div></article>`;addExtras();$('#weightNext').onclick=()=>{if(!validLogInputs())return;recordPartner();recordEntries('#weightRecords');state.weightIndex++;save();const advance=()=>{if(state.weightIndex>=ids.length)completeWorkout();else showSession()};if(hrDue())heartCheck(advance);else advance()};$('#weightPause').onclick=()=>{save();setSetup()}}
   function clockMinutes(){const d=new Date();return d.getHours()*60+d.getMinutes()}
   function ptFinisherDue(){return state.mode==='pt'&&clockMinutes()>=396&&clockMinutes()<420}
   function sessionDue(){return state.mode==='home'&&Date.now()>=state.sessionEnd}
@@ -314,7 +642,19 @@ function setSetup(){$('#splitSetup').hidden=false;if(typeof showUpdateBanner==='
   function selectFirst(){const pool=eligible().filter(m=>state.startCategory==='all'||m.group===state.startCategory||(state.startCategory==='cardio'&&isExplosive(m)));return adaptivePick(pool)||nextMove()}
   function selectFinisher(){const pool=eligible().filter(m=>['full','core','upper'].includes(m.group)&&m.id!==state.current?.id&&m.group!==state.lastGroup);return pool[Math.floor(Math.random()*pool.length)]||eligible()[0]}
   function enterFinisher(prepSeconds){if(state.finisher)return;state.finisher=true;state.finisherScaled=false;state.moveEnd=0;state.current=selectFinisher();state.feedback=initialFeedback();beginTransition('finisher',prepSeconds)}
-  function completeWorkout(){partner=null;state.calendar=state.calendar||[];if(!state.calendar.some(x=>x.id===state.sessionStarted))state.calendar.push({id:state.sessionStarted,date:Date.now(),mode:state.mode,place:state.place});state.stage='done';state.sessions++;save();showSession()}
+  function completeWorkout(){
+    if(!activeWorkout())return;
+    heartDialogCleanup?.();
+    closeBank();
+    state.stage='done';
+    clearPartner();
+    if(state.sessionStarted>0&&!state.calendar.some(x=>String(x.id)===String(state.sessionStarted))){
+      state.calendar.push({id:state.sessionStarted,date:Date.now(),mode:state.mode,place:state.place});
+      state.sessions++;
+    }
+    save();
+    showSession();
+  }
 
 
   function activeInjuries(){return [...(state.injured?(state.injuries||[]):[]),...(partner?.injuries||[])]}
@@ -346,20 +686,39 @@ function setSetup(){$('#splitSetup').hidden=false;if(typeof showUpdateBanner==='
   function eligible(){return movementBank.filter(m=>!unavailable.has(m.id)&&(!state.quiet||state.mode!=='home'||!isExplosive(m))&&(!state.recovery||state.mode!=='home'||['deadbug','bridge','hinge','snowangel'].includes(m.id))&&(state.mode==='home'? (!m.gear||state.gear?.includes(m.gear))&&!['Bar station','Stair station','Wall station'].includes(m.kind):m.where.includes(state.place))&&!injuryExcluded(m))}
   function levelFor(m){return Math.max(1,Math.min(4,state.preferences[m.id]||state.level||2))}
   function nextMove(){let choices=eligible().filter(m=>m.id!==state.current?.id&&m.group!==state.lastGroup);if(state.round<state.lastLowerRound+3)choices=choices.filter(m=>m.group!=='lower');if(!choices.length)choices=eligible().filter(m=>m.id!==state.current?.id);const fresh=choices.filter(m=>!state.history.slice(-7).some(x=>x.id===m.id));const pool=fresh.length?fresh:choices;return adaptivePick(pool)||eligible()[0]}
-  function start(){state.hrChecked=false;state.hrResult=null;unavailable.clear();partnerResults=[];state.partnerSession=!!partner;if(state.mode==='pt'&&state.place==='WR'){const ids=state.weightSelected.filter(id=>allowedWods().some(w=>w.id===id));if(!ids.length){alert('Select at least one available weight-room workout.');return}state.sessionStarted=Date.now();state.sessionLog=[];state.weightIndex=0;state.round=0;state.finisher=false;state.stage='weight';save();showSession();return}if(!eligible().length){alert('No movements are available for this injury selection. Do not begin this workout; ask PT staff for an approved alternative.');return}state.sessionStarted=Date.now();state.sessionLog=[];state.moveEnd=0;state.runEnd=0;state.finisherScaled=false;renderRunOptions();state.homeMinutes=Number($('#lengthSelect').value);state.homeSpace=$('#spaceSelect').value;state.startCategory=$('#startCategory').value;state.sessionEnd=state.mode==='home'?Date.now()+state.homeMinutes*60000:0;state.finisher=false;state.finisherDone=false;state.finisherRun=false;state.round=0;state.activityCount=0;state.focusSlot=state.mode==='pt'&&state.place==='SFH'?1+Math.floor(Math.random()*3):0;state.focusDone=false;state.focusEnd=0;state.lastRBRunCategory=null;state.lastGroup=null;state.lastLowerRound=-99;state.current=selectFirst();state.feedback=initialFeedback();state.stage='move';save();if(shouldFinish())enterFinisher(30);else beginTransition('move',30)}
-  function resumeOrStart(){if(['move','run','transition','finisher','focus'].includes(state.stage)&&state.current){showSession();return}start()}
-  function showSession(){$('#splitSetup').hidden=true;$('#extraHome').hidden=true;$('#partnerSetup').hidden=true;clearInterval(tick);$('#profileSetup').hidden=true;$('#injurySetup').hidden=true;$('#modeSetup').hidden=true;$('#setup').hidden=true;$('#outdoorSetup').hidden=true;$('#runSetup').hidden=true;$('#weightSetup').hidden=true;$('#session').hidden=false;$('#roundLabel').textContent=state.stage==='done'?'WORKOUT COMPLETE':state.finisher?'FINAL FINISHER':`STATION ${state.round+1} · ${state.mode==='pt'?'PT':'AT HOME'}`;$('#levelLabel').textContent=state.current?`${(modified(state.current,levelFor(state.current))?'Modified Normal':levels[levelFor(state.current)-1]).toUpperCase()} · ${state.current.group.toUpperCase()}`:'COMPLETE';$('#bar').parentElement.hidden=true;$('#history').innerHTML=state.history.slice(-5).map(x=>`<span>${h(x.name)} · ${h(x.group)}</span>`).join('');if(state.stage==='move')renderMove();else if(state.stage==='run')renderRun();else if(state.stage==='transition')renderTransition();else if(state.stage==='finisher')renderFinisher();else if(state.stage==='focus')renderFocus();else if(state.stage==='weight')renderWeight();else if(state.stage==='done')renderDone()}
+  function start(){state.hrChecked=false;state.hrResult=null;unavailable.clear();partnerResults=[];transferDialogs.forEach(closeTransferDialog);state.partnerSession=!!partner&&state.mode==='pt';if(state.mode==='pt'&&state.place==='WR'){const ids=state.weightSelected.filter(id=>allowedWods().some(w=>w.id===id));if(!ids.length){alert('Select at least one available weight-room workout.');return}state.sessionStarted=Date.now();state.sessionEnd=0;state.sessionLog=[];state.weightIndex=0;state.round=0;state.finisher=false;state.stage='weight';save();showSession();return}if(!eligible().length){alert('No movements are available for this injury selection. Do not begin this workout; ask PT staff for an approved alternative.');return}state.sessionStarted=Date.now();state.sessionLog=[];state.moveEnd=0;state.runEnd=0;state.finisherScaled=false;renderRunOptions();state.homeMinutes=Number($('#lengthSelect').value);state.homeSpace=$('#spaceSelect').value;state.startCategory=$('#startCategory').value;state.sessionEnd=state.mode==='home'?Date.now()+state.homeMinutes*60000:0;state.finisher=false;state.finisherDone=false;state.finisherRun=false;state.round=0;state.activityCount=0;state.focusSlot=state.mode==='pt'&&state.place==='SFH'?1+Math.floor(Math.random()*3):0;state.focusDone=false;state.focusEnd=0;state.lastRBRunCategory=null;state.lastGroup=null;state.lastLowerRound=-99;state.current=selectFirst();state.feedback=initialFeedback();state.stage='move';save();if(shouldFinish())enterFinisher(30);else beginTransition('move',30)}
+  function resumeOrStart(){
+    if(activeWorkout()){
+      if(state.partnerSession&&!partner){setSetup();return;}
+      if(sessionDue()){completeWorkout();return;}
+      if(state.current&&!eligible().includes(state.current)){
+        const replacement=adaptivePick(eligible());
+        if(!replacement){alert('No suitable movements remain. End the saved workout.');setSetup();return;}
+        state.current=replacement;
+        state.moveEnd=0;
+      }
+      showSession();
+      return;
+    }
+    start();
+  }
+  function showSession(){showUpdateBanner();$('#endWorkout').hidden=state.stage==='done';$('#splitSetup').hidden=true;$('#extraHome').hidden=true;$('#partnerSetup').hidden=true;clearInterval(tick);$('#profileSetup').hidden=true;$('#injurySetup').hidden=true;$('#modeSetup').hidden=true;$('#setup').hidden=true;$('#outdoorSetup').hidden=true;$('#runSetup').hidden=true;$('#weightSetup').hidden=true;$('#session').hidden=false;$('#roundLabel').textContent=state.stage==='done'?'WORKOUT COMPLETE':state.finisher?'FINAL FINISHER':`STATION ${state.round+1} · ${state.mode==='pt'?'PT':'AT HOME'}`;$('#levelLabel').textContent=state.current?`${(modified(state.current,levelFor(state.current))?'Modified Normal':levels[levelFor(state.current)-1]).toUpperCase()} · ${state.current.group.toUpperCase()}`:'COMPLETE';$('#bar').parentElement.hidden=true;$('#history').innerHTML=state.history.slice(-5).map(x=>`<span>${h(x.name)} · ${h(x.group)}</span>`).join('');if(state.stage==='move')renderMove();else if(state.stage==='run')renderRun();else if(state.stage==='transition')renderTransition();else if(state.stage==='finisher')renderFinisher();else if(state.stage==='focus')renderFocus();else if(state.stage==='weight')renderWeight();else if(state.stage==='done')renderDone()}
   function renderFinisher(){renderMove()}
-  function renderFinisherRunChoice(){if(sessionDue()||(state.mode==='pt'&&clockMinutes()>=420)){completeWorkout();return}const run=selectedRun();$('#stage').innerHTML=`<article class="card"><span class="pill">Finisher completed</span><h2>Optional final run</h2><p class="desc">If there's still time, complete ${h(run.label)}. Otherwise finish now — no extra run required.</p><div class="actions"><button class="action run" id="optionalRun">I have time to run →</button><button class="action primary" id="skipRun">Finish workout now</button></div></article>`;$('#optionalRun').onclick=()=>{state.finisherRun=true;state.stage='run';save();showSession()};$('#skipRun').onclick=completeWorkout}
+  function renderFinisherRunChoice(){if(runRestricted()||selectedRun().id==='homeRest'||sessionDue()||(state.mode==='pt'&&clockMinutes()>=420)){completeWorkout();return}const run=selectedRun();$('#stage').innerHTML=`<article class="card"><span class="pill">Finisher completed</span><h2>Optional final run</h2><p class="desc">If there's still time, complete ${h(run.label)}. Otherwise finish now — no extra run required.</p><div class="actions"><button class="action run" id="optionalRun">I have time to run →</button><button class="action primary" id="skipRun">Finish workout now</button></div></article>`;$('#optionalRun').onclick=()=>{state.finisherRun=true;state.stage='run';save();showSession()};$('#skipRun').onclick=completeWorkout}
   function durationFor(m){return Math.max(30,Math.min(60,Number(state.durations[state.profile+':'+m.id])||(state.profile==='200'?45:35))) }
   function modified(m,lv){return state.profile==='200'&&lv===1}
   const modifiedNames={"squat": "Partial squats with calf raises", "lunge": "Supported reverse lunges with a bottom pause", "split": "Shallow split squats with pulses", "skaterjump": "Lateral steps with shallow squat", "bridge": "Glute bridges with two-second squeeze", "hinge": "Good mornings with slow lowering", "hamwalk": "Bridge holds with alternating heel lifts", "calfraise": "Two-leg calf raises with slow lowering", "pogo": "Small ankle bounces with controlled pauses", "pushups": "Knee push-ups with shoulder taps", "handrelease": "Knee hand-release push-ups with slow lowering", "widepush": "Knee wide push-ups with bottom pause", "plyopush": "Knee push-ups with brisk press and slow lowering", "pikepush": "Downward-dog holds with alternating heel lifts", "shouldertaps": "Kneeling shoulder taps with two-second holds", "snowangel": "Partial reverse snow angels with pauses", "superman": "Prone chest lifts with two-second holds", "situps": "Partial curl-ups with alternating cross-body reaches", "legraise": "Bent-knee raises with slow lowering", "deadbug": "Dead bug holds with alternating heel taps", "hollow": "Dead bug holds with alternating arm reaches", "sideplank": "Knee side planks with small hip dips", "bicycle": "Slow bicycle crunches with brief pauses", "burpee": "Step-back squat thrusts with calf raise on standing", "mountain": "Slow cross-body mountain climbers", "bearcrawl": "Bear holds with alternating heel lifts", "inchworm": "Short inchworms with shoulder taps", "jumpjack": "Step jacks with shallow squats", "highknees": "Marching high knees with cross-body reaches", "broadjump": "Long steps with controlled knee drive", "tuckjump": "Squat knee drives with calf raise", "pullupbar": "Active hangs with gentle scapular pulls", "wall_sit": "Shallow wall sits with alternating heel raises", "stepups": "Low step-ups with controlled knee drive"};
-  function moveName(m,lv){return modified(m,lv)?(modifiedNames[m.id]||m.variants[0]):m.variants[lv-1]}
+  function quietLevel(m,lv){
+    if(state.mode!=='home'||!state.quiet)return lv;
+    while(lv>1&&/jump|hop|running|acceleration|fast high knees|explosive/i.test(m.variants[lv-1]))lv--;
+    return lv;
+  }
+  function moveName(m,lv){lv=quietLevel(m,lv);return modified(m,lv)?(modifiedNames[m.id]||m.variants[0]):m.variants[lv-1]}
   function ring(){return `<div class="timerRing" role="timer"><svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="50"/><circle class="arc" id="ringArc" cx="60" cy="60" r="50" stroke-dasharray="314.159" stroke-dashoffset="0"/></svg><strong id="ringNumber"></strong></div>`}
   function paintRing(left,total,showSeconds=false){const a=$('#ringArc'),n=$('#ringNumber');if(!a||!n)return; a.style.strokeDashoffset=314.159*(1-Math.max(0,Math.min(1,left/total)));n.textContent=left<=0?'✓':(showSeconds||left<=3)?Math.ceil(left):''}
-  function renderMove(){const m=state.current,lv=state.stage==='finisher'&&!state.finisherScaled?Math.min(4,levelFor(m)+1):levelFor(m),fin=state.stage==='finisher';if(fin&&state.finisherDone){renderFinisherRunChoice();return}if(!state.moveEnd){state.moveLength=Math.min(60,durationFor(m)+(fin?5:0));state.moveEnd=Date.now()+state.moveLength*1000;save()}const combo=modified(m,lv);$('#stage').innerHTML=`<article class="card"><div class="card-head"><span class="pill">${fin?'Final finisher':'Station '+(state.round+1)} · ${h(m.kind)}</span><span class="tag">${combo?'Modified normal':h(levels[lv-1])} · ${state.profile}</span></div><h2 id="activeMovement">${h(moveName(m,lv))}</h2><p class="dose">${h(m.muscles)}</p>${combo?`<p class="desc">Repeat this combined movement for the entire interval. Scale or stop if form breaks.</p>`:''}${ring()}<details class="runmeta"><summary>How to perform this movement</summary>${demo(m,lv)}</details><p class="clocklabel" id="moveStatus">Keep moving with good form</p><button class="swap" id="bankBtn">Browse categories · swap movement</button><p class="note">Change only feedback that needs adjustment.</p><div id="feedback"></div><div class="record" id="moveRecords"><strong>Record performance (optional)</strong>${entryFields(m.id,'reps','move')}</div><div class="actions"><button class="action primary" id="moveDone">${fin?'Finisher complete':'Next → transition to run'}</button><button class="action" id="pauseBtn">Save &amp; come back later</button>${fin?'<button class="action" id="finisherScale">Use normal difficulty</button>':''}</div></article>`;renderFeedback();addExtras();function update(){let left=Math.max(0,(state.moveEnd-Date.now())/1000);paintRing(left,state.moveLength);if(left<=0){$('#moveStatus').textContent='Set complete · give feedback or tap Next';clearInterval(tick)}}update();tick=setInterval(update,100);$('#moveDone').onclick=()=>{clearInterval(tick);state.moveEnd=0;recordPartner();recordEntries('#moveRecords');applyFeedback();if(fin){state.finisherDone=true;save();renderFinisherRunChoice()}else if(sessionDue())completeWorkout();else if(shouldFinish())enterFinisher();else {state.activityCount++;if(focusDue())beginTransition('focus');else beginTransition('run')}};$('#pauseBtn').onclick=()=>{state.moveEnd=0;save();setSetup()};$('#bankBtn').onclick=openBank;if(fin)$('#finisherScale').onclick=()=>{state.finisherScaled=true;state.moveEnd=0;save();showSession()}}
+  function renderMove(){const m=state.current,lv=state.stage==='finisher'&&!state.finisherScaled?Math.min(4,levelFor(m)+1):levelFor(m),fin=state.stage==='finisher';if(fin&&state.finisherDone){renderFinisherRunChoice();return}if(!state.moveEnd){state.moveLength=Math.min(60,durationFor(m)+(fin?5:0));state.moveEnd=Date.now()+state.moveLength*1000;save()}const combo=modified(m,lv);$('#stage').innerHTML=`<article class="card"><div class="card-head"><span class="pill">${fin?'Final finisher':'Station '+(state.round+1)} · ${h(m.kind)}</span><span class="tag">${combo?'Modified normal':h(levels[lv-1])} · ${state.profile}</span></div><h2 id="activeMovement">${h(moveName(m,lv))}</h2><p class="dose">${h(m.muscles)}</p>${combo?`<p class="desc">Repeat this combined movement for the entire interval. Scale or stop if form breaks.</p>`:''}${ring()}<details class="runmeta"><summary>How to perform this movement</summary>${demo(m,lv)}</details><p class="clocklabel" id="moveStatus">Keep moving with good form</p><button class="swap" id="bankBtn">Browse categories · swap movement</button><p class="note">Change only feedback that needs adjustment.</p><div id="feedback"></div><div class="record" id="moveRecords"><strong>Record performance (optional)</strong>${entryFields(m.id,'reps','move')}</div><div class="actions"><button class="action primary" id="moveDone">${fin?'Finisher complete':'Next → transition to run'}</button><button class="action" id="pauseBtn">Save &amp; come back later</button>${fin?'<button class="action" id="finisherScale">Use normal difficulty</button>':''}</div></article>`;renderFeedback();addExtras();function update(){let left=Math.max(0,(state.moveEnd-Date.now())/1000);paintRing(left,state.moveLength);if(left<=0){$('#moveStatus').textContent='Set complete · give feedback or tap Next';clearInterval(tick)}}update();tick=setInterval(update,100);$('#moveDone').onclick=()=>{if(!validLogInputs())return;clearInterval(tick);state.moveEnd=0;recordPartner();recordEntries('#moveRecords');applyFeedback();if(fin){state.finisherDone=true;save();renderFinisherRunChoice()}else if(sessionDue())completeWorkout();else if(shouldFinish())enterFinisher();else {state.activityCount++;if(focusDue())beginTransition('focus');else beginTransition('run')}};$('#pauseBtn').onclick=()=>{state.moveEnd=0;save();setSetup()};$('#bankBtn').onclick=openBank;if(fin)$('#finisherScale').onclick=()=>{state.finisherScaled=true;state.moveEnd=0;save();showSession()}}
   function renderFeedback(){const defs=[['effort','Workout difficulty'],['balance','Balance'],['power','Explosiveness']];$('#feedback').innerHTML=defs.map(([id,label])=>`<div class="feedback-item"><div class="feedback-head"><div><strong>${label}</strong><div class="muted-mini">${state.feedback[id]==='good'?'Keep as is':state.feedback[id]==='easy'?'Increase next time':'Reduce next time'}</div></div><button class="ghost" data-edit="${id}">${state.editing===id?'Close':'Change'}</button></div>${state.editing===id?`<div class="feedback-options">${[['easy','Easy'],['good','Good'],['hard','Hard']].map(([v,t])=>`<button data-field="${id}" data-value="${v}" class="${state.feedback[id]===v?'selected':''}">${t}</button>`).join('')}</div>`:''}</div>`).join('');document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{state.editing=state.editing===b.dataset.edit?null:b.dataset.edit;renderFeedback()});document.querySelectorAll('[data-field]').forEach(b=>b.onclick=()=>{state.feedback[b.dataset.field]=b.dataset.value;renderFeedback();save()})}
-  function applyFeedback(){const m=state.current;const completedName=moveName(m,state.stage==='finisher'&&!state.finisherScaled?Math.min(4,levelFor(m)+1):levelFor(m));const key=state.profile+':'+m.id;state.durations[key]=Math.max(30,Math.min(60,durationFor(m)+(state.feedback.effort==='easy'?5:state.feedback.effort==='hard'?-5:0)));state.easyStreak=state.easyStreak||{};state.easyStreak[m.id]=state.feedback.effort==='easy'?(state.easyStreak[m.id]||0)+1:0;let delta=state.feedback.effort==='easy'&&state.easyStreak[m.id]>=2?1:state.feedback.effort==='hard'?-1:0;if(state.feedback.balance==='hard'||state.feedback.power==='hard')delta=Math.min(delta,-1);state.preferences[m.id]=Math.max(1,Math.min(4,levelFor(m)+delta));state.history.push({id:m.id,name:completedName,group:m.group});state.lastGroup=m.group;if(m.group==='lower')state.lastLowerRound=state.round;state.editing=null;save()}
+  function applyFeedback(){const m=state.current;const completedName=moveName(m,state.stage==='finisher'&&!state.finisherScaled?Math.min(4,levelFor(m)+1):levelFor(m));const key=state.profile+':'+m.id;state.durations[key]=Math.max(30,Math.min(60,durationFor(m)+(state.feedback.effort==='easy'?5:state.feedback.effort==='hard'?-5:0)));state.easyStreak=state.easyStreak||{};state.easyStreak[m.id]=state.feedback.effort==='easy'?(state.easyStreak[m.id]||0)+1:0;let delta=state.feedback.effort==='easy'&&state.easyStreak[m.id]>=2?1:state.feedback.effort==='hard'?-1:0;if(state.feedback.balance==='hard'||state.feedback.power==='hard')delta=Math.min(delta,-1);state.preferences[m.id]=Math.max(1,Math.min(4,levelFor(m)+delta));state.history.push({id:newRecordId(),movementId:m.id,name:completedName,group:m.group,date:Date.now(),session:state.sessionStarted});state.lastGroup=m.group;if(m.group==='lower')state.lastLowerRound=state.round;state.editing=null;save()}
   function transitionDuration(){const values=Object.values(state.feedback);return values.includes('hard')?20:values.includes('easy')?10:15}
   function beginTransition(to,seconds){if(hrDue()){heartCheck(()=>beginTransition(to,seconds));return;}if(to==='run'){assignRun();state.runEnd=0;}state.transitionTo=to;state.transitionLength=seconds??transitionDuration();state.transitionEnd=Date.now()+state.transitionLength*1000;state.stage='transition';save();showSession()}
   function finishTransition(){clearInterval(tick);if(sessionDue()){completeWorkout();return}if(state.transitionTo!=='finisher'&&shouldFinish()){enterFinisher();return}if(state.transitionTo==='move'&&sessionDue()){completeWorkout();return}if(state.transitionTo==='move'&&shouldFinish()){enterFinisher();return}state.stage=state.transitionTo;if(state.stage==='focus'&&!state.focusEnd)state.focusEnd=Date.now()+120000;save();showSession()}
@@ -382,9 +741,10 @@ function setSetup(){$('#splitSetup').hidden=false;if(typeof showUpdateBanner==='
   function renderTransition(){
     const goingRun=state.transitionTo==='run';
     const run=selectedRun(),m=state.current,lv=m?(state.transitionTo==='finisher'?Math.min(4,levelFor(m)+1):levelFor(m)):2;
-    const destination=state.transitionTo==='focus'?'Grey area · SFH':goingRun?runDestination(run):movementDestination(m);
-    const activity=state.transitionTo==='focus'?'Meet with Focus Group on the Grey':goingRun?run.label:(m?moveName(m,lv):'Next movement');
-    const detail=state.transitionTo==='focus'?'2-minute focus group meeting':goingRun?run.detail:(m?`${levels[lv-1]} · ${m.muscles}`:'');
+    const resting=goingRun&&(runRestricted()||run.id==='homeRest');
+    const destination=state.transitionTo==='focus'?'Grey area · SFH':resting?'Safe recovery area':goingRun?runDestination(run):movementDestination(m);
+    const activity=state.transitionTo==='focus'?'Meet with Focus Group on the Grey':resting?'Recovery / No running':goingRun?run.label:(m?moveName(m,lv):'Next movement');
+    const detail=state.transitionTo==='focus'?'2-minute focus group meeting':resting?'Rest or move gently within your restrictions.':goingRun?run.detail:(m?`${levels[lv-1]} · ${m.muscles}`:'');
     $('#stage').innerHTML=`<article class="card"><div class="card-head"><span class="pill">Transition · ${goingRun?'Run':'Movement'}</span></div><p class="tag" style="margin-top:20px">GO TO</p><h2 style="margin-top:6px">${h(destination)}</h2><div class="runmeta" style="border:1px solid var(--line);background:#253829"><strong style="display:block;color:var(--lime);font-size:18px;margin-bottom:5px">UP NEXT: ${h(activity)}</strong>${h(detail)}</div>${goingRun?paceGuide(run):''}${!goingRun&&state.transitionTo!=='focus'&&m?demo(m,lv):''}${ring()}<p class="clocklabel">Move toward your station now · starts automatically at zero</p><div class="actions"><button class="action primary" id="startNow" type="button">Start Now →</button><button class="action" id="pauseTransition" type="button">Pause session</button></div></article>`;
     $('#startNow').onclick=finishTransition;
     $('#pauseTransition').onclick=()=>{save();setSetup()};
@@ -402,17 +762,18 @@ function setSetup(){$('#splitSetup').hidden=false;if(typeof showUpdateBanner==='
    }
    function renderRun(){
      const run=selectedRun();
-     const restricted=runRestricted()||run.id==='homeRest';const timedRB=state.mode==='pt'&&state.place==='RB'&&run.id.startsWith('rb');
+     const restricted=runRestricted()||run.id==='homeRest';const optional=state.mode==='home'&&state.homeRun==='optional'&&!restricted;const timedRB=state.mode==='pt'&&state.place==='RB'&&run.id.startsWith('rb');
      if(timedRB&&!state.runEnd){state.runEnd=Date.now()+240000;save()}
-     $('#stage').innerHTML=`<article class="card"><div class="card-head"><span class="pill">Run interval</span><span class="tag">${timedRB?(restricted?'4-minute recovery':'4-minute run'):'Your pace'}</span></div>${timedRB?'': '<div class="runicon">↗</div>'}<h2>${restricted?'Recovery / No running':h(run.label)}</h2><p class="desc">${restricted?'Running is excluded for this injury selection. Follow approved recovery instructions from PT staff.':h(run.detail)}</p>${restricted?'':paceGuide(run)}${restricted?'':`<div class="record"><label>How was your running pace? <select id="runFeedback"><option value="">No feedback</option><option value="fast">Too fast</option><option value="good">Good pace</option><option value="slow">Too slow</option></select></label></div>`}${timedRB?`${ring()}<p class="clocklabel" id="runStatus">4-minute interval · seconds remaining</p>`:''}<div class="runmeta">Lower-body movements are spaced out because running also loads the legs. Use a controlled effort on hills and sprints.</div><div class="actions"><button class="action run" id="runDone" type="button">${restricted?'Continue → Next':timedRB?'Finish run → Next':'Run complete → Next'}</button><button class="action" id="backMove" type="button">Back to movement</button></div></article>`;
+     $('#stage').innerHTML=`<article class="card"><div class="card-head"><span class="pill">Run interval</span><span class="tag">${timedRB?(restricted?'4-minute recovery':'4-minute run'):'Your pace'}</span></div>${timedRB?'': '<div class="runicon">↗</div>'}<h2>${restricted?'Recovery / No running':h(run.label)}</h2><p class="desc">${runRestricted()?'Running is excluded for this injury selection. Follow approved recovery instructions from PT staff.':h(run.detail)}</p>${restricted?'':paceGuide(run)}${restricted?'':`<div class="record"><label>How was your running pace? <select id="runFeedback"><option value="">No feedback</option><option value="fast">Too fast</option><option value="good">Good pace</option><option value="slow">Too slow</option></select></label></div>`}${timedRB?`${ring()}<p class="clocklabel" id="runStatus">4-minute interval · seconds remaining</p>`:''}<div class="runmeta">Lower-body movements are spaced out because running also loads the legs. Use a controlled effort on hills and sprints.</div><div class="actions"><button class="action run" id="runDone" type="button">${restricted?'Continue → Next':timedRB?'Finish run → Next':'Run complete → Next'}</button>${optional?'<button class="action" id="skipHomeRun" type="button">Skip run</button>':''}<button class="action" id="backMove" type="button">Back to movement</button></div></article>`;
      if(timedRB){
        function update(){const left=Math.max(0,(state.runEnd-Date.now())/1000);paintRing(left,240,true);if(left===0){$('#runStatus').textContent='4 minutes complete · tap Finish run';clearInterval(tick)}}
        update();if(state.runEnd>Date.now())tick=setInterval(update,200);
      }
      $('#runDone').onclick=()=>{if(!restricted)saveRunFeedback(run,$('#runFeedback')?.value);clearInterval(tick);state.runEnd=0;if(state.finisherRun){completeWorkout();return}state.round++;state.activityCount++;state.feedback=initialFeedback();if(sessionDue())completeWorkout();else if(shouldFinish())enterFinisher();else{state.current=nextMove();if(!state.current){completeWorkout();return}if(focusDue())beginTransition('focus');else beginTransition('move')}};
+     if(optional)$('#skipHomeRun').onclick=()=>{$('#runFeedback').value='';$('#runDone').click();};
      $('#backMove').onclick=()=>{clearInterval(tick);state.runEnd=0;state.stage='move';save();showSession()};
    }
-  function renderDone(){showUpdateBanner();$('#bar').style.width='100%';const count=state.sessionLog.length;$('#stage').innerHTML=`<article class="card done"><div class="emoji">✦</div><span class="pill">Session saved</span><h2>Workout complete.</h2><p>You completed <strong>${state.place==='WR'&&state.mode==='pt'?state.weightIndex+' selected weight-room workouts':state.round+' movement + run stations'}</strong>${state.finisher?' and your finisher.':'.'}</p><p style="margin-top:12px">${count} performance entries recorded this session.</p>${count?`<table class="summary-table"><thead><tr><th>Movement</th><th>This session (best)</th><th>Improvement vs. prior best</th></tr></thead><tbody>${sessionSummary()}</tbody></table>`:'<p class="note">No reps or weights recorded. Recording is always optional.</p>'}<p class="note">Improvement compares the same movement against earlier saved sessions. More reps or more weight are shown separately; they do not prove improved performance if form, range of motion, or difficulty changed.</p><div class="actions"><button class="action primary" id="againBtn">Start another session</button><button class="action" id="bankDoneBtn">Review movement bank</button></div></article>`;addTransfer();$('#againBtn').onclick=()=>{partnerResults=[];state.partnerSession=false;state.stage='setup';save();setSetup()};$('#bankDoneBtn').onclick=openBank}
+  function renderDone(){showUpdateBanner();$('#bar').style.width='100%';$('#endWorkout').hidden=true;const count=state.sessionLog.length;$('#stage').innerHTML=`<article class="card done"><div class="emoji">✦</div><span class="pill">Session saved</span><h2>Workout complete.</h2><p>You completed <strong>${state.place==='WR'&&state.mode==='pt'?h(state.weightIndex)+' selected weight-room workouts':h(state.round)+' movement + run stations'}</strong>${state.finisher?' and your finisher.':'.'}</p><p style="margin-top:12px">${count} performance entries recorded this session.</p>${count?`<table class="summary-table"><thead><tr><th>Movement</th><th>This session (best)</th><th>Improvement vs. prior best</th></tr></thead><tbody>${sessionSummary()}</tbody></table>`:'<p class="note">No reps or weights recorded. Recording is always optional.</p>'}<p class="note">Improvement compares the same movement against earlier saved sessions. More reps or more weight are shown separately; they do not prove improved performance if form, range of motion, or difficulty changed.</p><div class="actions"><button class="action primary" id="againBtn">Start another session</button><button class="action" id="bankDoneBtn">Review movement bank</button></div></article>`;addTransfer();$('#againBtn').onclick=()=>{partnerResults=[];state.partnerSession=false;state.stage='setup';save();setSetup()};$('#bankDoneBtn').onclick=openBank}
   function openBank(){const cat=state.category;$('#exerciseList').innerHTML=`<div class="category-tabs">${categories.map(([id,label])=>`<button class="catbtn ${cat===id?'active':''}" data-cat="${id}">${label}</button>`).join('')}</div>`+eligible().filter(m=>cat==='all'||m.group===cat||(cat==='cardio'&&isExplosive(m))).map(m=>{const lv=levelFor(m);return `<div class="exercise"><b>${h(moveName(m,lv))}</b><span class="tiny">${h(m.kind)}</span><small>${h(m.muscles)} · ${h(modified(m,lv)?'Modified Normal':levels[lv-1])}<br>${m.variants.map((v,i)=>`${modified(m,i+1)?'Modified Normal':levels[i]}: ${h(moveName(m,i+1))}`).join(' · ')}</small><button class="swap chooseMove" data-id="${m.id}">Choose this movement</button></div>`}).join('');$('#modal').classList.add('open');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{state.category=b.dataset.cat;save();openBank()});document.querySelectorAll('.chooseMove').forEach(b=>b.onclick=()=>{const chosen=eligible().find(m=>m.id===b.dataset.id);if(chosen){state.current=chosen;state.moveEnd=0;state.feedback=initialFeedback();state.stage='move';save();closeBank();showSession()}})}
   function closeBank(){$('#modal').classList.remove('open')}
   // A static GitHub Pages site can check its own HTML for a newer embedded version.
@@ -423,22 +784,32 @@ function setSetup(){$('#splitSetup').hidden=false;if(typeof showUpdateBanner==='
     const x=a.split('.').map(Number),y=b.split('.').map(Number);
     for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0;
   }
-  function safeToUpdate(){return state.stage==='setup'||state.stage==='done'}
+  function safeToUpdate(){return !activeWorkout() && !partner && !partnerResults.length;}
   function showUpdateBanner(){
     const visible=!!availableVersion&&availableVersion!==dismissedVersion&&safeToUpdate();
     $('#updateBanner').hidden=!visible;
     if(visible)$('#updateMessage').textContent=`Version ${availableVersion} is available. Refresh after your workout; saved history and preferences will be kept.`;
   }
+  let updateCheckPending = false;
+  let lastUpdateCheck = 0;
   async function checkForUpdates(){
-    if(location.protocol==='file:')return;
+    if(!['http:','https:'].includes(location.protocol)||updateCheckPending||Date.now()-lastUpdateCheck<60_000)return;
+    updateCheckPending=true;
+    lastUpdateCheck=Date.now();
     try{
-      const url=new URL(location.href);url.searchParams.set('moveMixCheck',String(Date.now()));
-      const response=await fetch(url.href,{cache:'no-store'});
+      const url=new URL('version.json',location.href);
+      const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'same-origin'});
       if(!response.ok)return;
-      const html=await response.text();
-      const match=html.match(/<meta\s+name=["']move-mix-version["']\s+content=["'](\d+\.\d+\.\d+)["']/i);
-      if(match&&compareVersions(match[1],APP_VERSION)>0){availableVersion=match[1];showUpdateBanner()}
-    }catch(e){/* Offline or network unavailable; current workout continues. */}
+      const content=await response.text();
+      if(content.length>512)return;
+      const data=JSON.parse(content);
+      checkFields(data,['version'],'version manifest');
+      if(typeof data.version==='string'&&/^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(data.version)){
+        availableVersion=compareVersions(data.version,APP_VERSION)>0?data.version:null;
+        showUpdateBanner();
+      }
+    }catch(e){/* Offline or invalid manifest. Keep the current workout running. */}
+    finally{updateCheckPending=false;}
   }
 const QR=(function(){const mods={'./QR8bitByte':function(module,exports,require){
 var QRMode = require('./QRMode');
@@ -1686,25 +2057,180 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 module.exports = QRCode;
 
 }},cache={};function req(n){if(cache[n])return cache[n].exports;const m=cache[n]={exports:{}};mods[n](m,m.exports,req);return m.exports}return req("./index")})();
-function adaptivePick(pool){if(!pool.length)return null;const pf=[...state.pfraRecords].sort((a,b)=>b.date-a.date)[0]||{};const push=Math.min(pf.pushups??40,partner?.pushups??40),sit=Math.min(pf.situps??40,partner?.situps??40);const weighted=pool.map(m=>({m,w:1+(m.id==='handrelease'&&push<40?2:0)+(m.id==='situps'&&sit<40?2:0)}));let n=Math.random()*weighted.reduce((a,x)=>a+x.w,0);for(const x of weighted){n-=x.w;if(n<=0)return x.m}return pool[0]}
+function adaptivePick(pool){if(!pool.length)return null;const pf=[...state.pfraRecords].sort((a,b)=>recordDate(b)-recordDate(a))[0]||{};const push=Math.min(integerIn(pf.pushups,0,300)?pf.pushups:40,partner?.pushups??40),sit=Math.min(integerIn(pf.situps,0,200)?pf.situps:40,partner?.situps??40);const weighted=pool.map(m=>({m,w:1+(m.id==='handrelease'&&push<40?2:0)+(m.id==='situps'&&sit<40?2:0)}));let n=Math.random()*weighted.reduce((a,x)=>a+x.w,0);for(const x of weighted){n-=x.w;if(n<=0)return x.m}return pool[0]}
 const movementInstructions={"squat": ["Stand with feet about shoulder width, toes slightly out.", "Bend hips and knees, then drive through the whole foot to stand.", "Keep knees tracking over toes; do not collapse inward.", "Partial: shorten depth; jump: land softly and reset; pistol: use support and a comfortable single-leg depth."], "lunge": ["Stand tall with feet hip width.", "Step backward, bend both knees, then push through the front foot to return; alternate sides.", "Keep front knee aligned with toes and torso steady.", "Assisted: hold stable support; jump/switch: change legs in the air only if you can land softly."], "split": ["Take a staggered stance with rear heel raised.", "Lower straight down and rise through the front foot; switch sides halfway.", "Avoid wobbling or pushing the front knee inward.", "Shallow: reduce depth; pulses: small controlled movements near bottom; jump: land in a stable split stance."], "skaterjump": ["Stand with knees soft and room on either side.", "Move sideways onto one leg, bringing the other behind for balance; alternate.", "Keep landing knee aligned and hips level.", "Steps/lunges: stay grounded; hops/bounds: land softly and pause if needed."], "bridge": ["Lie on your back, knees bent, feet flat.", "Brace and squeeze glutes to lift hips, then lower slowly.", "Avoid arching the lower back.", "March: alternate lifting feet; single-leg: extend one leg; hold: maintain the raised position."], "hinge": ["Stand tall with knees slightly bent.", "Push hips backward with a long spine, then squeeze glutes to stand.", "Do not round the back or twist hips.", "Single-leg: extend free leg behind; knee drive: bring it forward on return; hop: only with stable landings."], "hamwalk": ["Lie on your back with knees bent and lift hips.", "Take small heel steps away from hips, then walk back.", "Keep hips level; stop before the back arches.", "Hold: stay still; short/full: adjust distance; eccentric: slow the outward steps."], "calfraise": ["Stand near stable support, feet facing forward.", "Rise onto balls of feet, pause, lower heels slowly.", "Avoid rolling ankles outward.", "Single-leg: use one foot; slow: lengthen lowering; explosive: rise briskly without losing control."], "pogo": ["Stand upright with soft knees and feet hip width.", "Make small springy ankle-driven hops, landing quietly.", "Keep hops low and avoid stiff landings.", "Forward-backward: use small distances; single-leg: use one foot only if stable."], "pushups": ["Place hands beneath or slightly outside shoulders, brace trunk.", "Lower chest toward floor, then press back up.", "Keep hips from sagging and elbows angled back rather than flared.", "Knee: support on knees; diamond: hands close; archer: shift chest toward one hand, alternate sides."], "handrelease": ["Start in a straight-arm plank, hands near shoulders.", "Lower chest and thighs to floor together, briefly lift hands, replace them and press up as one unit.", "Avoid snaking upward or bouncing off the floor.", "Knee: support on knees; tempo: lower slowly; explosive: press briskly while maintaining control. Follow cadre instructions for official test form."], "widepush": ["Set hands slightly wider than shoulders.", "Lower chest with control and press up.", "Avoid extreme hand width or flared elbows.", "Knee: support on knees; slow: lengthen descent; explosive: press briskly, reset safely."], "plyopush": ["Start in a stable plank with hands near shoulders.", "Lower under control, then press quickly.", "Land with soft elbows and stop before losing control.", "Knee: support on knees; fast: keep hands grounded; plyometric/clap: only lift hands if you can land safely."], "pikepush": ["Place hands on floor and raise hips into an inverted V.", "Bend elbows to lower head toward floor, then press away.", "Keep neck neutral; never rest weight on head.", "Hold: keep elbows straight; deep: increase comfortable range; eccentric: lower slowly."], "shouldertaps": ["Start in a plank with feet wide for balance.", "Lift one hand to tap opposite shoulder, replace it and alternate.", "Keep hips square and minimize rocking.", "Kneeling: knees down; narrow stance: feet closer; single-leg: lift one foot only if stable."], "snowangel": ["Lie face down, forehead near floor, arms by sides.", "Sweep arms outward and overhead, then return slowly.", "Avoid shrugging or arching the back.", "Partial: shorten sweep; slow: move deliberately; hold: pause in a comfortable raised position."], "superman": ["Lie face down with neck neutral.", "Gently lift chest and/or limbs a small distance, then lower.", "Avoid forcing the lower back into a large arch.", "Chest lift: legs stay down; hold/pulses: small range; alternating: lift opposite arm and leg."], "situps": ["Lie on back with knees bent and feet supported as appropriate.", "Brace, curl torso upward, then lower under control.", "Do not pull on neck or use uncontrolled momentum.", "Partial: lift shoulders only; butterfly: soles together; V-up: raise legs and torso together. Follow cadre instructions for test form."], "legraise": ["Lie on back with arms at sides.", "Raise legs, then lower only as far as you can keep trunk stable.", "Avoid arching lower back.", "Bent-knee: bend knees; eccentric: lower slowly; hollow: maintain a braced trunk."], "deadbug": ["Lie on back, hips and knees bent, arms toward ceiling.", "Extend opposite arm and leg, return and alternate.", "Keep ribs down and lower back stable.", "Hold: stay still; extended-leg: straighten leg farther; slow: pause at extension."], "hollow": ["Lie on back and gently brace ribs toward pelvis.", "Lift shoulders and legs to a comfortable position; hold or rock as assigned.", "Stop if lower back lifts or neck strains.", "Tuck: bend knees; full: extend limbs; rocks: small controlled rocking; dead bug hold: knees above hips."], "sideplank": ["Lie on side with elbow directly beneath shoulder.", "Lift hips into a straight line and hold; switch sides halfway.", "Avoid shoulder collapse or rotating forward.", "Knee: bend bottom knee; dips: lower and raise hips; star: lift top leg if stable."], "bicycle": ["Lie on back with knees bent and hands lightly supporting head.", "Bring opposite shoulder toward knee while extending other leg; alternate.", "Do not pull neck or rush rotation.", "Slow: pause each side; extended: reach leg farther; V-sit: sit balanced and rotate torso gently."], "burpee": ["Stand with clear space around you.", "Squat, place hands down, move feet to plank, return feet and stand.", "Keep trunk braced and land softly.", "Step-back: step each foot; push-up: add controlled press; tuck jump: only if landing remains stable."], "mountain": ["Start in high plank with hands under shoulders.", "Drive one knee toward chest, return and alternate.", "Keep hips level and shoulders over hands.", "Slow: step feet; fast: increase cadence; cross-body: aim knee toward opposite elbow; add push-up only when assigned."], "bearcrawl": ["Start on hands and knees, hands beneath shoulders.", "Hover knees slightly; for crawls move opposite hand and foot together.", "Keep back level and path clear.", "Hold: stay still; forward-backward/multidirectional: take short controlled steps."], "inchworm": ["Stand with feet hip width.", "Hinge, walk hands to plank, then walk back and stand.", "Bend knees as needed; avoid sagging hips.", "Short: reduce reach; push-up: add at plank; jump: land softly after standing."], "jumpjack": ["Stand tall with arms at sides.", "Move feet apart as arms rise, then return.", "Keep knees soft and land quietly.", "Step: alternate stepping out; power: increase effort; squat: add shallow squat on wide stance."], "highknees": ["Stand tall with elbows bent.", "Alternate knee drives with opposite arm swing.", "Keep feet landing beneath hips; avoid leaning backward.", "March: no jumping; fast: increase cadence; acceleration: build speed only in clear space."], "broadjump": ["Stand with feet hip width and clear landing space.", "Hinge, swing arms and jump forward, landing with bent hips and knees.", "Reset balance before repeating; avoid locked knees.", "Long steps: no jump; pause: stabilize each landing; repeated/vertical combo: only with controlled landings."], "tuckjump": ["Stand with feet hip width and knees soft.", "Lower into a shallow squat, jump and land softly.", "Stop if landings become noisy or unstable.", "Knee drive: stand and lift one knee; jump squat: no tuck; tuck: bring knees up briefly; repeated: reset as needed."], "pullupbar": ["Grip a secure bar with clear space below.", "Start with controlled shoulders; pull elbows down to raise body, then lower.", "Avoid swinging, kipping or dropping from bar.", "Hang: hold; scapular: move shoulder blades with straight elbows; pull-up: raise chin toward bar without craning neck."], "wall_sit": ["Stand against a wall and step feet forward.", "Slide down to a comfortable knee bend and hold.", "Keep feet flat and knees aligned; breathe steadily.", "Shallow/deep: adjust depth; single-leg biased: shift some load only if stable."], "stepups": ["Face a stable low step with clear footing.", "Place whole foot on step, stand tall, then step down slowly; alternate.", "Avoid pushing off excessively or letting knee cave inward.", "Slow: control descent; knee drive: lift free knee at top without losing balance."], "dbrow": ["Support one hand on a stable surface, hinge with flat back.", "Pull dumbbell toward hip, then lower slowly; switch sides.", "Avoid twisting or shrugging.", "Choose a light load that permits full control."], "bandrow": ["Use a secure band anchor and inspect band for damage.", "Pull elbows back toward ribs, pause, return slowly.", "Avoid leaning back or letting band snap.", "Adjust resistance by changing tension safely."], "kbsquat": ["Hold kettlebell close to chest with both hands.", "Squat to comfortable depth and stand through whole foot.", "Keep trunk braced and knees aligned.", "Use a light load and stop before form deteriorates."], "benchpush": ["Place hands on a stable bench that cannot slide.", "Lower chest toward bench, then press up.", "Maintain straight trunk and controlled elbows.", "Use a higher stable surface to reduce difficulty."]};
 function demo(m,lv){const a=movementInstructions[m.id];if(!a)return '';const name=moveName(m,lv);return `<div class="runmeta instructions"><strong>${h(name)} · How to perform</strong><ol><li><b>Set up:</b> ${h(a[0])}</li><li><b>Perform:</b> ${h(a[1])}</li></ol><p><b>Form check:</b> ${h(a[2])}</p><p><b>Variation guide:</b> ${h(a[3])}</p>${modified(m,lv)?'<p><b>Modified combination:</b> Follow the movement name for the added action; perform it slowly and omit it if you cannot maintain form.</p>':''}<p><b>Effort:</b> Breathe steadily; count only controlled repetitions. Stop if pain or form breakdown occurs.</p></div>`}
-function addExtras(){const root=$('#stage article');if(!root)return;if(state.partnerSession){const fields=[...root.querySelectorAll('[data-log-id]')];for(const f of fields){const div=document.createElement('div');div.className='record';div.innerHTML=`<strong>Partner results · ${h(f.closest('.record')?.querySelector('strong')?.textContent||f.dataset.logId)}</strong><div class="logfields"><label>Reps / seconds<input type="number" min="0" data-partner-id="${h(f.dataset.logId)}" data-metric="${h(f.dataset.metric)}"></label><label>Weight (lb)<input type="number" min="0" data-partner-weight="${h(f.dataset.logId)}"></label></div>`;f.closest('.record').after(div)}}if(state.stage==='move'||state.stage==='finisher'){const b=document.createElement('button');b.className='action';b.textContent='Equipment unavailable / substitute';root.append(b);b.onclick=()=>{const old=state.current;unavailable.add(old.id);const pool=eligible().filter(m=>m.group===old.group);if(!pool.length){unavailable.delete(old.id);alert('No suitable substitute in this muscle group. Ask PT staff or end the session.');return}state.current=adaptivePick(pool);state.moveEnd=0;beginTransition('move')}}}
-function recordPartner(){if(!state.partnerSession)return;document.querySelectorAll('[data-partner-id]').forEach(f=>{const w=document.querySelector(`[data-partner-weight="${f.dataset.partnerId}"]`);if(f.value===''&&w?.value==='')return;const r={id:newRecordId(),movementId:f.dataset.partnerId,name:$('#activeMovement')?.textContent||f.dataset.partnerId,metric:f.dataset.metric,date:Date.now(),session:state.sessionStarted};if(f.value!==''&&Number(f.value)>=0)r[r.metric]=Number(f.value);if(w?.value!==''&&Number(w.value)>=0)r.weight=Number(w.value);partnerResults.push(r)})}
-function encodePayload(obj){return 'MM1:'+btoa(unescape(encodeURIComponent(JSON.stringify(obj))))}
-function decodePayload(t){if(!t.startsWith('MM1:'))throw Error('Not a Move Mix QR');return JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))))}
-function qrDialog(payload){const text=encodePayload({...payload,nonce:newRecordId()});const box=document.createElement('div');box.className='modal open';box.innerHTML='<div class="sheet"><div class="sheethead"><h2>Private transfer</h2><button class="close">Close</button></div><p class="note">Anyone with this code can decode its contents. Share only with your partner.</p><canvas style="width:100%;max-width:420px;background:white"></canvas><div class="actions"><button class="action" data-png>Download QR PNG</button><button class="action" data-file>Download transfer file</button></div></div>';document.body.append(box);box.querySelector('.close').onclick=()=>box.remove();box.querySelector('[data-file]').onclick=()=>downloadFile('MoveMix_Transfer.json',JSON.stringify(payload),'application/json');try{const q=new QR(-1,1);q.addData(text);q.make();const n=q.getModuleCount(),c=box.querySelector('canvas'),scale=5;c.width=c.height=(n+8)*scale;const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='black';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);box.querySelector('[data-png]').onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL();a.download='MoveMix_QR_'+newRecordId()+'.png';a.click()}}catch(e){box.querySelector('canvas').hidden=true;box.querySelector('[data-png]').disabled=true;box.querySelector('.note').textContent='QR capacity exceeded. Use the transfer file.'}}
-function acceptTransfer(p){if(p.type==='profile'){const valid=v=>Number.isInteger(v)&&v>=0&&v<=300;partner={pushups:valid(p.pushups)?p.pushups:null,situps:valid(p.situps)?p.situps:null,injuries:Array.isArray(p.injuries)?p.injuries.filter(i=>i&&injuryParts[i.area]?.some(x=>x[0]===i.part)).map(i=>({area:i.area,part:i.part})):[]};$('#partnerStatus').textContent='Partner connected — workout adjusted';renderWeightChoices()}else if(p.type==='results'&&Array.isArray(p.records)){const rows=p.records.filter(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&Number.isFinite(r.date)&&['reps','seconds'].includes(r.metric)&&['reps','seconds','weight'].every(k=>r[k]===undefined||Number.isFinite(r[k])&&r[k]>=0));if(!confirm(`Import ${rows.length} partner performance entries?`))return;const ids=new Set(state.performanceLog.map(r=>r.id));for(const r of rows)if(!ids.has(r.id)){state.performanceLog.push(r);ids.add(r.id)}save();alert('Results merged.')}else throw Error('Unknown transfer type')}
-$('#profileQR').onclick=()=>{const p=[...state.pfraRecords].sort((a,b)=>b.date-a.date)[0];const share=confirm('Include your latest push-up and sit-up counts?');const injuries=confirm('Include your current injury restrictions? Declining means the host cannot filter for them.');qrDialog({type:'profile',pushups:share?p?.pushups:null,situps:share?p?.situps:null,injuries:injuries?(state.injured?state.injuries:[]):[]})};
-$('#clearPartner').onclick=()=>{partner=null;$('#partnerStatus').textContent='Individual workout';renderWeightChoices()};
-$('#scanQR').onclick=()=>{const box=document.createElement('div');box.className='modal open';box.innerHTML='<div class="sheet"><div class="sheethead"><h2>Import partner transfer</h2><button class="close">Close</button></div><p>Choose a QR image or transfer JSON file. Camera capture is available on supported phones.</p><input type="file" accept="image/*,.json,application/json"><p class="note">QR image decoding requires browser BarcodeDetector support. Otherwise use the JSON transfer file.</p></div>';document.body.append(box);box.querySelector('.close').onclick=()=>box.remove();box.querySelector('input').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;let p;if(f.name.endsWith('.json'))p=JSON.parse(await f.text());else{if(!window.BarcodeDetector)throw Error('QR scanning unavailable on this browser; use JSON transfer.');const codes=await new BarcodeDetector({formats:['qr_code']}).detect(await createImageBitmap(f));if(!codes.length)throw Error('No QR detected');p=decodePayload(codes[0].rawValue)}acceptTransfer(p);box.remove()}catch(err){alert(err.message)}}};
-function addTransfer(){if(!state.partnerSession)return;const root=$('#stage article');const b=document.createElement('button');b.className='action primary';b.textContent='Generate partner results QR';b.onclick=()=>qrDialog({type:'results',records:partnerResults});root.append(b)}
-const gearList=['Dumbbells','Resistance bands','Kettlebell','Bench'];$('#gearChoices').innerHTML=gearList.map(g=>`<label style="display:block"><input type="checkbox" data-gear="${g}" ${state.gear?.includes(g)?'checked':''}> ${g}</label>`).join('');document.querySelectorAll('[data-gear]').forEach(x=>x.onchange=()=>{state.gear=[...document.querySelectorAll('[data-gear]:checked')].map(x=>x.dataset.gear);save()});for(const [id,group,muscles,gear,name] of [['dbrow','upper','Back + biceps','Dumbbells','Supported dumbbell rows'],['bandrow','upper','Back + biceps','Resistance bands','Resistance band rows'],['kbsquat','lower','Quadriceps + glutes','Kettlebell','Light goblet squats'],['benchpush','upper','Chest + triceps','Bench','Incline push-ups']])movementBank.push({id,group,muscles,gear,kind:'Strength',variants:[name,name,name,name],where:[]});for(const id of ['homeRun','quiet','recovery']){const el=$('#'+id);if(el.type==='checkbox')el.checked=!!state[id];else el.value=state[id]||'yes';el.onchange=()=>{state[id]=el.type==='checkbox'?el.checked:el.value;save()}}
-function addProgress(){const root=$('#progressContent');const div=document.createElement('div');div.innerHTML=`<h3>Training calendar</h3><p>${(state.calendar||[]).slice(-30).map(x=>h(dateLabel(x.date)+' · '+x.mode+' '+x.place)).join('<br>')||'No completed sessions yet'}</p><h3>Personal goals</h3><div class="logfields"><label>Goal<select id="goalType"><option value="pushups">Push-ups</option><option value="situps">Sit-ups</option><option value="score">PFRA score</option><option value="runSeconds">2-mile goal (total seconds)</option></select></label><label>Target<input id="goalTarget" type="number" min="0"></label></div><button class="action" id="goalSave">Save goal</button><div>${Object.entries(state.goals||{}).map(([k,v])=>`<p>${h(k)}: ${h(last(state.pfraRecords)?.[k]??'No baseline')} → ${h(v)}</p>`).join('')}</div>`;root.append(div);$('#goalSave').onclick=()=>{const v=Number($('#goalTarget').value);if(!$('#goalTarget').value||!Number.isFinite(v)||v<0)return;state.goals={...state.goals,[$('#goalType').value]:v};save();renderProgress()}}
+function addExtras(){const root=$('#stage article');if(!root)return;if(state.partnerSession){const fields=[...root.querySelectorAll('[data-log-id]')];for(const f of fields){const div=document.createElement('div');div.className='record';div.innerHTML=`<strong>Partner results · ${h(f.closest('.record')?.querySelector('strong')?.textContent||f.dataset.logId)}</strong><div class="logfields"><label>Reps / seconds<input type="number" min="0" data-partner-id="${h(f.dataset.logId)}" data-metric="${h(f.dataset.metric)}" data-name="${h(f.closest('.record')?.querySelector('strong')?.textContent||f.dataset.logId)}"></label><label>Weight (lb)<input type="number" min="0" data-partner-weight="${h(f.dataset.logId)}"></label></div>`;f.closest('.record').after(div)}}if(state.stage==='move'||state.stage==='finisher'){const b=document.createElement('button');b.className='action';b.textContent='Equipment unavailable / substitute';root.append(b);b.onclick=()=>{const old=state.current;unavailable.add(old.id);const pool=eligible().filter(m=>m.group===old.group);if(!pool.length){unavailable.delete(old.id);alert('No suitable substitute in this muscle group. Ask PT staff or end the session.');return}state.current=adaptivePick(pool);state.moveEnd=0;beginTransition(state.stage==='finisher'?'finisher':'move')}}}
+const transferDialogs = new Set();
+function registerTransferDialog(box){
+  transferDialogs.add(box);
+  document.body.append(box);
+  box.querySelector('.close').onclick=()=>closeTransferDialog(box);
+}
+function closeTransferDialog(box){
+  transferDialogs.delete(box);
+  box.remove();
+}
+function clearPartner(discardResults=false){
+  partner=null;
+  state.partnerSession=false;
+  if(discardResults)partnerResults=[];
+  transferDialogs.forEach(closeTransferDialog);
+  $('#partnerStatus').textContent='Individual workout';
+  renderWeightChoices();
+  showUpdateBanner();
+}
+function recordPartner(){
+  if(!partner || !state.partnerSession)return;
+  for(const input of document.querySelectorAll('[data-partner-id]')){
+    const movementId=input.dataset.partnerId, metric=input.dataset.metric;
+    const weight=input.closest('.record').querySelector('[data-partner-weight]').value;
+    if(input.value===''&&weight==='')continue;
+    const row={id:newRecordId(),movementId,name:$('#activeMovement')?.textContent||input.dataset.name,metric,date:Date.now(),session:state.sessionStarted};
+    if(input.value!=='')row[metric]=Number(input.value);
+    if(weight!=='')row.weight=Number(weight);
+    try{partnerResults.push(validateRecord('performanceLog',row));}catch(e){/* Inputs are checked before recording. */}
+  }
+}
+function encodePayload(obj){return 'MM1:'+btoa(unescape(encodeURIComponent(JSON.stringify(obj))));}
+function decodePayload(text){
+  requireSchema(typeof text==='string'&&text.length<=MAX_IMPORT_BYTES&&text.startsWith('MM1:'),'Move Mix QR');
+  return JSON.parse(decodeURIComponent(escape(atob(text.slice(4)))));
+}
+function qrDialog(payload){
+  validateTransfer(payload);
+  const encoded=encodePayload({...payload,nonce:newRecordId()});
+  const box=document.createElement('div');
+  box.className='modal open';
+  box.innerHTML='<div class="sheet"><div class="sheethead"><h2>Partner transfer</h2><button class="close">Close</button></div><p class="note">Anyone with the code or file can read its contents. Share in person or save to a local folder.</p><canvas style="width:100%;max-width:420px;background:white"></canvas><div class="actions"><button class="action" data-png>Download QR PNG</button><button class="action" data-file>Download transfer file</button></div></div>';
+  registerTransferDialog(box);
+  const canvas=box.querySelector('canvas'), png=box.querySelector('[data-png]');
+  box.querySelector('[data-file]').onclick=()=>downloadFile('MoveMix_Transfer.json',JSON.stringify(payload),'application/json');
+  try{
+    requireSchema(encoded.length<=2900,'QR capacity');
+    const qr=new QR(-1,1);
+    qr.addData(encoded);
+    qr.make();
+    const count=qr.getModuleCount(), scale=5;
+    canvas.width=canvas.height=(count+8)*scale;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='white';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='black';
+    for(let y=0;y<count;y++)for(let x=0;x<count;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);
+    png.onclick=()=>canvas.toBlob(blob=>{
+      if(box.isConnected&&blob)downloadFile('MoveMix_QR_'+newRecordId()+'.png',blob,'image/png');
+    });
+  }catch(e){
+    canvas.hidden=true;
+    png.disabled=true;
+    box.querySelector('.note').textContent='QR image unavailable. Use the transfer file. Anyone with the file can read it.';
+  }
+}
+function acceptTransfer(payload){
+  const data=validateTransfer(payload);
+  if(data.type==='profile'){
+    requireSchema(state.mode==='pt','partner workout mode');
+    requireSchema(!activeWorkout()||state.partnerSession,'partner workout state');
+    partner={pushups:data.pushups,situps:data.situps,injuries:data.injuries};
+    $('#partnerStatus').textContent='Partner connected · workout adjusted';
+    $('#startBtn').disabled=false;
+    renderWeightChoices();
+    showUpdateBanner();
+    return true;
+  }
+  const {rows,stats}=mergeRecords('performanceLog',state.performanceLog,data.records);
+  if(!confirm(`Import partner performance to your history?\n${stats.added} new, ${stats.updated} updated, ${stats.skipped} skipped`))return false;
+  const next={...state,performanceLog:rows};
+  if(!save(next))throw Error('Browser storage could not be written. No results were imported');
+  state=next;
+  alert('Results merged.');
+  return true;
+}
+$('#profileQR').onclick=()=>{
+  const latest=[...state.pfraRecords].sort((a,b)=>recordDate(b)-recordDate(a))[0];
+  const share=confirm('Include your latest push-up and sit-up counts?');
+  const injuries=confirm('Include your current injury restrictions? Declining means your partner cannot filter for them.');
+  qrDialog({type:'profile',pushups:share&&integerIn(latest?.pushups,0,300)?latest.pushups:null,situps:share&&integerIn(latest?.situps,0,200)?latest.situps:null,injuries:injuries&&state.injured?state.injuries:[]});
+};
+$('#clearPartner').onclick=()=>{
+  const interrupted=activeWorkout()&&state.partnerSession;
+  if(interrupted&&!confirm('Disconnect and end this partner workout?'))return;
+  clearPartner(true);
+  if(interrupted)completeWorkout();
+};
+$('#scanQR').onclick=()=>{
+  const box=document.createElement('div');
+  box.className='modal open';
+  box.innerHTML='<div class="sheet"><div class="sheethead"><h2>Import partner transfer</h2><button class="close">Close</button></div><label>Choose a QR image or transfer JSON file<input type="file" accept="image/*,.json,application/json"></label><p class="note">QR image decoding requires browser BarcodeDetector support. Use the JSON transfer file when scanning is unavailable.</p></div>';
+  registerTransferDialog(box);
+  box.querySelector('input').onchange=async event=>{
+    const input=event.target, file=input.files[0];
+    if(!file)return;
+    input.disabled=true;
+    try{
+      requireSchema(file.size<=MAX_IMPORT_BYTES,'transfer size (maximum 5 MB)');
+      let payload;
+      if(/\.json$/i.test(file.name)||file.type==='application/json')payload=JSON.parse(await file.text());
+      else{
+        if(typeof BarcodeDetector!=='function')throw Error('QR scanning unavailable on this browser. Use the JSON transfer file.');
+        const bitmap=await createImageBitmap(file);
+        try{
+          const codes=await new BarcodeDetector({formats:['qr_code']}).detect(bitmap);
+          requireSchema(codes.length===1,'image (one Move Mix QR code required)');
+          payload=decodePayload(codes[0].rawValue);
+        }finally{bitmap.close();}
+      }
+      if(box.isConnected&&acceptTransfer(payload))closeTransferDialog(box);
+    }catch(e){if(box.isConnected)alert(e.message);}
+    finally{input.value='';input.disabled=false;}
+  };
+};
+function addTransfer(){
+  if(!partnerResults.length)return;
+  const root=$('#stage article');
+  const transfer=document.createElement('button');
+  transfer.className='action primary';
+  transfer.textContent='Generate partner results QR';
+  transfer.onclick=()=>qrDialog({type:'results',records:partnerResults});
+  const discard=document.createElement('button');
+  discard.className='action';
+  discard.textContent='Clear pending partner results';
+  discard.onclick=()=>{clearPartner(true);renderDone();};
+  root.append(transfer,discard);
+}
+
+
+for(const [id,group,muscles,gear,name] of homeMovements){
+  movementBank.push({id,group,muscles,gear,kind:'Strength',variants:[name,name,name,name],where:[]});
+}
+state=load();
+$('#gearChoices').innerHTML=gearList.map(gear=>`<label style="display:block"><input type="checkbox" data-gear="${h(gear)}"> ${h(gear)}</label>`).join('');
+for(const input of document.querySelectorAll('[data-gear]')){
+  input.onchange=()=>{
+    state.gear=[...document.querySelectorAll('[data-gear]:checked')].map(item=>item.dataset.gear);
+    saveSetting('gear');
+  };
+}
+for(const id of ['homeRun','quiet','recovery']){
+  const input=$('#'+id);
+  input.onchange=()=>{
+    state[id]=input.type==='checkbox'?input.checked:input.value;
+    saveSetting(id);
+  };
+}
+function syncSettings(){
+  for(const id of ['quiet','recovery'])$('#'+id).checked=!!state[id];
+  $('#homeRun').value=state.homeRun||'yes';
+  $('#hrAge').value=state.hrAge??'';
+  document.querySelectorAll('[data-gear]').forEach(input=>{input.checked=!!state.gear?.includes(input.dataset.gear);});
+}
+syncSettings();
+function addProgress(){const recentPFRA=[...state.pfraRecords].sort((a,b)=>recordDate(b)-recordDate(a))[0];const root=$('#progressContent');const div=document.createElement('div');div.innerHTML=`<h3>Training calendar</h3><p>${(state.calendar||[]).slice(-30).map(x=>h(dateLabel(x.date)+' · '+x.mode+' '+x.place)).join('<br>')||'No completed sessions yet'}</p><h3>Personal goals</h3><div class="logfields"><label>Goal<select id="goalType"><option value="pushups">Push-ups</option><option value="situps">Sit-ups</option><option value="score">PFRA score</option><option value="runSeconds">2-mile goal (total seconds)</option></select></label><label>Target<input id="goalTarget" type="number" min="0"></label></div><button class="action" id="goalSave">Save goal</button><div>${Object.entries(state.goals||{}).map(([k,v])=>`<p>${h(k)}: ${h(recentPFRA?.[k]??'No baseline')} → ${h(v)}</p>`).join('')}</div>`;root.append(div);$('#goalSave').onclick=()=>{const v=Number($('#goalTarget').value);const key=$('#goalType').value;if(!$('#goalTarget').value||!goalValid(key,v)){alert('Enter a valid target. Use a positive whole number of seconds for a run, or an in-range score or repetition count.');return;}state.goals={...state.goals,[key]:v};save();renderProgress()}}
 
 
 function runBaseline(){
- const p=[...state.pfraRecords].filter(x=>Number.isFinite(x.runSeconds)&&x.runSeconds>0).sort((a,b)=>b.date-a.date)[0];
+ const p=[...state.pfraRecords].filter(x=>Number.isFinite(x.runSeconds)&&x.runSeconds>0).sort((a,b)=>recordDate(b)-recordDate(a))[0];
  if(!p)return null;
  const current=p.runSeconds/2, goal=Number(state.goals?.runSeconds)/2;
  const blended=goal>0&&Number.isFinite(goal)?(current+goal)/2:current;
@@ -1728,10 +2254,11 @@ function heartCheck(next){
  const box=document.createElement('div');box.className='modal open';box.innerHTML=`<div class="sheet"><h2>Heart rate check</h2><p>Stop safely. Find your wrist pulse with two fingers. When ready, count beats for 15 seconds. Do not press on your neck.</p><label class="logfields">Age (optional)<input id="checkAge" type="number" min="18" max="100" step="1" value="${Number(state.hrAge)||''}"></label><div class="clock" id="hrClock">15</div><button class="action primary" id="hrReady">Ready</button><div id="hrEntry" hidden><label class="logfields">Beats counted in 15 seconds<input id="hrBeats" type="number" min="1" max="75" step="1"></label><button class="action primary" id="hrCalc">Calculate</button><p id="hrOutput" role="status"></p></div><p class="note">Pulse falls during recovery. This is an approximate post-effort reading, not a medical assessment. Stop and seek help for chest pain, faintness or unusual breathlessness.</p><button class="action" id="hrContinue">Skip / Continue</button></div>`;
  document.body.append(box);let timer=null;const q=id=>box.querySelector('#'+id);
  q('hrReady').onclick=()=>{clearInterval(timer);q('hrReady').disabled=true;q('hrEntry').hidden=true;const end=Date.now()+15000;const update=()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));q('hrClock').textContent=left;if(!left){clearInterval(timer);q('hrClock').textContent='Stop';q('hrEntry').hidden=false;q('hrReady').disabled=false;q('hrReady').textContent='Count again';}};update();timer=setInterval(update,100)};
- q('hrCalc').onclick=()=>{const beats=Number(q('hrBeats').value),age=Number(q('checkAge').value);if(!Number.isInteger(beats)||beats<1||beats>75){alert('Enter the whole number of beats counted.');return}const bpm=beats*4;let msg=bpm+' bpm';if(Number.isInteger(age)&&age>=18&&age<=100){state.hrAge=age;const max=208-.7*age,pct=bpm/max*100;const zone=pct<50?'Below zone 1':pct<60?'Zone 1 · very light':pct<70?'Zone 2 · light':pct<80?'Zone 3 · moderate':pct<90?'Zone 4 · hard':pct<=100?'Zone 5 · very hard':'Above estimated maximum';msg+=' · '+Math.round(pct)+'% of estimated max · '+zone; }else if(q('checkAge').value){alert('Enter age 18–100 or leave blank.');return}q('hrOutput').textContent=msg+' (estimate, not a safety threshold).';state.hrResult={bpm,date:Date.now()};save();};
- q('hrContinue').onclick=()=>{clearInterval(timer);box.remove();next()};
+ q('hrCalc').onclick=()=>{const beats=Number(q('hrBeats').value),age=Number(q('checkAge').value);if(!Number.isInteger(beats)||beats<1||beats>75){alert('Enter the whole number of beats counted.');return}const bpm=beats*4;let msg=bpm+' bpm';if(Number.isInteger(age)&&age>=18&&age<=100){state.hrAge=age;configuredSettings.add('hrAge');const max=208-.7*age,pct=bpm/max*100;const zone=pct<50?'Below zone 1':pct<60?'Zone 1 · very light':pct<70?'Zone 2 · light':pct<80?'Zone 3 · moderate':pct<90?'Zone 4 · hard':pct<=100?'Zone 5 · very hard':'Above estimated maximum';msg+=' · '+Math.round(pct)+'% of estimated max · '+zone; }else if(q('checkAge').value){alert('Enter age 18–100 or leave blank.');return}q('hrOutput').textContent=msg+' (estimate, not a safety threshold).';state.hrResult={bpm,date:Date.now()};save();};
+ heartDialogCleanup=()=>{clearInterval(timer);box.remove();heartDialogCleanup=null;};
+ q('hrContinue').onclick=()=>{heartDialogCleanup();next()};
 }
-$('#hrAge').value=state.hrAge||'';$('#hrAge').onchange=()=>{const v=Number($('#hrAge').value);state.hrAge=Number.isInteger(v)&&v>=18&&v<=100?v:null;save()};
+$('#hrAge').onchange=()=>{const v=Number($('#hrAge').value);state.hrAge=integerIn(v,18,100)?v:null;saveSetting('hrAge');};
 
   function pfraSplits(total,lap){const distance=3218.688, rows=[];let previous=0;for(let i=1;i<=Math.ceil(distance/lap);i++){const end=Math.min(i*lap,distance),elapsed=Math.round(total*end/distance);rows.push({distance:end-(i-1)*lap,elapsed,split:elapsed-previous});previous=elapsed}return rows}
   function splitClock(n){n=Math.round(n);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
@@ -1740,19 +2267,21 @@ $('#hrAge').value=state.hrAge||'';$('#hrAge').onchange=()=>{const v=Number($('#h
   $('#splitClose').onclick=()=>$('#splitModal').classList.remove('open');$('#splitModal').onclick=e=>{if(e.target.id==='splitModal')$('#splitModal').classList.remove('open')};['splitMin','splitSec','splitTrack'].forEach(id=>$('#'+id).addEventListener('input',renderSplits));
 
   function renderNutrition(){
-    const latest=[...(state.measurements||[])].sort((a,b)=>b.date-a.date)[0]||{};
-    const pfra=[...(state.pfraRecords||[])].sort((a,b)=>b.date-a.date)[0]||{};
+    const latest=[...(state.measurements||[])].sort((a,b)=>recordDate(b)-recordDate(a))[0]||{};
+    const pfra=[...(state.pfraRecords||[])].sort((a,b)=>recordDate(b)-recordDate(a))[0]||{};
     const options={maintain:['Maintain weight',1.2,1.6,'Eat regular balanced meals and adjust portions to activity and weight trends.'],bulk:['Build muscle / bulk',1.6,2.2,'Combine progressive resistance training with a modest energy surplus and adequate carbohydrates.'],lean:['Lose fat while maintaining muscle',1.6,2.2,'Keep resistance training and adequate energy intake. Avoid aggressive restriction, especially during PT.'],performance:['PFRA / overall performance',1.4,2.0,'Fuel running with carbohydrates and distribute protein throughout the day.'],endurance:['Running endurance',1.2,1.8,'Prioritize carbohydrates, adequate total energy and recovery.']};
-    const goal=Object.hasOwn(options,state.nutritionGoal)?state.nutritionGoal:'maintain';
+    const goal=owns(options,state.nutritionGoal)?state.nutritionGoal:'maintain';
     $('#nutritionContent').innerHTML=`<p class="note">General estimates for healthy adults. Weight drives these calculations; height alone does not establish fluid or protein needs. Measurements are prefilled from your latest records. Edits here are calculator-only.</p><div class="logfields"><label>Weight (lb)<input id="nutWeight" type="number" min="40" max="800" step="0.1" value="${h(latest.weight??'')}"></label><label>Height (in)<input id="nutHeight" type="number" min="30" max="100" step="0.1" value="${h(latest.height??pfra.height??'')}"></label></div><div class="run-row"><label for="nutGoal">Fitness goal</label><select id="nutGoal">${Object.entries(options).map(([k,v])=>`<option value="${k}" ${k===goal?'selected':''}>${h(v[0])}</option>`).join('')}</select></div><div id="nutResults"></div><p class="note">If you have kidney or heart disease, fluid restrictions, pregnancy, or other medical nutrition needs, seek individualized guidance. These estimates are not medical prescriptions.</p>`;
     function update(){
-      const w=Number($('#nutWeight').value),height=Number($('#nutHeight').value),g=$('#nutGoal').value,o=options[g];state.nutritionGoal=g;save();
+      const w=Number($('#nutWeight').value),height=Number($('#nutHeight').value),g=$('#nutGoal').value,o=options[g];
       if(!Number.isFinite(w)||w<40||w>800){$('#nutResults').innerHTML='<p class="note">Enter a valid weight to calculate personalized targets.</p>';return;}
       const kg=w/2.20462262, lo=Math.round(kg*o[1]),hi=Math.round(kg*o[2]),mid=Math.round((lo+hi)/2);
       const liters=n=>n.toFixed(2), oz=n=>Math.round(n*33.814);
       $('#nutResults').innerHTML=`<div class="record"><span class="tag">Daily protein</span><h2 style="color:var(--lime)">${lo}–${hi} g/day</h2><p>${o[1]}–${o[2]} g/kg · about ${Math.round(mid/4)} g per meal across four meals.</p><p class="desc">${h(o[3])} Food examples: eggs, yogurt, beans, tofu, fish, chicken and lean meats.</p></div><div class="record"><h3>Daily hydration</h3><p>General adult reference: about 2.7–3.7 L total water daily (91–125 fl oz), including water in food. Individual needs vary; this is not a mandatory drinking target.</p><p>Before exercise: ${liters(kg*.005)}–${liters(kg*.007)} L (${oz(kg*.005)}–${oz(kg*.007)} fl oz) about four hours beforehand, when practical.</p><p>During prolonged exercise: roughly 0.4–0.8 L/hour as a starting range, adjusted for thirst, heat and sweat losses. Avoid drinking enough to gain weight during exercise.</p><p>After exercise: when rapid recovery is needed, replace about 1.25–1.5 L per kg of body mass lost (about 19–23 fl oz per pound). Eat normal meals; electrolytes may help with prolonged heavy sweating.</p><p class="note">Height ${height>=30&&height<=100?h(height)+' in':'not entered'} is contextual only. No calorie or ideal-weight prescription is inferred from height and weight.</p></div>`;
     }
-    ['nutWeight','nutHeight','nutGoal'].forEach(id=>$('#'+id).oninput=update);update();
+    ['nutWeight','nutHeight'].forEach(id=>$('#'+id).oninput=update);
+    $('#nutGoal').oninput=()=>{state.nutritionGoal=$('#nutGoal').value;save();update();};
+    update();
   }
   $('#nutritionBtn').onclick=()=>{renderNutrition();$('#nutritionModal').classList.add('open')};
   $('#closeNutrition').onclick=()=>$('#nutritionModal').classList.remove('open');
@@ -1761,17 +2290,42 @@ $('#hrAge').value=state.hrAge||'';$('#hrAge').onchange=()=>{const v=Number($('#h
   $('#progressBtn').onclick=()=>{$('#progressModal').classList.add('open');renderProgress()};
   $('#closeProgress').onclick=()=>$('#progressModal').classList.remove('open');
   $('#progressModal').onclick=e=>{if(e.target.id==='progressModal')$('#progressModal').classList.remove('open')};
-  $('#updateNow').onclick=()=>{if(!safeToUpdate())return;save();location.reload()};
+  $('#updateNow').onclick=()=>{if(!safeToUpdate()||!save())return;clearPartner(true);location.reload()};
   $('#updateLater').onclick=()=>{dismissedVersion=availableVersion;showUpdateBanner()};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkForUpdates()});
   window.addEventListener('pageshow',()=>checkForUpdates());
-  if(state.partnerSession&&state.stage!=='done'){state.stage='setup';state.partnerSession=false;}
   save();
-  $('#injuryNo').onclick=()=>{state.injured=false;renderInjury();save()};$('#injuryYes').onclick=()=>{state.injured=true;if(!state.injuries.length)state.injuries=[{area:'arm',part:'all'}];renderInjury();save()};$('#addInjury').onclick=()=>{state.injuries.push({area:'arm',part:'all'});renderInjury();save()};$('#profileSelect').value=state.profile;$('#profileSelect').onchange=()=>{state.profile=$('#profileSelect').value;save()};
-  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;renderMode();save()});
-  renderPlaces();$('#outdoorToggle').checked=state.outdoor;renderRunOptions();$('#lengthSelect').value=String(state.homeMinutes);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;$('#lengthSelect').onchange=()=>{state.homeMinutes=Number($('#lengthSelect').value);save()};$('#spaceSelect').onchange=()=>{state.homeSpace=$('#spaceSelect').value;renderRunOptions();save()};$('#startCategory').onchange=()=>{state.startCategory=$('#startCategory').value;save()};$('#outdoorToggle').onchange=()=>{state.outdoor=$('#outdoorToggle').checked;renderRunOptions();save()};$('#startBtn').onclick=resumeOrStart;$('#endWorkout').onclick=()=>{if(confirm('End this workout?'))completeWorkout()};$('#closeModal').onclick=closeBank;$('#modal').onclick=e=>{if(e.target.id==='modal')closeBank()};$('#resetBtn').onclick=()=>{if(confirm('Clear this phone’s saved session and preferences?')){localStorage.removeItem(STORE);PREVIOUS_STORES.forEach(k=>localStorage.removeItem(k));state={...defaultState,feedback:initialFeedback(),preferences:{}};renderPlaces();setSetup()}};
-  if(state.mode==='pt'&&clockMinutes()>=420&&state.finisher&&!state.finisherDone){state.finisher=false;state.stage='move';state.moveEnd=0;save()}
-  if(['move','run','transition','finisher','focus','weight','done'].includes(state.stage)){if(!state.current&&!['done','weight'].includes(state.stage)){state.stage='setup';save();setSetup()}else if(state.finisherDone&&state.stage==='finisher'){showSession();renderFinisherRunChoice()}else if(sessionDue()&&state.stage!=='done'){completeWorkout()}else if(!state.finisher&&shouldFinish()&&state.stage==='move'&&!state.moveEnd){enterFinisher()}else showSession()}else setSetup();
+  $('#injuryNo').onclick=()=>{state.injured=false;renderInjury();save()};$('#injuryYes').onclick=()=>{state.injured=true;if(!state.injuries.length)state.injuries=[{area:'arm',part:'all'}];renderInjury();save()};$('#addInjury').onclick=()=>{state.injuries.push({area:'arm',part:'all'});renderInjury();save()};$('#profileSelect').value=state.profile;$('#profileSelect').onchange=()=>{state.profile=$('#profileSelect').value;saveSetting('profile')};
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;if(state.mode==='home')clearPartner(true);renderMode();saveSetting('mode')});
+  renderPlaces();$('#outdoorToggle').checked=state.outdoor;renderRunOptions();$('#lengthSelect').value=String(state.homeMinutes);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;$('#lengthSelect').onchange=()=>{state.homeMinutes=Number($('#lengthSelect').value);saveSetting('homeMinutes')};$('#spaceSelect').onchange=()=>{state.homeSpace=$('#spaceSelect').value;renderRunOptions();saveSetting('homeSpace')};$('#startCategory').onchange=()=>{state.startCategory=$('#startCategory').value;saveSetting('startCategory')};$('#outdoorToggle').onchange=()=>{state.outdoor=$('#outdoorToggle').checked;renderRunOptions();saveSetting('outdoor')};$('#startBtn').onclick=resumeOrStart;const endWorkout=()=>{if(activeWorkout()&&confirm('End this workout?'))completeWorkout();};
+  $('#endWorkout').onclick=endWorkout;
+  $('#cancelPaused').onclick=endWorkout;
+  $('#closeModal').onclick=closeBank;
+  $('#modal').onclick=e=>{if(e.target.id==='modal')closeBank();};
+  $('#resetBtn').onclick=()=>{
+    if(!confirm('Delete all Move Mix data in this browser, including progress, workouts and preferences? This does not delete exported files.'))return;
+    heartDialogCleanup?.();
+    closeBank();
+    clearPartner(true);
+    unavailable.clear();
+    try{
+      PREVIOUS_STORES.forEach(key=>localStorage.removeItem(key));
+      localStorage.removeItem(STORE);
+      lastStoreValue=null;
+      storageBlocked=false;
+      $('#storageStatus').textContent='';
+    }catch(e){$('#storageStatus').textContent='Browser storage could not be reset.';return;}
+    state=freshState();
+    state.calendar=[];
+    configuredSettings.clear();
+    syncSettings();
+    renderPlaces();
+    setSetup();
+  };
+  if(activeWorkout()&&state.mode==='pt'&&clockMinutes()>=420&&state.finisher&&!state.finisherDone){state.finisher=false;state.stage='move';state.moveEnd=0;save()}
+  if(state.stage==='done')showSession();
+  else if(activeWorkout()&&!(state.partnerSession&&!partner))resumeOrStart();
+  else setSetup();
 
 })();
 </script>
