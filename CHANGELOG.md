@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.36.1
+
+- Added high knees, jumping jacks, heel kicks, and leg swings to the five-minute dedicated run warm-up.
+- The headless browser verified every warm-up cue and the handoff into the planned run. The full suite passed on rerun after a partner transfer timed out on the first run. Physical phone checks remain pending.
+
 ## 1.36.0
 
 - Added a five-minute warm-up before dedicated runs. It cues an easy walk, easy jog, and gradual buildup to the planned run pace.

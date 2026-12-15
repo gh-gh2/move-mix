@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.36.0','Version meta');
+  assert(version==='1.36.1','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -468,7 +468,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().stage==='setup'&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.36.0','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.36.1','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
@@ -512,10 +512,13 @@ async function run(){
       assert(at('#runWarmupMovement').textContent==='Easy walk'&&!at('#actualRunMiles'),'Warm-up showed logging before the planned run');
       await open();
       assert(read().warmupEnd===deadline,'Reload restarted the run warm-up');
-      win.advance(deadline-win.Date.now()-179800);
-      await eventually(()=>at('#runWarmupMovement').textContent==='Easy jog','Run warm-up did not switch to the easy jog');
-      win.advance(deadline-win.Date.now()-59800);
-      await eventually(()=>at('#runWarmupMovement').textContent==='Build toward your run pace','Run warm-up did not show the final progression');
+      for(const [elapsed,name] of [
+        [60,'Easy jog'],[120,'High knees'],[150,'Jumping jacks'],[180,'Heel kicks'],
+        [210,'Leg swings · Left'],[225,'Leg swings · Right'],[240,'Build toward your run pace']
+      ]){
+        win.advance(deadline-win.Date.now()-(300-elapsed)*1000+200);
+        await eventually(()=>at('#runWarmupMovement').textContent===name,'Run warm-up did not cue '+name);
+      }
       win.advance(deadline-win.Date.now()+200);
       await eventually(()=>at('#runWarmupMovement').textContent==='Warm-up complete','Run warm-up did not end at five minutes');
       click('#runWarmupDone');

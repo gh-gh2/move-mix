@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="1.36.0">
+<meta name="move-mix-version" content="1.36.1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zszbB0KE5E3nkEKEg6UKsI+6kqt1aZrYSvpgv+dBEOM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nkYWjftrR88t+iUPewp3N1Nr/HatyzwjMrAgOVWvxuM='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -89,7 +89,7 @@
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '1.36.0';
+  const APP_VERSION = '1.36.1';
   const DATA_SCHEMA = 12;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -114,8 +114,13 @@
     tempo:{label:'Tempo run',speed:.9,effort:'Aim for a sustained, controlled effort.'}
   };
   const runWarmupSteps = [
-    {name:'Easy walk',seconds:120,detail:'Start walking, then gradually pick up your walking pace.'},
-    {name:'Easy jog',seconds:120,detail:'Ease into a relaxed jog at a pace that lets you talk comfortably.'},
+    {name:'Easy walk',seconds:60,detail:'Start walking, then gradually pick up your walking pace.'},
+    {name:'Easy jog',seconds:60,detail:'Ease into a relaxed jog at a pace that lets you talk comfortably.'},
+    {name:'High knees',seconds:30,detail:'Lift one knee at a time. March if you prefer a lower-impact option.'},
+    {name:'Jumping jacks',seconds:30,detail:'Keep the landings light, or step out one foot at a time.'},
+    {name:'Heel kicks',seconds:30,detail:'Bring one heel at a time toward your glutes at an easy rhythm.'},
+    {name:'Leg swings · Left',seconds:15,detail:'Use a stable support and gently swing your left leg forward and back.'},
+    {name:'Leg swings · Right',seconds:15,detail:'Switch sides and gently swing your right leg forward and back.'},
     {name:'Build toward your run pace',seconds:60,detail:'Gradually settle into the effort you planned for this run.'}
   ];
   const runWarmupSeconds=runWarmupSteps.reduce((total,step)=>total+step.seconds,0);
