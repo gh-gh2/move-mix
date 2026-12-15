@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.37.0
+
+- Reset workout now discards the current workout and returns home. Moved the full browser data reset into My Progress.
+- End workout saves entered results and returns home with a shortcut to the completed workout.
+- Pause freezes workout timers and keeps entered results. Return later to continue the paused workout or set up a new one.
+- The headless browser suite verified pause across reload, timer and input restoration, the saved return home, and the two reset behaviors. It also verified partner reconnection after correcting an assertion that confused exercise names containing “knee” with saved injury data. Physical phone checks remain pending, and the test browser used the JSON fallback for QR transfers.
+
 ## 1.36.1
 
 - Added high knees, jumping jacks, heel kicks, and leg swings to the five-minute dedicated run warm-up.

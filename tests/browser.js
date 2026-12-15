@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.36.1','Version meta');
+  assert(version==='1.37.0','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -275,7 +275,7 @@ async function run(){
     });
     await test('PT cooldown runs five minutes of mobility then five of full-body stretches',async()=>{
       await open(runningStage('RB'));
-      click('#endWorkout');
+      click('#endWorkout');click('#reviewCompletedWorkout');
       assert(at('#startPtCooldown')&&!at('#cooldownStretches'),'PT did not show the group cooldown');
       click('#startPtCooldown');
       const deadline=read().ptCooldownEnd;
@@ -286,7 +286,7 @@ async function run(){
       click('#closePtCooldown');
       assert(read().stage==='done'&&read().calendar.length===1,'Cooldown changed the completed workout');
       await open();
-      click('#startPtCooldown');
+      click('#reviewCompletedWorkout');click('#startPtCooldown');
       assert(read().ptCooldownEnd===deadline,'Reload restarted the cooldown');
       win.advance(deadline-win.Date.now()-299800);
       await eventually(()=>at('#ptCooldownPhase').textContent==='Full-body stretching','Stretching did not start at the five-minute mark');
@@ -335,41 +335,89 @@ async function run(){
       set('[data-log-id]',11);set('[data-partner-id]',19);
       pressNext('#moveDone');
       assert(read().performanceLog.length===1&&read().performanceLog[0].reps===11,'Partner result entered the host log');
-      assert(!JSON.stringify(read()).includes('knee'),'Partner injury persisted');
+      const local=read();
+      assert(!('partnerProfile' in local)&&!JSON.stringify(local).includes('"part":"knee"'),'Partner injury persisted');
       click('#endWorkout');
       assert(!('partnerSession' in read())&&at('#partnerStatus').textContent==='Individual workout','Profile remained after completion');
+      click('#reviewCompletedWorkout');
       const button=[...doc.querySelectorAll('#stage button')].find(item=>item.textContent.includes('Generate partner results'));
       button.click();click('[data-file]');
       const transfer=JSON.parse(await downloads.at(-1).blob.text());
-      assert(transfer.records[0].reps===19&&!JSON.stringify(transfer).includes('knee'),'Partner results transfer');
+      assert(transfer.records[0].reps===19&&!JSON.stringify(transfer).includes('"part":"knee"'),'Partner results transfer');
       click('.modal.open .close');click('#progressBtn');
       const saved=await exportBackup();
-      assert(saved.performanceLog.length===1&&!JSON.stringify(saved).includes('knee'),'Partner data appeared in host backup');
+      assert(saved.performanceLog.length===1&&!JSON.stringify(saved).includes('"part":"knee"'),'Partner data appeared in host backup');
       await open(null);await importPartner(transfer);await importPartner(transfer);
       assert(read().performanceLog.length===1&&read().performanceLog[0].reps===19,'Recipient results import and dedupe');
     });
     await test('Partner reset, reload guard, cancellation, and invalid transfer',async()=>{
       await open(null);await importPartner();click('#startBtn');
       await open();
-      assert(at('#startBtn').disabled&&at('#partnerStatus').textContent.includes('Reimport'),'Reload bypassed profile requirement');
-      await importPartner();click('#startBtn');
+      assert(at('#resumePaused').disabled&&at('#partnerStatus').textContent.includes('Reimport'),'Reload bypassed profile requirement');
+      await importPartner();click('#resumePaused');
       assert(!at('#session').hidden,'Partner did not resume after reconnecting');
       click('#endWorkout');
       await open(null);await importPartner();click('#startBtn');await open();
-      click('#cancelPaused');
+      click('#newAfterPause');
       assert(!('partnerSession' in read())&&at('#partnerStatus').textContent==='Individual workout','Cancel left partner profile');
       await open(null);click('#scanQR');upload('.modal.open input',{...profile,pushups:'23'});
       await eventually(()=>alerts.length,'Invalid partner profile was not rejected');
       assert(at('#partnerStatus').textContent==='Individual workout','Invalid profile applied');
-      click('.modal.open .close');await importPartner();click('#profileQR');click('#resetBtn');
+      click('.modal.open .close');await importPartner();click('#profileQR');click('#progressBtn');click('#hardResetBtn');
       assert(at('#partnerStatus').textContent==='Individual workout'&&!at('.modal.open')&&!localStorage.getItem(keys[0]),'Reset left a profile or its dialog');
+    });
+    await test('Pause keeps remaining time and current entries through reload, then End saves and opens home',async()=>{
+      await open(runningStage('RB',{
+        mode:'home',homeRun:'no',moveEnd:0,sessionEnd:now+1200000,
+        performanceLog:[performance()]
+      }));
+      set('[data-log-id="pushups"]',27);set('[data-weight-id="pushups"]',12);
+      click('#pauseWorkout');
+      const paused=read();
+      assert(paused.pausedAt>0&&at('#session').hidden&&!at('#pausedWorkout').hidden,'Pause did not return to the home screen');
+      assert(paused.performanceLog.length===1,'Pause logged the unfinished set');
+      await open();
+      assert(at('#session').hidden&&!at('#resumePaused').disabled&&!at('#newAfterPause').hidden,'The two paused workout choices disappeared after refresh');
+      win.advance(600000);
+      click('#resumePaused');
+      const resumed=read();
+      assert(resumed.pausedAt===0&&resumed.stage==='move'&&!at('#session').hidden,'Continue did not open the paused set');
+      assert(Math.abs(resumed.moveEnd-win.Date.now()-(paused.moveEnd-paused.pausedAt))<1000,'The set timer ran during the pause');
+      assert(Math.abs(resumed.sessionEnd-win.Date.now()-(paused.sessionEnd-paused.pausedAt))<1000,'The workout timer ran during the pause');
+      assert(at('[data-log-id="pushups"]').value==='27'&&at('[data-weight-id="pushups"]').value==='12','Continue lost entered values');
+      click('#endWorkout');
+      assert(at('#session').hidden&&read().completedHome,'End workout did not return home');
+      assert(read().calendar.length===1&&read().performanceLog.some(row=>row.reps===27&&row.weight===12),'End workout lost progress');
+      await open();
+      assert(at('#session').hidden&&!at('#completedWorkoutHome').hidden,'Refreshing did not stay home after completing a workout');
+      click('#reviewCompletedWorkout');
+      assert(at('#stage').textContent.includes('27 reps'),'Last workout did not show the saved set');
+    });
+    await test('Workout reset and new-workout choice preserve history while Hard reset clears the browser',async()=>{
+      const exercise=runningStage('RB');
+      const prior=now-60000,current=exercise.sessionStarted;
+      await open({...exercise,measurements:[bodyRecord()],pfraRecords:[pfraRecord()],weeklyMilesGoal:5,
+        calendar:[{id:prior,date:prior,mode:'pt',place:'RB'}],
+        history:[{id:'old-move',movementId:'pushups',name:'Push-ups',group:'upper',date:prior,session:prior},
+          {id:'reset-move',movementId:'pushups',name:'Push-ups',group:'upper',date:now,session:current}],
+        performanceLog:[performance({session:prior}),performance({id:'reset-result',session:current,reps:42})],
+        runLog:[{id:'old-run',date:prior,session:prior,miles:1,kind:'workout'},{id:'reset-run',date:now,session:current,miles:2,kind:'workout'}]
+      });
+      click('#resetBtn');
+      assert(read().stage==='setup'&&at('#session').hidden,'Workout reset did not return home');
+      assert(read().calendar.length===1&&read().measurements.length===1&&read().pfraRecords.length===1&&read().weeklyMilesGoal===5,'Workout reset erased prior data');
+      assert([read().performanceLog,read().history,read().runLog].every(log=>log.length===1&&log[0].session===prior),'Workout reset did not discard only the current workout');
+      click('#startBtn');click('#pauseWorkout');click('#newAfterPause');
+      assert(read().stage==='setup'&&!at('#startBtn').hidden&&read().performanceLog.length===1,'Starting fresh did not open a clean setup');
+      click('#progressBtn');click('#hardResetBtn');
+      assert(keys.every(key=>localStorage.getItem(key)===null)&&!at('#progressModal').classList.contains('open'),'Hard reset did not clear local Move Mix data');
     });
     await test('Weight-room selection, logging, pause and resume',async()=>{
       await open({place:'WR',mode:'pt'});
       set('[data-wod="circuit"]',true);set('[data-wod="bike"]',true);
       click('#startBtn');click('#warmupDone');set('[data-log-id="air_squat"]',8);click('#weightNext');
       assert(read().weightIndex===1&&read().performanceLog[0].reps===8,'Weight-room logging');
-      click('#weightPause');click('#startBtn');
+      click('#pauseWorkout');click('#resumePaused');
       assert(at('#stage h2').textContent==='Bike Intervals'&&read().weightIndex===1,'Weight room restarted on resume');
       set('[data-log-id="stationary_bike"]',36);click('#weightNext');
       assert(read().performanceLog[1].seconds===36&&read().stage==='done','Timed weight-room record');
@@ -410,7 +458,7 @@ async function run(){
       assert(![...chestMoves,'pushups'].includes(read().current.id),'Targeted sets did not mix in a supporting movement');
       pressNext('#moveDone');pressNext('#runDone');
       assert(chestMoves.includes(read().current.id),'Workout did not return to the selected focus');
-      click('#endWorkout');click('#backToHome');
+      click('#endWorkout');
       assert(at('#homeFocus').value==='all','A new workout kept the previous day’s focus');
 
       await open({mode:'home',homeRun:'no',injured:true,injuries:[{area:'arm',part:'shoulder'}]});
@@ -467,8 +515,8 @@ async function run(){
       click('#closeProgress');
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
-      assert(read().stage==='setup'&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.36.1','The version was missing after returning home');
+      assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
+      assert(at('#appVersion').textContent==='Move Mix v1.37.0','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
@@ -500,6 +548,7 @@ async function run(){
       const saved=read();
       assert(saved.performanceLog.length===1&&saved.performanceLog[0].reps===21,'End workout discarded the entered result');
       await open({...saved,sessionLog:[]});
+      click('#reviewCompletedWorkout');
       assert(at('#stage').textContent.includes('21 reps'),'Completed summary did not recover records from the performance log');
     });
     await test('Dedicated run warm-up keeps its five-minute sequence and saved plan',async()=>{
@@ -604,7 +653,7 @@ async function run(){
       assert(at('#medallionCount').textContent.includes('10 of 25'),'Earned medallions did not survive refresh');
 
       await open(runningStage('RB'));
-      click('#endWorkout');
+      click('#endWorkout');click('#reviewCompletedWorkout');
       assert(at('#newWorkoutMedallions').textContent.includes('First Workout'),'New medallion was not shown on the completed workout');
       click('#workoutRecords');
       assert(at('#medallionCount').textContent.includes('1 of 25'),'Workout summary did not open earned medallions');

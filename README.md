@@ -6,7 +6,7 @@ Move Mix helps AFROTC cadets plan detachment PT and at-home workouts, record per
 
 Open `index.html` to launch the app or serve the repository with `python -m http.server 8000` and visit `http://localhost:8000/`. The app itself is a self-contained HTML file. Local files can run without a network connection, but their browser storage and file picker behavior vary. Use the same hosted address and browser profile for reliable access to existing saved data.
 
-For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The actual release version is **1.36.1**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
+For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The actual release version is **1.37.0**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
 
 ## Privacy and local storage
 
@@ -35,7 +35,13 @@ Open **My Progress → Backup & restore** and export a JSON backup. It includes 
 
 Select the JSON file to preview the merge. Move Mix adds missing records and updates matching IDs only when the imported record has a newer revision. Existing preferences take precedence, and backups fill gaps. Repeat imports do not add the same records again. Format 3 is the current backup format. Valid format 1 and 2 backups can also be imported. Importing settings that would change an active workout requires ending that workout first.
 
-**Reset** deletes Move Mix’s saved records and preferences from this browser and origin. Export a backup first. Reset leaves previously downloaded files in place.
+**Hard reset**, inside **My Progress**, deletes Move Mix’s saved records and preferences from this browser and origin. Export a backup first. Previously downloaded files remain available.
+
+## Workout controls
+
+Use **Pause workout** to keep the current timers and your entered results. On the home screen, choose **Continue paused workout** to pick up where you left off or **Start a new workout** to discard the paused session and set up another one. A partner profile still needs to be reimported after a reload.
+
+**End workout** saves the current session and returns home. **View last workout** reopens the summary. **Reset workout** at the top discards the current session and returns home. Saved history and preferences stay available.
 
 ## Known limitations
 
