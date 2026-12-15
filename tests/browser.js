@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.34.1','Version meta');
+  assert(version==='1.36.0','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -273,6 +273,31 @@ async function run(){
       click('#startBtn');click('#warmupDone');
       assert(read().stage==='move'&&read().warmupEnd===0&&at('#activeMovement'),'PT warm-up shortcut did not open the first movement');
     });
+    await test('PT cooldown runs five minutes of mobility then five of full-body stretches',async()=>{
+      await open(runningStage('RB'));
+      click('#endWorkout');
+      assert(at('#startPtCooldown')&&!at('#cooldownStretches'),'PT did not show the group cooldown');
+      click('#startPtCooldown');
+      const deadline=read().ptCooldownEnd;
+      assert(Math.abs(deadline-win.Date.now()-600000)<1000,'PT cooldown must be ten minutes total');
+      assert(at('#ptCooldownPhase').textContent==='Mobility'&&at('#ptCooldownCue').textContent==='Easy walk','Cooldown must start with mobility');
+      win.advance(60000);
+      await eventually(()=>at('#ptCooldownCue').textContent==='Clamshells · Left','Missing Myrtl-style mobility cue');
+      click('#closePtCooldown');
+      assert(read().stage==='done'&&read().calendar.length===1,'Cooldown changed the completed workout');
+      await open();
+      click('#startPtCooldown');
+      assert(read().ptCooldownEnd===deadline,'Reload restarted the cooldown');
+      win.advance(deadline-win.Date.now()-299800);
+      await eventually(()=>at('#ptCooldownPhase').textContent==='Full-body stretching','Stretching did not start at the five-minute mark');
+      assert(at('#ptCooldownCue').textContent==='Wall calf stretch · Left','Missing first stretch');
+      win.advance(30000);
+      await eventually(()=>at('#ptCooldownCue').textContent==='Wall calf stretch · Right','Stretch did not switch sides after 30 seconds');
+      win.advance(deadline-win.Date.now()+200);
+      await eventually(()=>at('#ptCooldownCue').textContent==='Cooldown complete','Cooldown did not finish at ten minutes');
+      click('#closePtCooldown');
+      assert(at('#workoutSaveStatus').textContent==='Session saved'&&read().calendar.length===1,'Cooldown duplicated or lost the workout');
+    });
     await test('SFH four-lap runs, randomized focus slot and meeting timer',async()=>{
       const items=[];
       for(const n of [.05,.95]){
@@ -443,7 +468,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().stage==='setup'&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.34.1','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.36.0','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
@@ -477,6 +502,26 @@ async function run(){
       await open({...saved,sessionLog:[]});
       assert(at('#stage').textContent.includes('21 reps'),'Completed summary did not recover records from the performance log');
     });
+    await test('Dedicated run warm-up keeps its five-minute sequence and saved plan',async()=>{
+      await open({mode:'run'});
+      set('#runPlanKind','tempo');
+      set('#runPlanMiles',3,'input');
+      click('#startBtn');
+      const deadline=read().warmupEnd;
+      assert(read().stage==='warmup'&&deadline-read().sessionStarted===300000,'Run did not start with a five-minute warm-up');
+      assert(at('#runWarmupMovement').textContent==='Easy walk'&&!at('#actualRunMiles'),'Warm-up showed logging before the planned run');
+      await open();
+      assert(read().warmupEnd===deadline,'Reload restarted the run warm-up');
+      win.advance(deadline-win.Date.now()-179800);
+      await eventually(()=>at('#runWarmupMovement').textContent==='Easy jog','Run warm-up did not switch to the easy jog');
+      win.advance(deadline-win.Date.now()-59800);
+      await eventually(()=>at('#runWarmupMovement').textContent==='Build toward your run pace','Run warm-up did not show the final progression');
+      win.advance(deadline-win.Date.now()+200);
+      await eventually(()=>at('#runWarmupMovement').textContent==='Warm-up complete','Run warm-up did not end at five minutes');
+      click('#runWarmupDone');
+      assert(read().stage==='plannedRun'&&read().runPlan.miles===3&&at('#stage h2').textContent==='Tempo run','Warm-up lost the selected run plan');
+      assert(read().runLog.length===0&&read().sessionEnd===0,'Warm-up logged mileage or started the movement timer');
+    });
     await test('Weekly mileage, PFRA run plan, movement timer, and cooldown',async()=>{
       const monday=new Date();
       monday.setHours(0,0,0,0);
@@ -488,7 +533,7 @@ async function run(){
       assert(at('#weeklyMilesProgress').textContent.includes('0 mi of 3 mi'),'Prior week miles counted toward this week');
       click('[data-mode="run"]');set('#runPlanKind','long');set('#runPlanMiles',4,'input');set('#runPlanMinutes',5);
       assert(at('#runPlanPace').textContent.includes('10:53 / mile'),'Long run pace did not use the PFRA and goal baseline');
-      click('#startBtn');
+      click('#startBtn');click('#runWarmupDone');
       assert(read().stage==='plannedRun','Run plan did not open');
       await open();
       assert(at('#stage h2').textContent==='Long run','Refresh lost the active run plan');

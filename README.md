@@ -6,7 +6,7 @@ Move Mix helps AFROTC cadets plan detachment PT and at-home workouts, record per
 
 Open `index.html` to launch the app or serve the repository with `python -m http.server 8000` and visit `http://localhost:8000/`. The app itself is a self-contained HTML file. Local files can run without a network connection, but their browser storage and file picker behavior vary. Use the same hosted address and browser profile for reliable access to existing saved data.
 
-For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The actual release version is **1.34.1**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
+For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The actual release version is **1.36.0**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
 
 ## Privacy and local storage
 
@@ -17,9 +17,13 @@ For GitHub Pages, publish the repository root from the approved release branch a
 
 ## Running and cooldown
 
-Save a weekly mileage goal in **Preferences**. Enter your actual distance when finishing a run to add it to the local Monday–Sunday total in **My Progress**. **Run** mode offers easy, long, and tempo plans with estimated paces based on your PFRA 2-mile result and goal. Choose movement minutes to start a timed block after the run. The workout summary recommends cooldown stretches starting with the muscles used most.
+Save a weekly mileage goal in **Preferences**. Enter your actual distance when finishing a run to add it to the local Monday–Sunday total in **My Progress**. **Run** mode offers easy, long, and tempo plans with estimated paces based on your PFRA 2-mile result and goal. Choose movement minutes to start a timed block after the run. For at-home and run workouts, the summary recommends cooldown stretches starting with the muscles used most.
+
+Dedicated runs start with a five-minute warm-up. The timer cues two minutes of walking, two minutes of easy jogging, and one minute to build toward the planned pace. Tap **Warm-up done → Start run** when you’re ready.
 
 The app uses gentle holds of 20 to 30 seconds for its cooldown suggestions. [American Heart Association warm-up and cooldown guidance](https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/warm-up-cool-down)
+
+After PT, tap **Start cooldown** from the workout summary. The group timer cues five minutes of mobility followed by five minutes of full-body stretching. The mobility block adapts drills from [Jay Johnson’s Myrtl routine](https://www.runnerspace.com/video.php?video_id=8190).
 
 ## Records and medallions
 

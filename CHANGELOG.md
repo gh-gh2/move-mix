@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.36.0
+
+- Added a five-minute warm-up before dedicated runs. It cues an easy walk, easy jog, and gradual buildup to the planned run pace.
+- The headless browser suite verified the run warm-up timing, reload, and handoff into the saved run plan, along with the PT cooldown. Physical phone checks remain pending. The test browser used the JSON fallback for QR transfers.
+
+## 1.35.0
+
+- Added a timed group PT cooldown with five minutes of Myrtl-style mobility followed by five minutes of full-body stretching. Start it from the completed workout summary.
+- The headless browser suite verified both five-minute phases, the side switch, reload, and return to the saved summary. Physical phone checks remain pending. The test browser used the JSON fallback for QR transfers.
+
 ## 1.34.1
 
 - Put My Progress, Records, Running the PFRA, and Nutrition & Hydration in a compact home grid. Tap each name to open it.
