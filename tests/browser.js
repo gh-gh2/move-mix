@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.37.0','Version meta');
+  assert(version==='1.39.0','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -200,33 +200,63 @@ async function run(){
       assert(substitute,'Substitution control');substitute.click();
       assert(read().current.id!=='pushups'&&read().current.group==='upper','Equipment substitution group');
     });
-    await test('One-sided sets extend the timer and cue a switch at halfway',async()=>{
+    await test('One-sided sets add a three-second switch break and cue both countdowns',async()=>{
       await open(runningStage('RB',{current:{id:'hinge'},moveEnd:0,durations:{'100:hinge':60}}));
-      assert(read().moveLength===80,'A 60-second single-leg set must become 1:20');
-      win.advance(36000);
+      const pulses=[];
+      Object.defineProperty(win.navigator,'vibrate',{configurable:true,value:duration=>pulses.push(duration)});
+      const timer=read();
+      assert(timer.moveLength===83&&timer.moveSwitchSeconds===3,'A 60-second one-sided set needs 80 active seconds plus the break');
+      win.advance(timer.moveEnd-win.Date.now()-43500);
       await wait(150);
-      assert(!at('#moveStatus').textContent.includes('Switch legs in'),'Countdown started more than three seconds early');
+      assert(!at('#moveStatus').textContent.includes('Switch legs ·'),'Switch started before 40 seconds of work');
       for(const seconds of [3,2,1]){
-        win.advance(1000);
-        await eventually(()=>at('#moveStatus').textContent==='Switch legs in '+seconds,'Missing switch countdown: '+seconds);
+        win.advance(timer.moveEnd-win.Date.now()-(40+seconds-.65)*1000);
+        await eventually(()=>at('#moveStatus').textContent.startsWith('Switch legs · '+seconds),'Missing switch countdown: '+seconds);
         assert(at('#ringNumber').textContent===String(seconds),'Wrong switch timer number');
       }
+      win.advance(timer.moveEnd-win.Date.now()-39500);
+      await eventually(()=>at('#moveStatus').textContent==='Start on the other side','Missing cue to resume');
+      for(const seconds of [3,2,1]){
+        win.advance(timer.moveEnd-win.Date.now()-(seconds-.65)*1000);
+        await eventually(()=>at('#ringNumber').textContent===String(seconds),'Missing final countdown: '+seconds);
+      }
       win.advance(1000);
-      await eventually(()=>at('#moveStatus').textContent==='Switch legs','Missing midpoint leg switch');
-      win.advance(40000);
-      await eventually(()=>at('#moveStatus').textContent.startsWith('Set complete'),'Set did not end at 1:20');
+      await eventually(()=>at('#moveStatus').textContent.startsWith('Set complete'),'Set did not end at 1:23');
+      assert(pulses.length===6,'Expected one cue per second in both countdowns');
 
       await open(runningStage('RB',{
         mode:'home',current:{id:'dbrow'},gear:['Dumbbells'],moveEnd:0,sessionEnd:now+1200000
       }));
-      assert(read().moveLength===47,'A 35-second single-arm set must round to 47 seconds');
-      win.advance(23500);
-      await eventually(()=>at('#moveStatus').textContent==='Switch arms','Missing midpoint arm switch');
+      assert(read().moveLength===50,'A 35-second single-arm set needs 47 active seconds and 3 to switch');
+      win.advance(read().moveEnd-win.Date.now()-26000);
+      await eventually(()=>at('#moveStatus').textContent.startsWith('Switch arms · 3'),'Missing arm switch break');
 
       await open(runningStage('RB',{current:{id:'calfraise'},moveEnd:0,preferences:{calfraise:1}}));
       assert(read().moveLength===35&&at('#moveStatus').textContent==='Keep moving with good form','Two-leg variant received a longer timer');
       await open(runningStage('RB',{current:{id:'lunge'},moveEnd:0}));
       assert(read().moveLength===35,'Alternating lunges received a longer timer');
+    });
+    await test('Movement clock shows reps and weight bests and holds record drops',async()=>{
+      await open(runningStage('RB',{performanceLog:[performance({weight:22.5}),performance({id:'weighted',reps:10,weight:25})]}));
+      assert(at('#movementBest').textContent.includes('15 reps')&&at('#movementBest').textContent.includes('25 lb'),'Personal bests are missing beside the clock');
+
+      await open(runningStage('RB',{current:{id:'sideplank'},moveEnd:0,performanceLog:[
+        performance({id:'old-sideplank',movementId:'sideplank',name:'Side planks',reps:8}),
+        {id:'previous-drops',movementId:'sideplank',name:'Side planks',metric:'drops',date:now-10000,drops:2}
+      ]}));
+      const hold='[data-log-id="sideplank"]';
+      assert(at(hold).dataset.metric==='drops'&&at('#movementBest').textContent.includes('2 drops'),'Hold must use the fewest drops rather than older reps');
+      set(hold,1.5);click('#endWorkout');
+      assert(alerts.length===1&&read().stage==='move','Fractional hold drops should be rejected');
+      set(hold,0);click('#endWorkout');
+      assert(read().performanceLog.at(-1).drops===0,'A hold with zero drops must be saved');
+      click('#progressBtn');
+      assert(at('#progressContent').textContent.includes('0 drops'),'Hold drops missing from progress history');
+      const data=await exportBackup();
+      await open(null);click('#progressBtn');await imported(data,true);
+      assert(read().performanceLog.some(row=>row.drops===0)&&read().performanceLog.some(row=>row.reps===8),'Backup lost a hold score or its legacy reps');
+      click('#closeProgress');click('#recordsBtn');
+      assert(at('#exerciseRecords').textContent.includes('Fewest drops')&&at('#exerciseRecords tbody tr').lastElementChild.textContent==='0','Records did not include the best hold score');
     });
     await test('Movement bank exclusions persist and guide automatic rotation',async()=>{
       await open(runningStage('RB'));
@@ -332,6 +362,7 @@ async function run(){
       await importPartner();
       click('#startBtn');click('#warmupDone');
       assert(at('[data-partner-id]')&&!['full','lower','cardio'].includes(read().current.group),'Partner injury filter or separate fields');
+      click('#bankBtn');click('.chooseMove[data-id="pushups"]');
       set('[data-log-id]',11);set('[data-partner-id]',19);
       pressNext('#moveDone');
       assert(read().performanceLog.length===1&&read().performanceLog[0].reps===11,'Partner result entered the host log');
@@ -466,16 +497,10 @@ async function run(){
       assert(at('#homeFocusSummary').textContent.includes('balanced mix'),'No fallback message when the focus is restricted');
       assert(!['upper','full'].includes(read().current.group),'Muscle focus overrode an injury restriction');
     });
-    await test('Home time goal waits for the deadline and can be extended',async()=>{
-      await open(runningStage('RB',{
-        mode:'home',homeRun:'no',homeMinutes:20,sessionEnd:now+1200000,hrChecked:true
-      }));
+    await test('Timed home block skips a new set under half time and preserves extensions',async()=>{
+      await open(runningStage('RB',{mode:'home',homeRun:'no',moveEnd:0,sessionEnd:Date.now()+12000}));
       const originalSession=read().sessionStarted;
-      win.advance(read().sessionEnd-win.Date.now()-90000);
-      pressNext('#moveDone');
-      assert(read().stage==='run'&&!read().finisher,'Home finisher started before the time goal');
-      win.advance(read().sessionEnd-win.Date.now()+200);
-      await eventually(()=>at('#homeGoalExtend'),'Time goal did not appear during rest');
+      assert(at('#homeGoalExtend')&&read().stage==='homeGoal'&&!read().moveEnd,'A new set started with under half its time remaining');
       await open();
       assert(at('#homeGoalExtend')&&read().stage==='homeGoal','Reload lost the time goal screen');
       assert([...at('#homeExtraMinutes').options].map(x=>x.value).join(',')==='5,10,15,20,25,30','Extension options');
@@ -484,31 +509,25 @@ async function run(){
       assert(read().sessionStarted===originalSession&&read().homeMinutes===20,'Extension changed the session or saved workout length');
       assert(Math.abs(read().sessionEnd-win.Date.now()-900000)<1000,'Extension must add 15 minutes from the choice');
       click('#startNow');
-      win.advance(read().sessionEnd-win.Date.now()+200);
-      await eventually(()=>at('#homeGoalDone'),'Extended time goal did not reappear');
-      click('#homeGoalDone');
-      assert(read().stage==='done'&&read().calendar.length===1,'Finishing must save one workout');
+      assert(read().stage==='move'&&!read().finisher,'The extension should start a regular set');
     });
-    await test('Home goal preserves the last set and offers a shorter, harder finisher',async()=>{
+    await test('Final home set is a shorter, harder finisher and its results survive refresh',async()=>{
       await open(runningStage('RB',{
         mode:'home',recovery:true,homeRun:'no',current:{id:'deadbug'},moveEnd:0,homePeakLevel:2,
         durations:{'100:deadbug':50},rotationExclusions:['bridge','hinge','snowangel'],
-        sessionEnd:now+1200000
+        sessionEnd:Date.now()+31000,performanceLog:[performance({movementId:'deadbug',reps:12})]
       }));
-      set('[data-log-id="deadbug"]',12);
-      win.advance(read().sessionEnd-win.Date.now()+200);
-      await eventually(()=>at('#homeGoalFinisher'),'Time goal did not appear during a set');
-      click('#homeGoalFinisher');click('#startNow');
       assert(read().stage==='finisher'&&at('#activeMovement').textContent==='Extended-leg dead bugs','Finisher must use a harder available variation');
       assert(read().moveLength===40&&at('#stage').textContent.includes('Focus on explosiveness'),'Finisher must be 10 seconds shorter and cue explosiveness');
-      assert(read().performanceLog.length===1&&read().performanceLog[0].reps===12,'Goal screen lost the last set');
       set('[data-log-id="deadbug"]',18);
-      click('#moveDone');
+      win.advance(read().sessionEnd-win.Date.now()+500);
+      await wait(150);
+      assert(read().stage==='finisher'&&!at('#moveStatus').textContent.startsWith('Set complete'),'The time goal cut off the final set');
+      win.advance(read().moveEnd-win.Date.now()+100);
+      await eventually(()=>at('#moveStatus').textContent.startsWith('Set complete'),'Finisher did not reach the end of its own timer');
+      click('#moveDone');click('#homeGoalDone');
       assert(read().stage==='done','Home finisher did not finish the workout');
-      const refreshed=new Promise(resolve=>{frame.onload=resolve;});
-      win.location.reload();
-      await refreshed;
-      doc=frame.contentDocument;
+      await open();
       assert(at('#stage').textContent.includes('18 reps'),'Finisher results disappeared after refresh');
       click('#progressBtn');
       assert(at('#progressContent').textContent.includes('18 reps'),'Finisher results are missing from Performance history');
@@ -516,7 +535,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.37.0','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.39.0','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
@@ -594,22 +613,49 @@ async function run(){
       assert(read().runLog.at(-1).miles===2.25,'Logged planned miles instead of actual miles');
       assert(read().runLog.at(-1).seconds===1390,'Optional actual run time was not saved');
       win.advance(300000);
-      await eventually(()=>at('#runMovementDone'),'Run and movement block did not finish at the goal');
-      click('#runMovementDone');
+      await eventually(()=>at('#moveDone').textContent==='Finish movement block','A finished set must offer to end the movement block at the goal');
+      click('#moveDone');
       assert(read().stage==='done'&&at('#sessionRunMiles').textContent.includes('2.25 mi of 3 mi'),'Weekly total did not include the run');
       assert(at('#cooldownStretches li:first-child').textContent.includes('Calves')&&at('#cooldownStretches li:first-child').textContent.includes('30 sec'),'Cooldown did not prioritize the most used muscle');
+      const pulses=[];
+      Object.defineProperty(win.navigator,'vibrate',{configurable:true,value:duration=>pulses.push(duration)});
+      click('[data-stretch-timer]');
+      assert(at('#stretchTimerModal.open')&&at('#stretchTimerTitle').textContent&&at('#stretchSeconds').value==='30','Stretch timer should show the selected stretch and suggested time');
+      set('#stretchSeconds',15);click('#startStretchTimer');
+      assert(at('#ringNumber').textContent==='15','Stretch clock did not use the selected time');
+      for(const elapsed of [12300,1000,1000]){
+        win.advance(elapsed);
+        await wait(140);
+      }
+      win.advance(1000);
+      await eventually(()=>at('#stretchTimerStatus').textContent==='Stretch complete','Stretch timer did not finish');
+      assert(pulses.length===3,'Stretch countdown did not send one cue per second');
+      click('#closeStretchTimer');
+      assert(!at('#stretchTimerModal.open')&&read().calendar.length===1,'Stretch changed workout results');
       click('#progressBtn');const saved=await exportBackup();
       assert(saved.runLog.length===2&&saved.settings.weeklyMilesGoal===3,'Run history or mileage goal missing from backup');
       await open(null);click('#progressBtn');await imported(saved,true);await imported(saved,true);
       assert(read().runLog.length===2&&read().weeklyMilesGoal===3&&read().runLog.at(-1).seconds===1390,'Restoring mileage lost entries or run time, or counted them twice');
     });
+    await test('Run movement block starts a final set when at least half fits',async()=>{
+      await open(runningStage('RB',{mode:'run',moveEnd:0,sessionEnd:Date.now()+22000}));
+      assert(read().stage==='finisher'&&at('#moveDone').textContent==='Finisher complete','Run did not reserve a finisher');
+      win.advance(read().moveEnd-win.Date.now()+100);
+      await eventually(()=>at('#moveStatus').textContent.startsWith('Set complete'),'Run finisher was cut short');
+      click('#moveDone');
+      assert(read().stage==='done'&&read().calendar.length===1,'Run finisher did not save the workout');
+      await open(runningStage('RB',{mode:'run',moveEnd:0,sessionEnd:Date.now()+12000}));
+      assert(read().stage==='done'&&!at('#activeMovement'),'Run started a set with less than half its time remaining');
+    });
     await test('Workout runs log actual miles and skipped runs do not count',async()=>{
       await open(runningStage('SFH',{stage:'run',run:'trackTempo4'}));
       set('#actualRunMiles',.8);click('#runDone');
       assert(read().runLog.length===1&&read().runLog[0].miles===.8,'PT run did not log its actual distance');
+      assert(read().workoutActivity.runs===1,'PT run was missing from workout balance');
       await open(runningStage('RB',{mode:'home',stage:'run',homeRun:'optional',sessionEnd:now+1200000}));
       set('#actualRunMiles',.6);click('#skipHomeRun');
       assert(read().runLog.length===0,'Skipped run counted toward mileage');
+      assert(read().workoutActivity.runs===0,'Skipped run counted toward workout balance');
     });
     await test('Injury exclusion and safe run transition',async()=>{
       await open(runningStage('SFH',{stage:'run',injured:true,injuries:[{area:'leg',part:'ankle'}]}));
@@ -669,6 +715,74 @@ async function run(){
       localStorage.setItem(keys[0],JSON.stringify({...read(),measurements:[bodyRecord()]}));
       await imported(backup({measurements:[bodyRecord({weight:162,updatedAt:now})]}),false);
       assert(read().measurements[0].weight===161&&at('#storageStatus').textContent.includes('Another Move Mix tab'),'Stale tab overwrote newer data');
+    });
+    await test('Calendar goals can be planned, edited, checked off, and restored',async()=>{
+      const today=new Date(now);
+      const dayString=date=>[String(date.getFullYear()),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+      await open({calendar:[{id:now-1000,date:now,mode:'home',place:'RB'}]});
+      click('#progressBtn');
+      const todayCell='[data-calendar-day="'+dayString(today)+'"]';
+      assert(at(todayCell).querySelector('.workout-dot')&&at('.calendar-detail').textContent.includes('At-home workout'),'Completed workout is missing from the calendar');
+      const initialWidth=frame.style.width;
+      try{
+        frame.style.width='320px';
+        const calendar=at('#trainingCalendar');
+        const overflow=[...calendar.querySelectorAll('*')].filter(node=>node.scrollWidth>node.clientWidth+1)
+          .map(node=>[node.id||node.className||node.tagName,node.scrollWidth,node.clientWidth]);
+        assert(calendar.scrollWidth<=calendar.clientWidth+1,'Calendar overflowed at phone width '+JSON.stringify([calendar.scrollWidth,calendar.clientWidth,overflow]));
+      }finally{
+        frame.style.width=initialWidth;
+      }
+      const month=at('#calendarMonth').textContent;
+      click('#calendarNext');
+      assert(at('#calendarMonth').textContent!==month,'Calendar did not navigate to the next month');
+      set('#calendarGoalTitle','Run easy for 20 minutes');
+      click('#calendarGoalForm [type=submit]');
+      click('[data-calendar-edit]');
+      set('#calendarGoalTitle','Run easy for 25 minutes');
+      click('#calendarGoalForm [type=submit]');
+      click('.calendar-goal input');
+      assert(read().calendarGoals.length===1&&read().calendarGoals[0].done&&at('[aria-pressed="true"][data-calendar-day] .done-dot'),'Goal completion failed');
+      const storedDay=read().calendarGoals[0].day;
+      const saved=await exportBackup();
+      assert(saved.calendarGoals[0].title==='Run easy for 25 minutes','Edited calendar goal was missing from the backup');
+      await open(null);click('#progressBtn');await imported(saved,true);
+      click('#calendarNext');click('[data-calendar-day="'+storedDay+'"]');
+      assert(at('.calendar-goal input').checked&&at('.calendar-goal').textContent.includes('25 minutes'),'Restored goal disappeared');
+      click('[data-calendar-delete]');
+      await imported(saved,true);
+      assert(read().calendarGoals[0].deleted&&!at('.calendar-goal'),'An older backup restored a removed calendar goal');
+    });
+    await test('Workout charts include historical logs and avoid double-counting cardio and strength',async()=>{
+      const first=now-6000,second=now-4000,old=now-40*86400000;
+      const movement=(id,group,session,date)=>({id:'history-'+id,movementId:id,name:id,group,session,date});
+      await open({
+        calendar:[
+          {id:first,date:now-5000,mode:'home',place:'RB',activity:{runs:2,circuits:[]}},
+          {id:second,date:now-3000,mode:'pt',place:'WR',activity:{runs:0,circuits:['upper']}},
+          {id:old,date:old,mode:'home',place:'RB'}
+        ],
+        history:[movement('pushups','upper',first,first),movement('calfraise','lower',first,first),
+          movement('sideplank','core',first,first),movement('jumpjack','cardio',old,old)],
+        performanceLog:[performance({id:'recorded-pushups',session:first,date:first}),
+          performance({id:'recorded-row',session:second,date:second,movementId:'dumbbell_row',name:'Dumbbell rows',reps:8})],
+        runLog:[{id:'logged-run',date:first,session:first,miles:1,kind:'workout'}]
+      });
+      click('#progressBtn');
+      const mixes=()=>[...doc.querySelectorAll('#workoutBalance .balance-card')];
+      const counts=card=>[...card.querySelectorAll('.balance-legend strong')].map(node=>Number(node.textContent.split(' · ')[0]));
+      const initialWidth=frame.style.width;
+      try{
+        frame.style.width='320px';
+        const charts=at('#workoutBalance');
+        assert(charts.scrollWidth<=charts.clientWidth+1,'Workout charts overflowed at phone width');
+      }finally{frame.style.width=initialWidth;}
+      assert(mixes().length===2&&counts(mixes()[0]).join(',')==='2,5','Cardio or strength double-counted a logged result');
+      assert(counts(mixes()[1]).join(',')==='1,0,1,1,2,0','Strength muscle regions are incorrect');
+      set('#balancePeriod','all');
+      assert(counts(mixes()[0]).join(',')==='3,5','All time did not include an older exercise');
+      const saved=await exportBackup();
+      assert(saved.calendar[0].id===first&&saved.calendar[1].activity.circuits[0]==='upper','Workout mix data was not backed up');
     });
     await test('Both PFRA tracks, heart rate zones, nutrition, measurements and goals',async()=>{
       await open(legacy);click('#splitOpen');

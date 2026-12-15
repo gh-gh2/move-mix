@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.39.0
+
+- Added three seconds to switch sides during one-sided sets while keeping both active halves intact.
+- Timed home and run movement blocks reserve a finisher and skip a new set when less than half its time remains. Sets that start can finish on their own timer.
+- Show personal bests beside the movement ring and record the number of times dropped from a hold.
+- Added selectable timers to recommended stretches and countdown sound and vibration where supported.
+- Headless Chromium passed the switch timing, countdown event, timed finisher, personal best, and hold backup checks. Phone sound and vibration checks remain pending. The browser used the JSON fallback for QR transfers.
+
+## 1.38.0
+
+- Added a month calendar in My Progress. Select a date to review completed workouts and add, edit, check off, or remove training goals.
+- Added workout balance charts for cardio versus strength and strength by muscle group, with 7-day, 30-day, and all-time views.
+- Included calendar goals and newly recorded workout activity in local backups.
+- The headless browser suite verified goal editing, completion and restore, workout totals without double-counting, and both layouts at 320 pixels. Physical phone checks remain pending. The test browser used the JSON fallback for QR transfers.
+
 ## 1.37.0
 
 - Reset workout now discards the current workout and returns home. Moved the full browser data reset into My Progress.
