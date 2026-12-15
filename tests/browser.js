@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.31.2','Version meta');
+  assert(version==='1.34.1','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -105,6 +105,32 @@ async function run(){
   }
   try{
     document.cookie='moveMixTest=synthetic; Path=/; SameSite=Lax';
+    await test('Home tool names open their dialogs in a responsive grid',async()=>{
+      await open(null);
+      const buttons=[...doc.querySelectorAll('.home-tools button')];
+      assert(buttons.map(button=>button.textContent).join('|')==='My Progress|Records|Running the PFRA?|Nutrition & Hydration','Home tool labels');
+      const originalWidth=frame.style.width;
+      try{
+        frame.style.width='320px';
+        const tops=()=>buttons.map(button=>button.getBoundingClientRect().top);
+        const [first,second,third,fourth]=tops();
+        assert(first===second&&third===fourth&&third>first,'Expected two columns at phone width');
+        assert(buttons.every(button=>button.getBoundingClientRect().height>=44&&button.scrollWidth<=button.clientWidth),'A phone tool button was clipped or too small');
+        frame.style.width='640px';
+        assert(new Set(tops()).size===1,'Expected four columns at wider widths');
+      }finally{
+        frame.style.width=originalWidth;
+      }
+      for(const [button,modal,close] of [
+        ['#progressBtn','#progressModal','#closeProgress'],['#recordsBtn','#recordsModal','#closeRecords'],
+        ['#splitOpen','#splitModal','#splitClose'],['#nutritionBtn','#nutritionModal','#closeNutrition']
+      ]){
+        click(button);
+        assert(at(modal).classList.contains('open'),button+' did not open its dialog');
+        click(close);
+        assert(!at(modal).classList.contains('open'),modal+' did not close');
+      }
+    });
     await test('Legacy storage, cumulative backup, restore and duplicate protection',async()=>{
       await open(legacy,keys[1]);
       assert(read().schemaVersion===12&&read().profile==='200'&&localStorage.getItem(keys[1]),'Legacy migration');
@@ -339,6 +365,34 @@ async function run(){
       assert(at('#warmupSelect').value==='10','10-minute warm-up preference');click('#startBtn');await finishHomeWarmup();click('#startNow');pressNext('#moveDone');
       assert(!at('#runFeedback')&&at('#stage h2').textContent==='Rest before next exercise'&&at('#runDone').textContent.includes('Next exercise'),'Home no-run rest and next-exercise flow');
     });
+    await test('Home muscle focus targets a rotation and respects workout restrictions',async()=>{
+      await open({mode:'home',homeRun:'no',startCategory:'lower',rotationExclusions:['pushups']});
+      assert(at('#homeFocus').value==='all','Default home workout should be balanced');
+      set('#homeFocus','chest');
+      assert(at('#startAreaRow').hidden,'The starting category conflicted with the muscle focus');
+      const chestMoves=['handrelease','widepush','plyopush','pikepush','burpee'];
+      click('#startBtn');
+      assert(at('#homeFocusSummary').textContent.includes('Chest'),'Warm-up did not confirm the selected focus');
+      await finishHomeWarmup();click('#startNow');
+      const first=read().current.id;
+      assert(chestMoves.includes(first),'First exercise did not target the chosen muscle');
+      await open();
+      assert(read().homeFocus==='chest'&&read().current.id===first,'Reload lost the current muscle focus');
+      pressNext('#moveDone');pressNext('#runDone');
+      const second=read().current.id;
+      assert(second!==first&&chestMoves.includes(second),'Next exercise did not vary the selected focus');
+      pressNext('#moveDone');pressNext('#runDone');
+      assert(![...chestMoves,'pushups'].includes(read().current.id),'Targeted sets did not mix in a supporting movement');
+      pressNext('#moveDone');pressNext('#runDone');
+      assert(chestMoves.includes(read().current.id),'Workout did not return to the selected focus');
+      click('#endWorkout');click('#backToHome');
+      assert(at('#homeFocus').value==='all','A new workout kept the previous day’s focus');
+
+      await open({mode:'home',homeRun:'no',injured:true,injuries:[{area:'arm',part:'shoulder'}]});
+      set('#homeFocus','chest');click('#startBtn');
+      assert(at('#homeFocusSummary').textContent.includes('balanced mix'),'No fallback message when the focus is restricted');
+      assert(!['upper','full'].includes(read().current.group),'Muscle focus overrode an injury restriction');
+    });
     await test('Home time goal waits for the deadline and can be extended',async()=>{
       await open(runningStage('RB',{
         mode:'home',homeRun:'no',homeMinutes:20,sessionEnd:now+1200000,hrChecked:true
@@ -389,7 +443,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().stage==='setup'&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.31.2','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.34.1','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
@@ -423,11 +477,89 @@ async function run(){
       await open({...saved,sessionLog:[]});
       assert(at('#stage').textContent.includes('21 reps'),'Completed summary did not recover records from the performance log');
     });
+    await test('Weekly mileage, PFRA run plan, movement timer, and cooldown',async()=>{
+      const monday=new Date();
+      monday.setHours(0,0,0,0);
+      monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+      await open({pfraRecords:[pfraRecord()],goals:{runSeconds:920},runLog:[
+        {id:'synthetic-last-week',date:+monday-1,session:+monday-1,miles:7,kind:'easy'}
+      ]});
+      set('#weeklyMilesGoal',3);click('#saveWeeklyMiles');
+      assert(at('#weeklyMilesProgress').textContent.includes('0 mi of 3 mi'),'Prior week miles counted toward this week');
+      click('[data-mode="run"]');set('#runPlanKind','long');set('#runPlanMiles',4,'input');set('#runPlanMinutes',5);
+      assert(at('#runPlanPace').textContent.includes('10:53 / mile'),'Long run pace did not use the PFRA and goal baseline');
+      click('#startBtn');
+      assert(read().stage==='plannedRun','Run plan did not open');
+      await open();
+      assert(at('#stage h2').textContent==='Long run','Refresh lost the active run plan');
+      set('#actualRunMiles',2.25);set('#actualRunMinutes',23);set('#actualRunSeconds',10);click('#plannedRunDone');
+      assert(read().stage==='move'&&Math.abs(read().sessionEnd-win.Date.now()-300000)<1000,'Movement timer did not start after the run');
+      assert(read().runLog.at(-1).miles===2.25,'Logged planned miles instead of actual miles');
+      assert(read().runLog.at(-1).seconds===1390,'Optional actual run time was not saved');
+      win.advance(300000);
+      await eventually(()=>at('#runMovementDone'),'Run and movement block did not finish at the goal');
+      click('#runMovementDone');
+      assert(read().stage==='done'&&at('#sessionRunMiles').textContent.includes('2.25 mi of 3 mi'),'Weekly total did not include the run');
+      assert(at('#cooldownStretches li:first-child').textContent.includes('Calves')&&at('#cooldownStretches li:first-child').textContent.includes('30 sec'),'Cooldown did not prioritize the most used muscle');
+      click('#progressBtn');const saved=await exportBackup();
+      assert(saved.runLog.length===2&&saved.settings.weeklyMilesGoal===3,'Run history or mileage goal missing from backup');
+      await open(null);click('#progressBtn');await imported(saved,true);await imported(saved,true);
+      assert(read().runLog.length===2&&read().weeklyMilesGoal===3&&read().runLog.at(-1).seconds===1390,'Restoring mileage lost entries or run time, or counted them twice');
+    });
+    await test('Workout runs log actual miles and skipped runs do not count',async()=>{
+      await open(runningStage('SFH',{stage:'run',run:'trackTempo4'}));
+      set('#actualRunMiles',.8);click('#runDone');
+      assert(read().runLog.length===1&&read().runLog[0].miles===.8,'PT run did not log its actual distance');
+      await open(runningStage('RB',{mode:'home',stage:'run',homeRun:'optional',sessionEnd:now+1200000}));
+      set('#actualRunMiles',.6);click('#skipHomeRun');
+      assert(read().runLog.length===0,'Skipped run counted toward mileage');
+    });
     await test('Injury exclusion and safe run transition',async()=>{
       await open(runningStage('SFH',{stage:'run',injured:true,injuries:[{area:'leg',part:'ankle'}]}));
       assert(at('#stage h2').textContent==='Recovery / No running','Injury did not block run');
       await open({injured:true,injuries:[{area:'neck',part:'all'}]});click('#startBtn');
       assert(alerts.some(message=>message.includes('No movements')),'Neck restriction allowed workout');
+    });
+    await test('Records derive all bests and 25 medallions from local history',async()=>{
+      const monday=new Date(now);
+      monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+      monday.setHours(0,0,0,0);
+      const earlierWeek=+monday-1000;
+      await open({
+        calendar:[{id:earlierWeek,date:earlierWeek,mode:'pt',place:'RB'},{id:now-400,date:now,mode:'run',place:'RB'}],
+        pfraRecords:[
+          pfraRecord({id:'pfra-first',date:now-3000,runSeconds:960,score:88}),
+          pfraRecord({id:'pfra-fastest',date:now-2000,runSeconds:899,pushups:42,score:91}),
+          pfraRecord({id:'pfra-highest',date:now-1000,runSeconds:915,situps:51,score:95})
+        ],
+        performanceLog:[
+          performance({id:'set-reps',reps:24,weight:5,date:now-3000}),
+          performance({id:'set-load',reps:10,weight:30,date:now-2000}),
+          {id:'set-bike',movementId:'stationary_bike',name:'Stationary bike',metric:'seconds',seconds:70,date:now-1000}
+        ],
+        runLog:[
+          {id:'run-a',date:now,session:now-1000,miles:2,kind:'long',seconds:1300},
+          {id:'run-b',date:now,session:now-1000,miles:2,kind:'easy',seconds:1190},
+          {id:'run-c',date:earlierWeek,session:earlierWeek,miles:2.5,kind:'easy'}
+        ]
+      });
+      click('#recordsBtn');
+      const pfra=at('#pfraRecords').textContent;
+      assert(['95','14:59','42','51'].every(value=>pfra.includes(value)),'PFRA personal bests missing');
+      assert(at('#runRecords').textContent.includes('2.5 mi')&&at('#runRecords').textContent.includes('4 mi'),'Distance and weekly mileage bests');
+      assert(at('#runRecords tbody').textContent.includes('19:50')&&at('#runRecords tbody tr:last-child')===at('#runRecords tbody tr:first-child'),'Fastest recorded time by distance');
+      assert(at('#exerciseRecords').textContent.includes('24')&&at('#exerciseRecords').textContent.includes('30 lb')&&at('#exerciseRecords').textContent.includes('1:10'),'Exercise records missing');
+      click('#medallionsTab');
+      assert(doc.querySelectorAll('.medallion-grid li').length===25,'Expected exactly 25 medallions');
+      assert(at('#medallionCount').textContent.includes('10 of 25'),'Incorrect unlocks from existing workout, run and PFRA records');
+      await open();click('#recordsBtn');click('#medallionsTab');
+      assert(at('#medallionCount').textContent.includes('10 of 25'),'Earned medallions did not survive refresh');
+
+      await open(runningStage('RB'));
+      click('#endWorkout');
+      assert(at('#newWorkoutMedallions').textContent.includes('First Workout'),'New medallion was not shown on the completed workout');
+      click('#workoutRecords');
+      assert(at('#medallionCount').textContent.includes('1 of 25'),'Workout summary did not open earned medallions');
     });
     await test('Backups omit unfinished workout and injury data, and stale tabs protect newer saves',async()=>{
       await open(runningStage('RB',{injured:true,injuries:[{area:'arm',part:'wrist'}],current:{id:'deadbug'}}));

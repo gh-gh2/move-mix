@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.34.1
+
+- Put My Progress, Records, Running the PFRA, and Nutrition & Hydration in a compact home grid. Tap each name to open it.
+- The headless browser suite verified the two-column phone layout, four-column wide layout, and all four dialogs. Physical device checks remain pending. The test browser used the JSON fallback for QR transfers.
+
+## 1.34.0
+
+- Added Records for PFRA bests, fastest logged runs by distance, longest run, best weekly mileage, and best exercise reps, time, and weight.
+- Added optional run times and 25 medallions for workouts, mileage, consistency, exercise variety, and PFRA milestones. Existing local records count toward unlocks.
+- The headless browser suite verified personal bests, all 25 thresholds, the workout award, refresh, and run time backup restore on the final run. The first run stopped before completing the suite. Physical device checks remain pending. The test browser used the JSON fallback for QR transfers.
+
+## 1.33.0
+
+- Choose a muscle focus for each at-home workout. The rotation prioritizes matching exercises and mixes in supporting work while respecting current equipment, restrictions, and exclusions.
+- The headless browser suite verified the targeted rotation, reload, restriction fallback, and reset to Balanced for the next workout. Physical device checks remain pending. The test browser used the JSON fallback for QR transfers.
+
+## 1.32.0
+
+- Set a weekly mileage goal in Preferences. Actual miles entered during PT, home workouts, or a dedicated run count toward the Monday–Sunday total and are included in backups and CSV.
+- Plan easy, long, or tempo runs with a distance and a pace estimate based on PFRA results and goals. Add an optional timed movement block after the run.
+- See cooldown stretches after the workout, ordered by estimated muscle use, with more time suggested for the most used areas.
+- The headless browser suite passed, including weekly totals, skipped runs, PFRA pace, the movement timer, cooldown order, and backup restore. Physical device checks remain pending. The test browser used the JSON fallback for QR transfers.
+
 ## 1.31.2
 
 - Added a clearly labeled **Back to home** button on the completed workout screen and show the running app version at the bottom of the page.

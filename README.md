@@ -6,7 +6,7 @@ Move Mix helps AFROTC cadets plan detachment PT and at-home workouts, record per
 
 Open `index.html` to launch the app or serve the repository with `python -m http.server 8000` and visit `http://localhost:8000/`. The app itself is a self-contained HTML file. Local files can run without a network connection, but their browser storage and file picker behavior vary. Use the same hosted address and browser profile for reliable access to existing saved data.
 
-For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The actual release version is **1.31.2**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
+For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The actual release version is **1.34.1**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
 
 ## Privacy and local storage
 
@@ -14,6 +14,16 @@ For GitHub Pages, publish the repository root from the approved release branch a
 - The hosted app checks for updates by fetching a fixed `version.json` on its own origin. The request has no credentials, referrer, query string, or data payload. The app uses no analytics, external services, or database. A content security policy limits script execution to the bundled script and limits connections to the hosting origin.
 - A received partner profile stays in memory until completion, disconnect, reset, or page close. A paused partner workout needs the profile again after a reload before it can resume. The stored marker identifies an active partner workout and contains no partner details. Outgoing partner results stay in memory until cleared, another workout starts, or the page closes. Recipients can explicitly merge a results transfer into their own performance history.
 - Partner QR codes and transfer files are readable by anyone who has them. Only share them with the intended person. Move Mix does not upload exports, but a folder or sharing app that syncs externally can upload copies. Choose a local folder when you want files to stay on the device.
+
+## Running and cooldown
+
+Save a weekly mileage goal in **Preferences**. Enter your actual distance when finishing a run to add it to the local Monday–Sunday total in **My Progress**. **Run** mode offers easy, long, and tempo plans with estimated paces based on your PFRA 2-mile result and goal. Choose movement minutes to start a timed block after the run. The workout summary recommends cooldown stretches starting with the muscles used most.
+
+The app uses gentle holds of 20 to 30 seconds for its cooldown suggestions. [American Heart Association warm-up and cooldown guidance](https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/warm-up-cool-down)
+
+## Records and medallions
+
+Open **Records** from the main screen or the workout summary. Personal bests show PFRA results, exercise records, and your running records. Enter the optional minutes and seconds with your actual run distance to track your fastest time for that distance. The 25 medallions are calculated from local records, so existing history and restored backups count.
 
 ## Back up and restore
 
