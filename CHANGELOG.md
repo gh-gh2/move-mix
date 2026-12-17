@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.45.0
+
+- The movement clock, weight room, workout summary, and Records use the variation name saved with each result when comparing personal bests.
+- The Chromium suite passed, including separate inchworm records and improvement comparisons. Physical iOS and Android checks remain pending. Native QR decoding was skipped and the JSON fallback passed.
+
 ## 1.44.0
 
 - No-run at-home workouts now use one timed interval as both rest and transition between movements. It shows the next movement's instructions and then starts it directly.

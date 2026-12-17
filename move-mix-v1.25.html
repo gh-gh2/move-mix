@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="1.44.0">
+<meta name="move-mix-version" content="1.45.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6fE/2QP/2zRj86qCjLH9ECs/4var5/sw/dP0go9BMsE='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nKb9GA1iGwUMsdRDSIIqddEdcAPkTbmurWRvkNuKoWg='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -152,7 +152,7 @@
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '1.44.0';
+  const APP_VERSION = '1.45.0';
   const DATA_SCHEMA = 12;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -973,7 +973,7 @@
     ${progressTable('Measurement history',mRows)}
     <h3>Update PFRA score</h3><p class="note">Enter your actual Air Force PFRA results. This app does not calculate an official score; enter the score reported to you. Use the same testing protocol for meaningful comparisons.</p><div class="logfields"><label>Test date<input id="pfraDate" type="date" value="${localDay()}"></label><label>2-mile minutes<input id="pfraMinutes" type="number" min="0" max="120" step="1" inputmode="numeric"></label><label>2-mile seconds (0–59)<input id="pfraSeconds" type="number" min="0" max="59" step="1" inputmode="numeric"></label><label>2-min hand-release push-ups<input id="pfraPushups" type="number" min="0" max="300" step="1" inputmode="numeric"></label><label>1-min sit-ups<input id="pfraSitups" type="number" min="0" max="200" step="1" inputmode="numeric"></label><label>Height (in)<input id="pfraHeight" type="number" min="30" max="100" step="0.1" inputmode="decimal" value="${h(last(ms)?.height||'')}"></label><label>Waist (in)<input id="pfraWaist" type="number" min="10" max="90" step="0.1" inputmode="decimal" value="${h(last(ms)?.waist||'')}"></label><label>Official PFRA score (optional)<input id="pfraScore" type="number" min="0" max="100" step="0.1" inputmode="decimal"></label></div><button class="action primary" id="savePFRA" type="button">Save PFRA result</button>
     ${progressTable('PFRA history and growth',pRows)}
-    <h3>Performance history</h3><p class="note">${perf} recorded exercise entries. Comparisons use the same exercise ID; changes in technique, difficulty or loading can affect comparability.</p><div style="overflow-x:auto;max-height:220px;overflow-y:auto"><table class="summary-table"><thead><tr><th>Date</th><th>Movement</th><th>Result</th></tr></thead><tbody>${state.performanceLog.slice(-30).reverse().map(r=>`<tr><td>${dateLabel(r.date)}</td><td>${h(r.name||r.id)}</td><td>${h(r.reps??r.seconds??r.drops??'—')} ${performanceUnit(r.metric)}${r.weight!==undefined?' · '+h(r.weight)+' lb':''}</td></tr>`).join('')||'<tr><td colspan="3">No records</td></tr>'}</tbody></table></div>
+    <h3>Performance history</h3><p class="note">${perf} recorded exercise entries. Personal bests are tracked separately for each exercise variation.</p><div style="overflow-x:auto;max-height:220px;overflow-y:auto"><table class="summary-table"><thead><tr><th>Date</th><th>Movement</th><th>Result</th></tr></thead><tbody>${state.performanceLog.slice(-30).reverse().map(r=>`<tr><td>${dateLabel(r.date)}</td><td>${h(r.name||r.id)}</td><td>${h(r.reps??r.seconds??r.drops??'—')} ${performanceUnit(r.metric)}${r.weight!==undefined?' · '+h(r.weight)+' lb':''}</td></tr>`).join('')||'<tr><td colspan="3">No records</td></tr>'}</tbody></table></div>
     <h3>Backup &amp; restore</h3><p class="note">JSON backs up completed workout history, performance, PFRA results, measurements, goals, preferences and the calendar. It excludes injury restrictions, unfinished workouts and pending partner transfers. Backups are readable files containing private data. Choose a local folder to keep the file off cloud storage. CSV is for spreadsheet analysis.</p><div class="actions"><button class="action primary" id="exportJSON" type="button">Export JSON backup</button><button class="action" id="exportCSV" type="button">Export CSV</button></div><label class="record" style="display:block">Import JSON backup<input id="importJSON" type="file" accept=".json,application/json" style="display:block;margin-top:8px;max-width:100%"></label><p class="note" id="importStatus">Import adds missing records and updates matching IDs only when the imported record is newer. Preview before confirming.</p>
     <h3>Reset all data</h3><p class="note">Delete your saved workouts, records and preferences from this browser.</p><button class="ghost" id="hardResetBtn" type="button">Hard reset</button>`;
     renderTrainingCalendar();
@@ -1250,12 +1250,13 @@
     for(const row of state.performanceLog){
       const id=row.movementId||row.id;
       if(!displayText(id))continue;
-      if(!groups.has(id))groups.set(id,[]);
-      groups.get(id).push(row);
+      const key=variationKey(row);
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(row);
     }
-    return [...groups].map(([id,rows])=>{
-      const latest=personalBest(rows,'date',Number.isFinite);
-      const name=displayText(latest?.name)||displayText(id);
+    return [...groups.values()].map(rows=>{
+      const row=rows[0];
+      const name=displayText(row.name)||displayText(row.movementId||row.id);
       const seconds=bestValue(rows,'seconds');
       const weight=bestValue(rows,'weight');
       return [name,bestValue(rows,'reps'),seconds===null?null:splitClock(seconds),weight===null?null:weight+' lb',bestValue(rows,'drops')];
@@ -1543,8 +1544,13 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     lower:[['air_squat','Air squats','reps'],['glute_bridge','Glute bridges','reps'],['calf_raise','Calf raises','reps']],
     emom:[['air_squat','Air squats','reps'],['pushups','Push-ups','reps'],['crunch','Crunches','reps']]
   };
-  function previousBest(id,metric){
-    return bestValue(state.performanceLog.filter(x=>(x.movementId||x.id)===id),metric);
+  function variationKey(row){
+    return JSON.stringify([row.movementId||row.id,row.name||'']);
+  }
+  function variationBests(id,name,metric){
+    const key=variationKey({movementId:id,name});
+    const rows=state.performanceLog.filter(row=>variationKey(row)===key);
+    return {score:bestValue(rows,metric),weight:bestValue(rows,'weight')};
   }
   function bestValue(rows,key){
     return rows.reduce((best,row)=>{
@@ -1560,12 +1566,12 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
   function performanceUnit(metric){
     return {seconds:'sec',drops:'drops',reps:'reps'}[metric]??'reps';
   }
-  function entryFields(id,metric='reps',prefix='record'){
-    const score=previousBest(id,metric),weight=previousBest(id,'weight');
+  function entryFields(id,name,metric,prefix){
+    const {score,weight}=prefix==='move'?{}:variationBests(id,name,metric);
     return `<div class="logfields"><label>${performanceLabel(metric)}<input type="number" min="0" step="1" inputmode="numeric" data-log-id="${h(id)}" data-metric="${metric}" data-key="${prefix}" ${metric==='drops'?'aria-describedby="moveDropHint"':''} placeholder="Optional"></label><label>Weight used (lb)<input type="number" min="0" step="0.5" inputmode="decimal" data-weight-id="${h(id)}" data-key="${prefix}" placeholder="Optional · 0 = bodyweight"></label></div>${prefix!=='move'&&(score!==null||weight!==null)?`<p class="muted-mini">Previous best: ${score===null?'—':score+' '+performanceUnit(metric)} · ${weight===null?'—':weight+' lb'}</p>`:''}`;
   }
-  function movementBest(id,metric){
-    const score=previousBest(id,metric),weight=previousBest(id,'weight');
+  function movementBest(id,name,metric){
+    const {score,weight}=variationBests(id,name,metric);
     return `<div id="movementBest" class="movement-best"><strong>${metric==='drops'?'Fewest drops':'Personal best'}</strong>
       <span>${score===null?'—':score} ${performanceUnit(metric)}</span><span>${weight===null?'—':weight} lb</span></div>`;
   }
@@ -1709,13 +1715,13 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
   function sessionSummary(rows){
     const grouped=new Map();
     for(const row of rows){
-      const key=(row.movementId||row.id)+':'+row.metric;
+      const key=variationKey(row)+':'+row.metric;
       if(!grouped.has(key))grouped.set(key,[]);
       grouped.get(key).push(row);
     }
     return [...grouped.values()].map(entries=>{
-      const row=entries.at(-1),id=row.movementId||row.id,metric=row.metric||'reps';
-      const earlier=state.performanceLog.filter(x=>(x.movementId||x.id)===id&&x.session!==state.sessionStarted);
+      const row=entries.at(-1),key=variationKey(row),metric=row.metric||'reps';
+      const earlier=state.performanceLog.filter(x=>variationKey(x)===key&&x.session!==state.sessionStarted);
       const previous=bestValue(earlier,metric),previousWeight=bestValue(earlier,'weight');
       const score=bestValue(entries,metric),weight=bestValue(entries,'weight');
       const unit=performanceUnit(metric),improvements=[];
@@ -1729,7 +1735,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
       return `<tr><td>${h(row.name)}</td><td>${value||'—'}</td><td>${change}</td></tr>`;
     }).join('');
   }
-  function renderWeight(){const ids=state.weightSelected.filter(id=>allowedWods().some(w=>w.id===id));const w=weightWods.find(w=>w.id===ids[state.weightIndex]);if(!w){completeWorkout();return}$('#roundLabel').textContent=`WEIGHT ROOM · ${state.weightIndex+1} OF ${ids.length}`;$('#levelLabel').textContent='SELF-PACED';const entries=(wodExercises[w.id]||[]).map(([id,name,metric])=>`<div class="record"><strong>${h(name)}</strong>${entryFields(id,metric,'wod')}</div>`).join('');$('#stage').innerHTML=`<article class="card"><span class="pill">Weight room · Workout ${state.weightIndex+1} of ${ids.length}</span><h2>${h(w.name)}</h2><p class="dose">${h(w.format)}</p><p class="desc">${h(w.moves)}</p><p class="note">Optional performance log: enter total reps/time and weight for each exercise. For multiple rounds, record your best completed set consistently. Weight is in pounds.</p><div id="weightRecords">${entries}</div><div class="runmeta">Choose safe loads and follow medical restrictions. Increasing weight is not required.</div><div class="actions"><button class="action primary" id="weightNext">${state.weightIndex===ids.length-1?'Finish weight-room session':'Workout complete → Next'}</button></div></article>`;addExtras();$('#weightNext').onclick=()=>{if(!recordVisiblePerformance())return;addMuscleWork(circuitMuscles[w.id],120);if(!state.workoutActivity.circuits.includes(w.id))state.workoutActivity.circuits.push(w.id);state.weightIndex++;save();const advance=()=>{if(state.weightIndex>=ids.length)completeWorkout();else showSession()};if(hrDue())heartCheck(advance);else advance()}}
+  function renderWeight(){const ids=state.weightSelected.filter(id=>allowedWods().some(w=>w.id===id));const w=weightWods.find(w=>w.id===ids[state.weightIndex]);if(!w){completeWorkout();return}$('#roundLabel').textContent=`WEIGHT ROOM · ${state.weightIndex+1} OF ${ids.length}`;$('#levelLabel').textContent='SELF-PACED';const entries=(wodExercises[w.id]||[]).map(([id,name,metric])=>`<div class="record"><strong>${h(name)}</strong>${entryFields(id,name,metric,'wod')}</div>`).join('');$('#stage').innerHTML=`<article class="card"><span class="pill">Weight room · Workout ${state.weightIndex+1} of ${ids.length}</span><h2>${h(w.name)}</h2><p class="dose">${h(w.format)}</p><p class="desc">${h(w.moves)}</p><p class="note">Optional performance log: enter total reps/time and weight for each exercise. For multiple rounds, record your best completed set consistently. Weight is in pounds.</p><div id="weightRecords">${entries}</div><div class="runmeta">Choose safe loads and follow medical restrictions. Increasing weight is not required.</div><div class="actions"><button class="action primary" id="weightNext">${state.weightIndex===ids.length-1?'Finish weight-room session':'Workout complete → Next'}</button></div></article>`;addExtras();$('#weightNext').onclick=()=>{if(!recordVisiblePerformance())return;addMuscleWork(circuitMuscles[w.id],120);if(!state.workoutActivity.circuits.includes(w.id))state.workoutActivity.circuits.push(w.id);state.weightIndex++;save();const advance=()=>{if(state.weightIndex>=ids.length)completeWorkout();else showSession()};if(hrDue())heartCheck(advance);else advance()}}
   function clockMinutes(){const d=new Date();return d.getHours()*60+d.getMinutes()}
   function ptFinisherDue(){return state.mode==='pt'&&clockMinutes()>=396&&clockMinutes()<420}
   function sessionDue(){return state.mode!=='pt'&&state.stage!=='warmup'&&!state.finisher&&state.sessionEnd>0&&Date.now()>=state.sessionEnd}
@@ -2265,12 +2271,12 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
       <h2 id="activeMovement">${h(moveName(m,lv))}</h2><p class="dose">${h(m.muscles)}</p>
       ${runMovement?'<p class="clocklabel" id="runMovementRemaining"></p>':''}
       ${timedFinisher?'<p class="desc"><strong>Focus on explosiveness.</strong> Move quickly with control and stick to your movement limits.</p>':''}
-      ${combo?`<p class="desc">Repeat this combined movement for the entire interval. Scale or stop if form breaks.</p>`:''}<div class="movement-clock">${ring()}${movementBest(m.id,metric)}</div>
+      ${combo?`<p class="desc">Repeat this combined movement for the entire interval. Scale or stop if form breaks.</p>`:''}<div class="movement-clock">${ring()}${movementBest(m.id,moveName(m,lv),metric)}</div>
       <details class="runmeta"><summary>How to perform this movement</summary>${demo(m,lv)}</details><p class="clocklabel" id="moveStatus" aria-live="polite" style="font-weight:750"></p><button class="swap" id="bankBtn">Browse categories · swap movement</button>
       <div id="moveGoal" hidden></div>
       <p class="note">Change only feedback that needs adjustment.</p><div id="feedback"></div><div class="record" id="moveRecords"><strong>Record performance (optional)</strong>
         ${metric==='drops'?`<p class="note" id="moveDropHint">Count each time you come down to rest. Aim for 0 drops over the full set.${sideSwitch?' Skip the scheduled side switch when counting.':''}</p>`:''}
-        ${entryFields(m.id,metric,'move')}</div>
+        ${entryFields(m.id,moveName(m,lv),metric,'move')}</div>
       <div class="actions" id="moveActions"><button class="action primary" id="moveDone">${fin?'Finisher complete':runMovement?'Next exercise →':(state.mode==='home'&&selectedRun().id==='homeRest'?'Rest, then next exercise →':'Next → transition to run')}</button>${fin?'<button class="action" id="finisherScale">Use normal difficulty</button>':''}</div>
       </article>`;
     renderFeedback();
@@ -2529,7 +2535,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
       ${mode==='pt'?ptCooldownCard():cooldownStretches()}
       <p style="margin-top:12px">${count} performance entries recorded this session.</p>
       ${count?`<table class="summary-table"><thead><tr><th>Movement</th><th>This session (best)</th><th>Improvement vs. prior best</th></tr></thead><tbody>${sessionSummary(rows)}</tbody></table>`:'<p class="note">No performance entries recorded. Recording is always optional.</p>'}
-      <p class="note">Improvement compares the same movement against earlier saved sessions. Reps, hold drops, time, and weight are tracked separately. Compare sets with similar form and difficulty.</p>
+      <p class="note">Improvement compares the same exercise variation across sessions. Reps, hold drops, time, and weight are tracked separately. Compare sets with similar form and difficulty.</p>
       <div class="actions">
         ${workoutSavePending?`<p class="note">Your results are still on this page. Try saving again or download a workout backup before refreshing.</p>
           <button class="action primary" id="retryWorkoutSave" type="button">Try saving again</button>

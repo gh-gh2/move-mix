@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.44.0','Version meta');
+  assert(version==='1.45.0','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -264,6 +264,20 @@ async function run(){
       assert(read().performanceLog.some(row=>row.drops===0)&&read().performanceLog.some(row=>row.reps===8),'Backup lost a hold score or its legacy reps');
       click('#closeProgress');click('#recordsBtn');
       assert(at('#exerciseRecords').textContent.includes('Fewest drops')&&at('#exerciseRecords tbody tr').lastElementChild.textContent==='0','Records did not include the best hold score');
+    });
+    await test('Inchworm variations keep separate personal bests and session comparisons',async()=>{
+      const plain=performance({id:'plain',movementId:'inchworm',name:'Inchworms',reps:21,weight:20});
+      const workout=runningStage('RB',{current:{id:'inchworm'},preferences:{inchworm:3},performanceLog:[plain]});
+      await open(workout);
+      assert(at('#movementBest').textContent.includes('— reps'),'New variation inherited the plain inchworm best');
+      const harder=performance({id:'harder',movementId:'inchworm',name:'Inchworms with push-up',reps:7,weight:5});
+      await open({...workout,performanceLog:[plain,harder]});
+      assert(at('#movementBest').textContent.includes('7 reps')&&at('#movementBest').textContent.includes('5 lb'),'Wrong best beside movement clock');
+      set('[data-log-id="inchworm"]',9);click('#endWorkout');click('#reviewCompletedWorkout');
+      assert(at('#stage').textContent.includes('+2 reps'),'Summary compared different variations');
+      click('#backToHome');click('#recordsBtn');
+      const rows=[...doc.querySelectorAll('#exerciseRecords tbody tr')];
+      assert(rows.length===2&&rows.some(row=>row.cells[0].textContent==='Inchworms'&&row.cells[1].textContent==='21')&&rows.some(row=>row.cells[0].textContent==='Inchworms with push-up'&&row.cells[1].textContent==='9'),'Records combined inchworm variations');
     });
     await test('Movement bank exclusions persist and guide automatic rotation',async()=>{
       await open(runningStage('RB'));
@@ -619,7 +633,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.44.0','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.45.0','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
