@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.43.0
+
+- Changed one-sided arm and leg switches to a four-second countdown with a cue at 4, 3, 2, and 1 while keeping both active halves intact.
+- Preserved three-second switch timing for workouts that were already in progress during the update.
+- Browser functional suite passed, including switch timing, cues, and active-workout update coverage. Native QR image decoding was skipped; JSON fallback passed. iOS Safari, Android Chrome, and other physical-device checks remain pending.
+
 ## 1.42.0
 
 - At-home warm-ups now follow the timed PT warm-up sequence. After the sequence, any remaining selected time is labeled “Warm up on your own” and stays in the warm-up before the workout begins.

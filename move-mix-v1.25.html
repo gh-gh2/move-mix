@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="1.42.0">
+<meta name="move-mix-version" content="1.43.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hLaGQ4r/wos/61Ob4kKheNgEzPcHwqRt2X3tpwoB7bo='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QJDXt2cwSazW66BUUraHQjD9pJddjifUklMpzFm1xM0='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -152,7 +152,7 @@
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '1.42.0';
+  const APP_VERSION = '1.43.0';
   const DATA_SCHEMA = 12;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -616,7 +616,7 @@
     result.goal=Number(result.goal)||6;result.mode=['pt','home','run'].includes(result.mode)?result.mode:'pt';result.homeMinutes=[10,15,20,30,45,60].includes(Number(result.homeMinutes))?Number(result.homeMinutes):20;result.homeWarmup=[5,10].includes(Number(saved.homeWarmup))?Number(saved.homeWarmup):5;result.warmupEnd=Number(saved.warmupEnd)||0;result.ptPeriod=result.ptPeriod==='PM'?'PM':'AM';
     result.round=integerIn(result.round,0,MAX_RECORDS)?result.round:0;
     result.level=integerIn(result.level,1,4)?result.level:2;
-    result.moveSwitchSeconds=saved.moveSwitchSeconds===3?3:0;
+    result.moveSwitchSeconds=[3,4].includes(saved.moveSwitchSeconds)?saved.moveSwitchSeconds:0;
     result.timedFinisher=saved.timedFinisher===true&&result.mode!=='pt';
     result.homePeakLevel=integerIn(saved.homePeakLevel,1,4)?saved.homePeakLevel:0;
     result.homeFocus=owns(stretches,saved.homeFocus)?saved.homeFocus:'all';
@@ -2200,7 +2200,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     number.textContent=left<=0?'✓':(showSeconds||switchLeft||seconds<=3)?seconds:'';
     const previous=ringCounts.get(number);
     ringCounts.set(number,seconds);
-    if(seconds<1||seconds>3||seconds===previous)return;
+    if(seconds<1||seconds>(switchLeft?4:3)||seconds===previous)return;
     try{navigator.vibrate?.(90);}catch{/* Vibration is optional. */}
     if(countdownAudio?.state!=='running')return;
     const start=countdownAudio.currentTime;
@@ -2215,7 +2215,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     tone.stop(start+.14);
   }
   function movementTimer(m,lv,fin){
-    const switchSeconds=switchCue(m,lv)?3:0;
+    const switchSeconds=switchCue(m,lv)?4:0;
     const timed=state.mode!=='pt';
     const base=Math.min(60,durationFor(m)+(fin&&!timed?5:0));
     const active=switchSeconds?Math.round(base*4/3):base;

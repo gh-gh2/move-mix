@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.42.0','Version meta');
+  assert(version==='1.43.0','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -204,16 +204,16 @@ async function run(){
       assert(substitute,'Substitution control');substitute.click();
       assert(read().current.id!=='pushups'&&read().current.group==='upper','Equipment substitution group');
     });
-    await test('One-sided sets add a three-second switch break and cue both countdowns',async()=>{
+    await test('One-sided sets use a four-second switch countdown and cue both countdowns',async()=>{
       await open(runningStage('RB',{current:{id:'hinge'},moveEnd:0,durations:{'100:hinge':60}}));
       const pulses=[];
       Object.defineProperty(win.navigator,'vibrate',{configurable:true,value:duration=>pulses.push(duration)});
       const timer=read();
-      assert(timer.moveLength===83&&timer.moveSwitchSeconds===3,'A 60-second one-sided set needs 80 active seconds plus the break');
-      win.advance(timer.moveEnd-win.Date.now()-43500);
+      assert(timer.moveLength===84&&timer.moveSwitchSeconds===4,'A 60-second one-sided set needs 80 active seconds plus a four-second switch');
+      win.advance(timer.moveEnd-win.Date.now()-44500);
       await wait(150);
       assert(!at('#moveStatus').textContent.includes('Switch legs ·'),'Switch started before 40 seconds of work');
-      for(const seconds of [3,2,1]){
+      for(const seconds of [4,3,2,1]){
         win.advance(timer.moveEnd-win.Date.now()-(40+seconds-.65)*1000);
         await eventually(()=>at('#moveStatus').textContent.startsWith('Switch legs · '+seconds),'Missing switch countdown: '+seconds);
         assert(at('#ringNumber').textContent===String(seconds),'Wrong switch timer number');
@@ -226,14 +226,17 @@ async function run(){
       }
       win.advance(1000);
       await eventually(()=>at('#moveStatus').textContent.startsWith('Set complete'),'Set did not end at 1:23');
-      assert(pulses.length===6,'Expected one cue per second in both countdowns');
+      assert(pulses.length===7,'Expected cues for the four-second switch and the final three seconds');
+
+      await open(runningStage('RB',{current:{id:'hinge'},moveEnd:Date.now()+35000,moveLength:83,moveSwitchSeconds:3}));
+      assert(read().moveLength===83&&read().moveSwitchSeconds===3,'Update changed the timer for a switch already in progress');
 
       await open(runningStage('RB',{
         mode:'home',current:{id:'dbrow'},gear:['Dumbbells'],moveEnd:0,sessionEnd:now+1200000
       }));
-      assert(read().moveLength===50,'A 35-second single-arm set needs 47 active seconds and 3 to switch');
-      win.advance(read().moveEnd-win.Date.now()-26000);
-      await eventually(()=>at('#moveStatus').textContent.startsWith('Switch arms · 3'),'Missing arm switch break');
+      assert(read().moveLength===51,'A 35-second single-arm set needs 47 active seconds and 4 to switch');
+      win.advance(read().moveEnd-win.Date.now()-27000);
+      await eventually(()=>at('#moveStatus').textContent.startsWith('Switch arms · 4'),'Missing four-second arm switch countdown');
 
       await open(runningStage('RB',{current:{id:'calfraise'},moveEnd:0,preferences:{calfraise:1}}));
       assert(read().moveLength===35&&at('#moveStatus').textContent==='Keep moving with good form','Two-leg variant received a longer timer');
@@ -609,7 +612,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.42.0','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.43.0','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
