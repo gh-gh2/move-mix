@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.41.0
+
+- Moved age, weekly mileage goal, workout group, and the recurring weekly plan into a Preferences dialog opened from the home tools, alongside Progress and Records.
+- Added modal keyboard and focus handling and coverage for opening, closing, and editing preferences.
+- The headless Chromium suite passed, including Preferences dialog navigation and editing. Native QR image decoding was skipped while its JSON fallback passed. Physical device checks remain pending.
+
 ## 1.40.0
 
 - Added a recurring weekly plan with a home muscle focus and run type for each weekday, including recovery runs. On scheduled days, the home screen offers to continue with the plan or change today’s choice.

@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.40.0','Version meta');
+  assert(version==='1.41.0','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -108,7 +108,7 @@ async function run(){
     await test('Home tool names open their dialogs in a responsive grid',async()=>{
       await open(null);
       const buttons=[...doc.querySelectorAll('.home-tools button')];
-      assert(buttons.map(button=>button.textContent).join('|')==='My Progress|Records|Running the PFRA?|Nutrition & Hydration','Home tool labels');
+      assert(buttons.map(button=>button.textContent).join('|')==='My Progress|Records|Preferences|Running the PFRA?|Nutrition & Hydration','Home tool labels');
       const originalWidth=frame.style.width;
       try{
         frame.style.width='320px';
@@ -117,12 +117,13 @@ async function run(){
         assert(first===second&&third===fourth&&third>first,'Expected two columns at phone width');
         assert(buttons.every(button=>button.getBoundingClientRect().height>=44&&button.scrollWidth<=button.clientWidth),'A phone tool button was clipped or too small');
         frame.style.width='640px';
-        assert(new Set(tops()).size===1,'Expected four columns at wider widths');
+        assert(new Set(tops()).size===1,'Expected five columns at wider widths');
       }finally{
         frame.style.width=originalWidth;
       }
       for(const [button,modal,close] of [
         ['#progressBtn','#progressModal','#closeProgress'],['#recordsBtn','#recordsModal','#closeRecords'],
+        ['#preferencesBtn','#preferencesModal','#closePreferences'],
         ['#splitOpen','#splitModal','#splitClose'],['#nutritionBtn','#nutritionModal','#closeNutrition']
       ]){
         click(button);
@@ -130,6 +131,9 @@ async function run(){
         click(close);
         assert(!at(modal).classList.contains('open'),modal+' did not close');
       }
+      click('#preferencesBtn');
+      at('#preferencesModal').dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+      assert(!at('#preferencesModal').classList.contains('open')&&doc.activeElement===at('#preferencesBtn'),'Preferences Escape did not close and restore focus');
     });
     await test('Legacy storage, cumulative backup, restore and duplicate protection',async()=>{
       await open(legacy,keys[1]);
@@ -499,13 +503,15 @@ async function run(){
     });
     await test('Typical weekly plan repeats, prompts today, and backs up',async()=>{
       await open({});
-      assert(at('#weeklyScheduleEditor')?.children.length===7,'Weekly editor did not render');
+      click('#preferencesBtn');
+      assert(at('#preferencesModal').classList.contains('open')&&at('#profileSetup').contains(at('#weeklyScheduleEditor'))&&at('#weeklyScheduleEditor')?.children.length===7,'Preferences did not open with the weekly editor');
       for(let day=0;day<7;day++){
         set(`[data-week-focus="${day}"]`,'chest');
         set(`[data-week-run="${day}"]`,'recovery');
       }
       click('#saveWeeklySchedule');
       assert(read().weeklySchedule.length===7&&read().weeklySchedule.every(day=>day.focus==='chest'&&day.runKind==='recovery'),'Weekly schedule did not save all seven days');
+      click('#closePreferences');
       await open();
       assert(!at('#todayPlan').hidden&&at('#todayPlan').textContent.includes('Chest home workout')&&at('#todayPlan').textContent.includes('Recovery run'),'Today plan did not prompt from the recurring schedule');
       click('[data-use-plan="home"]');
@@ -570,7 +576,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.40.0','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.41.0','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
@@ -635,8 +641,10 @@ async function run(){
       await open({pfraRecords:[pfraRecord()],goals:{runSeconds:920},runLog:[
         {id:'synthetic-last-week',date:+monday-1,session:+monday-1,miles:7,kind:'easy'}
       ]});
+      click('#preferencesBtn');
       set('#weeklyMilesGoal',3);click('#saveWeeklyMiles');
       assert(at('#weeklyMilesProgress').textContent.includes('0 mi of 3 mi'),'Prior week miles counted toward this week');
+      click('#closePreferences');
       click('[data-mode="run"]');set('#runPlanKind','long');set('#runPlanMiles',4,'input');set('#runPlanMinutes',5);
       assert(at('#runPlanPace').textContent.includes('10:53 / mile'),'Long run pace did not use the PFRA and goal baseline');
       click('#startBtn');click('#runWarmupDone');

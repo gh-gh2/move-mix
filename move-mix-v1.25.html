@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="1.40.0">
+<meta name="move-mix-version" content="1.41.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O+CRrLe2a9m7DaW01c10N+uVGuu5I7JPe7Qhnp707i0='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0CH183gi9iaxH5ih1i0X8EsQ9OWk8+w1iQrCT0zDd/I='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -32,7 +32,7 @@
 .home-tools button{min-height:50px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font-size:14px;font-weight:750;text-align:center;overflow-wrap:anywhere}
 .home-tools button:hover{border-color:var(--lime)}
 .home-tools button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-@media(min-width:600px){.home-tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:600px){.home-tools{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .progress-panel{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel2)}
 .progress-panel h3{margin:0 0 9px}
 .calendar-title{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -89,6 +89,7 @@
   <nav class="home-tools" aria-label="Workout tools">
     <button id="progressBtn" type="button" aria-haspopup="dialog" aria-controls="progressModal">My Progress</button>
     <button id="recordsBtn" type="button" aria-haspopup="dialog" aria-controls="recordsModal">Records</button>
+    <button id="preferencesBtn" type="button" aria-haspopup="dialog" aria-controls="preferencesModal">Preferences</button>
     <button id="splitOpen" type="button" aria-haspopup="dialog" aria-controls="splitModal">Running the PFRA?</button>
     <button id="nutritionBtn" type="button" aria-haspopup="dialog" aria-controls="nutritionModal">Nutrition &amp; Hydration</button>
   </nav>
@@ -102,7 +103,6 @@
   <section class="setup" id="completedWorkoutHome" hidden>
     <div class="run-row"><strong>Workout saved</strong><button class="ghost" id="reviewCompletedWorkout" type="button">View last workout</button></div>
   </section>
-  <section class="setup" id="profileSetup"><h3>Preferences</h3><div class="run-row"><label for="weeklyMilesGoal">Weekly running goal (miles)</label><input id="weeklyMilesGoal" type="number" min=".01" max="500" step=".01" inputmode="decimal" placeholder="Optional" style="width:8rem"></div><button class="ghost" id="saveWeeklyMiles" type="button">Save mileage goal</button><p class="note" id="weeklyMilesProgress" role="status"></p><label class="logfields">Age (optional, for heart rate estimates)<input id="hrAge" type="number" min="18" max="100" step="1" placeholder="Age in years"></label><div class="run-row"><div><h3>Workout group</h3><p>Saved on this phone.</p></div><select id="profileSelect" aria-label="Workout group"><option value="100">100 workout</option><option value="200">200 workout</option></select></div><h3>Typical weekly plan</h3><p class="note">Repeats every week. Pick a home workout focus, a run type, or both for each day.</p><div id="weeklyScheduleEditor" class="weekly-schedule"></div><button class="ghost" id="saveWeeklySchedule" type="button">Save weekly plan</button></section>
   <section class="setup" id="todayPlan" hidden aria-live="polite"></section>
   <section class="setup" id="injurySetup"><div class="row-title"><h3>Are you injured?</h3><span>For this workout only</span></div><div class="choices"><button type="button" class="choice selected" id="injuryNo"><strong>No</strong><small>Standard workout</small></button><button type="button" class="choice" id="injuryYes"><strong>Yes</strong><small>Exclude affected movements</small></button></div><div id="injuryDetails" hidden><p class="note">Choose the affected area. This is a conservative exercise filter, not medical clearance. Follow your medical restrictions; stop if symptoms worsen.</p><div id="injuryRows"></div><button class="action" type="button" id="addInjury" style="width:100%;margin-top:12px">+ Add another injury</button><p class="note" id="injuryWarning"></p></div></section>
   <section class="setup" id="modeSetup"><div class="row-title"><h3>Choose workout mode</h3></div><div class="mode-options"><button class="mode-card" data-mode="pt" type="button">PT<small>Detachment physical training</small></button><button class="mode-card" data-mode="home" type="button">At home<small>Choose your workout duration</small></button><button class="mode-card" data-mode="run" type="button" style="grid-column:1/-1">Run<small>Easy, long, or tempo · with optional movement</small></button></div></section>
@@ -124,6 +124,7 @@
 </div>
 <div class="modal" id="nutritionModal" role="dialog" aria-modal="true" aria-labelledby="nutritionTitle"><div class="sheet"><div class="sheethead"><h2 id="nutritionTitle">Nutrition &amp; Hydration</h2><button class="close" id="closeNutrition" type="button">Close</button></div><div id="nutritionContent"></div></div></div>
 <div class="modal" id="progressModal" role="dialog" aria-modal="true" aria-labelledby="progressTitle"><div class="sheet"><div class="sheethead"><h2 id="progressTitle">My Progress</h2><button class="close" id="closeProgress" type="button">Close</button></div><div id="progressContent"></div></div></div>
+<div class="modal" id="preferencesModal" role="dialog" aria-modal="true" aria-labelledby="preferencesTitle"><div class="sheet"><div class="sheethead"><h2 id="preferencesTitle">Preferences</h2><button class="close" id="closePreferences" type="button">Close</button></div><div id="profileSetup"><div class="run-row"><label for="weeklyMilesGoal">Weekly running goal (miles)</label><input id="weeklyMilesGoal" type="number" min=".01" max="500" step=".01" inputmode="decimal" placeholder="Optional" style="width:8rem"></div><button class="ghost" id="saveWeeklyMiles" type="button">Save mileage goal</button><p class="note" id="weeklyMilesProgress" role="status"></p><label class="logfields">Age (optional, for heart rate estimates)<input id="hrAge" type="number" min="18" max="100" step="1" placeholder="Age in years"></label><div class="run-row"><div><h3>Workout group</h3><p>Saved on this phone.</p></div><select id="profileSelect" aria-label="Workout group"><option value="100">100 workout</option><option value="200">200 workout</option></select></div><h3>Typical weekly plan</h3><p class="note">Repeats every week. Pick a home workout focus, a run type, or both for each day.</p><div id="weeklyScheduleEditor" class="weekly-schedule"></div><button class="ghost" id="saveWeeklySchedule" type="button">Save weekly plan</button></div></div></div>
 <div class="modal" id="recordsModal" role="dialog" aria-modal="true" aria-labelledby="recordsTitle">
   <div class="sheet">
     <div class="sheethead"><h2 id="recordsTitle">Records</h2><button class="close" id="closeRecords" type="button">Close</button></div>
@@ -151,7 +152,7 @@
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '1.40.0';
+  const APP_VERSION = '1.41.0';
   const DATA_SCHEMA = 12;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -1307,6 +1308,25 @@
     $('#recordsModal').classList.remove('open');
     recordsTrigger?.focus();
   }
+  let preferencesTrigger=null;
+  function openPreferences(event){
+    preferencesTrigger=event.currentTarget;
+    $('#profileSelect').value=state.profile;
+    $('#weeklyMilesGoal').value=state.weeklyMilesGoal??'';
+    $('#weeklyMilesProgress').textContent=weeklyRunProgress();
+    $('#hrAge').value=state.hrAge??'';
+    renderWeeklySchedule();
+    syncSettings();
+    const active=activeWorkout();
+    document.querySelectorAll('#profileSetup input,#profileSetup select,#saveWeeklyMiles,#saveWeeklySchedule').forEach(control=>control.disabled=active);
+    $('#preferencesModal').classList.add('open');
+    $('#preferencesModal .sheet').scrollTop=0;
+    $('#closePreferences').focus();
+  }
+  function closePreferences(){
+    $('#preferencesModal').classList.remove('open');
+    preferencesTrigger?.focus();
+  }
   function weeklyRunProgress(){
     const monday=mondayOf(Date.now());
     const nextMonday=new Date(+monday);
@@ -1489,7 +1509,7 @@ function renderTodayPlan(){
   });
   card.querySelector('[data-change-plan]').onclick=()=>{card.hidden=true;};
 }
-function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='function')showUpdateBanner();clearInterval(tick);$('#profileSetup').hidden=false;$('#injurySetup').hidden=false;renderInjury();$('#profileSelect').value=state.profile;$('#modeSetup').hidden=false;$('#setup').hidden=false;$('#outdoorSetup').hidden=false;$('#runSetup').hidden=false;$('#session').hidden=true;$('#outdoorToggle').checked=state.outdoor;$('#lengthSelect').value=String(state.homeMinutes);$('#warmupSelect').value=String(state.homeWarmup);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;$('#homeFocus').value=state.homeFocus;renderWeeklySchedule();renderTodayPlan();renderMode();renderRunOptions();syncRunPreferences();const active=activeWorkout();
+function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='function')showUpdateBanner();clearInterval(tick);$('#injurySetup').hidden=false;renderInjury();$('#profileSelect').value=state.profile;$('#modeSetup').hidden=false;$('#setup').hidden=false;$('#outdoorSetup').hidden=false;$('#runSetup').hidden=false;$('#session').hidden=true;$('#outdoorToggle').checked=state.outdoor;$('#lengthSelect').value=String(state.homeMinutes);$('#warmupSelect').value=String(state.homeWarmup);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;$('#homeFocus').value=state.homeFocus;renderTodayPlan();renderMode();renderRunOptions();syncRunPreferences();const active=activeWorkout();
     const reconnect=active&&state.partnerSession&&!partner;
     $('#startBtn').textContent='Start workout →';
     $('#startBtn').hidden=active;
@@ -1498,7 +1518,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     $('#pausedWorkoutNote').textContent=reconnect?'Reimport your partner profile to continue.':'Your workout is ready to resume.';
     if(reconnect)$('#partnerStatus').textContent='Reimport your partner profile to continue this workout.';
     $('#completedWorkoutHome').hidden=state.stage!=='done'||workoutSavePending;
-    for(const control of document.querySelectorAll('#profileSetup input,#profileSetup select,#saveWeeklyMiles,#saveWeeklySchedule,#plannedRunSetup input,#injurySetup button,#injurySetup select,#modeSetup button,#setup button,#outdoorSetup input,#weightSetup input,#extraHome input,#extraHome select,#runSetup select'))control.disabled=active;
+    for(const control of document.querySelectorAll('#plannedRunSetup input,#injurySetup button,#injurySetup select,#modeSetup button,#setup button,#outdoorSetup input,#weightSetup input,#extraHome input,#extraHome select,#runSetup select'))control.disabled=active;
   }
   function renderMode(){if($('#extraHome'))$('#extraHome').hidden=state.mode!=='home';if($('#partnerSetup'))$('#partnerSetup').hidden=state.mode!=='pt';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode)});$('#plannedRunSetup').hidden=state.mode!=='run';if(state.mode==='run')renderRunPlanPace();$('#homeWarmupRow').hidden=state.mode!=='home';$('#homeLengthRow').hidden=state.mode!=='home';$('#homeSpaceRow').hidden=state.mode!=='home';$('#outdoorSetup').hidden=state.mode!=='pt'||state.place==='WR';$('#setup').hidden=state.mode!=='pt';$('#weightSetup').hidden=state.mode!=='pt'||state.place!=='WR';$('#startAreaRow').hidden=state.mode==='run'||state.mode==='pt'&&state.place==='WR'||hasHomeFocus();$('#runSetup').hidden=false;renderRunOptions();renderWeightChoices()}
   const weightWods=[
@@ -2032,7 +2052,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     }
     start();
   }
-  function showSession(){showUpdateBanner();$('#activeWorkoutActions').hidden=state.stage==='done';$('#pausedWorkout').hidden=true;$('#completedWorkoutHome').hidden=true;$('#splitOpen').hidden=true;$('#extraHome').hidden=true;$('#partnerSetup').hidden=true;clearInterval(tick);$('#profileSetup').hidden=true;$('#injurySetup').hidden=true;$('#modeSetup').hidden=true;$('#setup').hidden=true;$('#outdoorSetup').hidden=true;$('#runSetup').hidden=true;$('#weightSetup').hidden=true;$('#session').hidden=false;$('#roundLabel').textContent=state.stage==='done'?'WORKOUT COMPLETE':state.finisher?'FINAL FINISHER':`STATION ${state.round+1} · ${state.mode==='pt'?'PT':state.mode==='run'?'RUN WORKOUT':'AT HOME'}`;$('#levelLabel').textContent=state.current?`${(modified(state.current,levelFor(state.current))?'Modified Normal':levels[levelFor(state.current)-1]).toUpperCase()} · ${state.current.group.toUpperCase()}`:'COMPLETE';$('#bar').parentElement.hidden=true;$('#history').innerHTML=state.history.slice(-5).map(x=>`<span>${h(x.name)} · ${h(x.group)}</span>`).join('');if(state.stage==='warmup'){if(state.mode==='pt')renderPtWarmup();else if(state.mode==='run')renderRunWarmup();else renderWarmup();}else if(state.stage==='move')renderMove();else if(state.stage==='plannedRun')renderPlannedRun();else if(state.stage==='run')renderRun();else if(state.stage==='transition')renderTransition();else if(state.stage==='finisher')renderFinisher();else if(state.stage==='focus')renderFocus();else if(state.stage==='weight')renderWeight();else if(state.stage==='homeGoal')renderHomeGoal();else if(state.stage==='done')renderDone()}
+  function showSession(){showUpdateBanner();$('#activeWorkoutActions').hidden=state.stage==='done';$('#pausedWorkout').hidden=true;$('#completedWorkoutHome').hidden=true;$('#splitOpen').hidden=true;$('#todayPlan').hidden=true;$('#extraHome').hidden=true;$('#partnerSetup').hidden=true;clearInterval(tick);$('#injurySetup').hidden=true;$('#modeSetup').hidden=true;$('#setup').hidden=true;$('#outdoorSetup').hidden=true;$('#runSetup').hidden=true;$('#weightSetup').hidden=true;$('#session').hidden=false;$('#roundLabel').textContent=state.stage==='done'?'WORKOUT COMPLETE':state.finisher?'FINAL FINISHER':`STATION ${state.round+1} · ${state.mode==='pt'?'PT':state.mode==='run'?'RUN WORKOUT':'AT HOME'}`;$('#levelLabel').textContent=state.current?`${(modified(state.current,levelFor(state.current))?'Modified Normal':levels[levelFor(state.current)-1]).toUpperCase()} · ${state.current.group.toUpperCase()}`:'COMPLETE';$('#bar').parentElement.hidden=true;$('#history').innerHTML=state.history.slice(-5).map(x=>`<span>${h(x.name)} · ${h(x.group)}</span>`).join('');if(state.stage==='warmup'){if(state.mode==='pt')renderPtWarmup();else if(state.mode==='run')renderRunWarmup();else renderWarmup();}else if(state.stage==='move')renderMove();else if(state.stage==='plannedRun')renderPlannedRun();else if(state.stage==='run')renderRun();else if(state.stage==='transition')renderTransition();else if(state.stage==='finisher')renderFinisher();else if(state.stage==='focus')renderFocus();else if(state.stage==='weight')renderWeight();else if(state.stage==='homeGoal')renderHomeGoal();else if(state.stage==='done')renderDone()}
   function renderFinisher(){renderMove()}
   const extensionMinutes=[5,10,15,20,25,30];
   function reachHomeGoal(){
@@ -4031,6 +4051,17 @@ $('#hrAge').onchange=()=>{const v=Number($('#hrAge').value);state.hrAge=integerI
 
   $('#progressBtn').onclick=()=>{$('#progressModal').classList.add('open');renderProgress()};
   $('#recordsBtn').onclick=event=>openRecords(event);
+  $('#preferencesBtn').onclick=openPreferences;
+  $('#closePreferences').onclick=closePreferences;
+  $('#preferencesModal').onclick=event=>{if(event.target===event.currentTarget)closePreferences()};
+  $('#preferencesModal').onkeydown=event=>{
+    if(event.key==='Escape'){closePreferences();return;}
+    if(event.key!=='Tab')return;
+    const controls=[...$('#preferencesModal').querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled])')];
+    const first=controls[0],last=controls.at(-1);
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  };
   $('#bestsTab').onclick=()=>selectRecordsView(false);
   $('#medallionsTab').onclick=()=>selectRecordsView(true);
   $('#closeRecords').onclick=closeRecords;
