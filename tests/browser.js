@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.41.0','Version meta');
+  assert(version==='1.42.0','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -306,6 +306,39 @@ async function run(){
       await open({place:'SFH'});
       click('#startBtn');click('#warmupDone');
       assert(read().stage==='move'&&read().warmupEnd===0&&at('#activeMovement'),'PT warm-up shortcut did not open the first movement');
+    });
+    await test('Home warm-up follows the PT sequence before any self-directed time',async()=>{
+      const setWarmupRemaining=async milliseconds=>{
+        const saved=read();
+        saved.warmupEnd=win.Date.now()+milliseconds;
+        localStorage.setItem(keys[0],JSON.stringify(saved));
+        await open();
+      };
+      await open({mode:'home',homeWarmup:5,homeRun:'no'});
+      click('#startBtn');
+      assert(read().warmupEnd-read().sessionStarted===300000&&at('#ptWarmupMovement').textContent==='Walking knee taps','Five-minute home warm-up did not begin with the PT sequence');
+      await setWarmupRemaining(224000);
+      assert(at('#ptWarmupMovement').textContent.endsWith('Reverse direction'),'Home warm-up did not follow the PT movement sequence');
+      await setWarmupRemaining(30000);
+      assert(at('#ptWarmupMovement').textContent==='Warm up on your own','Five-minute warm-up did not use its remaining 30 seconds for self warm-up');
+      assert(at('#ptWarmupRemaining').textContent==='0:30 left in warm-up'&&at('#warmupDone').disabled,'Home warm-up skipped its selected remainder');
+      await setWarmupRemaining(0);
+      assert(at('#ptWarmupMovement').textContent==='Warm-up complete'&&!at('#warmupDone').disabled,'Five-minute home warm-up did not finish on time');
+      click('#warmupDone');
+      assert(read().stage==='transition'&&at('#startNow'),'Home workout did not start after its complete warm-up');
+      click('#startNow');
+      assert(read().stage==='move','Home movement did not begin after the warm-up handoff');
+
+      await open({mode:'home',homeWarmup:10,homeRun:'no'});
+      click('#startBtn');
+      await setWarmupRemaining(330000);
+      assert(at('#ptWarmupMovement').textContent==='Warm up on your own','Ten-minute warm-up did not transition after the PT sequence');
+      assert(at('#ptWarmupRemaining').textContent==='5:30 left in warm-up'&&at('#warmupDone').disabled,'Ten-minute warm-up did not preserve its 5:30 self-warm-up remainder');
+      await open();
+      assert(at('#ptWarmupMovement').textContent==='Warm up on your own'&&/^5:(2[0-9]|30) left in warm-up$/.test(at('#ptWarmupRemaining').textContent),'Reload did not preserve the self-warm-up phase');
+      await setWarmupRemaining(0);
+      assert(at('#ptWarmupMovement').textContent==='Warm-up complete'&&!at('#warmupDone').disabled,'Ten-minute home warm-up did not complete after its remainder');
+      click('#warmupDone');
     });
     await test('PT cooldown runs five minutes of mobility then five of full-body stretches',async()=>{
       await open(runningStage('RB'));
@@ -576,7 +609,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.41.0','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.42.0','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));

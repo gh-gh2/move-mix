@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="1.41.0">
+<meta name="move-mix-version" content="1.42.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0CH183gi9iaxH5ih1i0X8EsQ9OWk8+w1iQrCT0zDd/I='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hLaGQ4r/wos/61Ob4kKheNgEzPcHwqRt2X3tpwoB7bo='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -118,7 +118,7 @@
       <p class="note">Every run starts with a five-minute warm-up. Enter 0 movement minutes for a run only.</p>
       <div id="runPlanPace" class="runmeta" aria-live="polite"></div>
     </div>
-    <div class="run-row" id="homeWarmupRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Warm-up</h3><p>Start at an easy pace, then begin your workout.</p></div><select id="warmupSelect" aria-label="Warm-up duration"><option value="5">5 minutes</option><option value="10">10 minutes</option></select></div><div class="run-row" id="homeLengthRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Session length</h3><p>At-home workouts use a timed session.</p></div><select id="lengthSelect" aria-label="Workout session length"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="run-row" id="homeSpaceRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Running space</h3></div><select id="spaceSelect" aria-label="Running space"><option value="open">Open space</option><option value="track">Track available</option></select></div><div class="run-row" id="startAreaRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Where do you want to begin?</h3><p>Choose your first movement category.</p></div><select id="startCategory" aria-label="Starting workout category"><option value="all">Surprise me</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="core">Core</option><option value="full">Full body</option><option value="cardio">Plyometrics / cardio</option></select></div><button class="start" id="startBtn" type="button">Build my first station →</button></section>
+    <div class="run-row" id="homeWarmupRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Warm-up</h3><p>Follow the PT warm-up, then warm up on your own if time remains.</p></div><select id="warmupSelect" aria-label="Warm-up duration"><option value="5">5 minutes</option><option value="10">10 minutes</option></select></div><div class="run-row" id="homeLengthRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Session length</h3><p>At-home workouts use a timed session.</p></div><select id="lengthSelect" aria-label="Workout session length"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="run-row" id="homeSpaceRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Running space</h3></div><select id="spaceSelect" aria-label="Running space"><option value="open">Open space</option><option value="track">Track available</option></select></div><div class="run-row" id="startAreaRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Where do you want to begin?</h3><p>Choose your first movement category.</p></div><select id="startCategory" aria-label="Starting workout category"><option value="all">Surprise me</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="core">Core</option><option value="full">Full body</option><option value="cardio">Plyometrics / cardio</option></select></div><button class="start" id="startBtn" type="button">Build my first station →</button></section>
   <section class="session" id="session" hidden><div class="progressline"><span id="roundLabel">ROUND 1 OF 6</span><span id="levelLabel">CHALLENGE 2 / 3</span></div><div class="progress"><span id="bar"></span></div><div id="stage"></div><div class="history" id="history"></div><div class="actions" id="activeWorkoutActions"><button class="action" id="pauseWorkout" type="button">Pause workout</button><button class="action" id="endWorkout" type="button">End workout</button></div></section>
   <p class="bottom">Your workout, measurement and PFRA records stay in this browser. They are not uploaded or shared. Exports and backups are saved only when you choose to download them.<br>Scale or stop any movement if you feel pain, dizziness, or unusual shortness of breath.<br><span id="appVersion"></span></p>
 </div>
@@ -152,7 +152,7 @@
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '1.41.0';
+  const APP_VERSION = '1.42.0';
   const DATA_SCHEMA = 12;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -2094,43 +2094,58 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     };
     $('#homeGoalDone').onclick=()=>completeWorkout();
   }
-  function renderPtWarmup(){
-    const totalLabel=splitClock(ptWarmupSeconds);
+  function renderPtWarmup(){renderGuidedWarmup(false)}
+  function renderWarmup(){renderGuidedWarmup(true)}
+  function renderGuidedWarmup(home){
+    const totalSeconds=home?state.homeWarmup*60:ptWarmupSeconds;
+    const remainder=Math.max(0,totalSeconds-ptWarmupSeconds);
     const weightRoom=state.place==='WR';
-    $('#roundLabel').textContent='GROUP PT WARM-UP';
-    $('#levelLabel').textContent=totalLabel+' TOTAL';
+    if(!state.warmupEnd){state.warmupEnd=Date.now()+totalSeconds*1000;save()}
+    $('#roundLabel').textContent=home?'AT-HOME WARM-UP':'GROUP PT WARM-UP';
+    $('#levelLabel').textContent=splitClock(totalSeconds)+' TOTAL';
     $('#stage').innerHTML=`<article class="card">
-      <p class="desc">Follow your group’s warm-up leader and any movement restrictions.</p>
+      ${home?'<span class="pill">At-home warm-up</span>':'<p class="desc">Follow your group’s warm-up leader and any movement restrictions.</p>'}
       <h2 id="ptWarmupMovement" aria-live="polite"></h2>
+      ${home?'<p class="desc">Follow the guided PT sequence. Any remaining time is yours to warm up comfortably at your own pace.</p>'+homeFocusSummary():''}
       ${ring()}
       <p class="clocklabel" id="ptWarmupRemaining"></p>
       <p class="note" id="ptWarmupNext"></p>
-      <div class="actions"><button class="action primary" id="warmupDone" type="button">
-        Warm-up done → ${weightRoom?'First workout':'First movement'}
+      <div class="actions"><button class="action primary" id="warmupDone" type="button" ${home?'disabled':''}>
+        ${home?'Warm-up complete → Start workout':`Warm-up done → ${weightRoom?'First workout':'First movement'}`}
       </button></div>
     </article>`;
-    $('#warmupDone').onclick=()=>{
+    const finish=()=>{
+      clearInterval(tick);
       state.warmupEnd=0;
+      if(home){state.sessionEnd=Date.now()+state.homeMinutes*60000;state.stage='move';save();beginTransition('move',30);return}
       state.stage=weightRoom?'weight':'move';
       save();
       showSession();
     };
-
-    const heading=$('#ptWarmupMovement');
-    const remaining=$('#ptWarmupRemaining');
-    const next=$('#ptWarmupNext');
-    let shownStep=-1;
+    $('#warmupDone').onclick=finish;
+    const heading=$('#ptWarmupMovement'),remaining=$('#ptWarmupRemaining'),next=$('#ptWarmupNext');
+    let shownStep=-1,shownSelf=false;
     function update(){
-      const totalLeft=Math.min(ptWarmupSeconds,Math.max(0,(state.warmupEnd-Date.now())/1000));
+      const totalLeft=Math.min(totalSeconds,Math.max(0,(state.warmupEnd-Date.now())/1000));
+      const elapsed=totalSeconds-totalLeft;
       remaining.textContent=splitClock(Math.ceil(totalLeft))+' left in warm-up';
       if(totalLeft===0){
         heading.textContent='Warm-up complete';
         next.textContent='';
         paintRing(0,1);
+        $('#warmupDone').disabled=false;
         clearInterval(tick);
         return;
       }
-      const elapsed=ptWarmupSeconds-totalLeft;
+      if(home&&elapsed>=ptWarmupSeconds){
+        if(!shownSelf){
+          heading.textContent='Warm up on your own';
+          next.textContent='Keep moving comfortably at an easy pace. Your workout begins when this timer ends.';
+          shownSelf=true;
+        }
+        paintRing(totalLeft,remainder,true);
+        return;
+      }
       let stepEnd=0;
       const stepIndex=ptWarmupSteps.findIndex(([,seconds])=>{
         stepEnd+=seconds;
@@ -2140,7 +2155,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
       if(shownStep!==stepIndex){
         heading.textContent=movement;
         const nextStep=ptWarmupSteps[stepIndex+1];
-        next.textContent=nextStep?'Up next: '+nextStep[0]:'Final warm-up movement';
+        next.textContent=nextStep?'Up next: '+nextStep[0]:home&&remainder?'Up next: Warm up on your own':'Final warm-up movement';
         shownStep=stepIndex;
       }
       paintRing(stepEnd-elapsed,seconds,true);
@@ -2148,7 +2163,6 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     update();
     if(state.warmupEnd>Date.now())tick=setInterval(update,200);
   }
-  function renderWarmup(){if(!state.warmupEnd){state.warmupEnd=Date.now()+state.homeWarmup*60000;save()}$('#roundLabel').textContent='AT-HOME WARM-UP';$('#levelLabel').textContent=state.homeWarmup+' MINUTES';$('#stage').innerHTML='<article class="card"><span class="pill">At-home warm-up</span><h2>Warm up at an easy pace</h2><p class="desc">Use comfortable, gentle movements and build up gradually. Follow your movement restrictions. Your workout timer starts after this warm-up.</p>'+homeFocusSummary()+ring()+'<p class="clocklabel" id="warmupStatus">'+state.homeWarmup+'-minute warm-up · time remaining</p><div class="actions"><button class="action primary" id="warmupDone" type="button" disabled>Warm-up complete → Start workout</button></div></article>';const finish=()=>{clearInterval(tick);state.warmupEnd=0;state.sessionEnd=Date.now()+state.homeMinutes*60000;state.stage='move';save();beginTransition('move',30)};$('#warmupDone').onclick=finish;function update(){const left=Math.max(0,(state.warmupEnd-Date.now())/1000);paintRing(left,state.homeWarmup*60,true);if(left===0){$('#warmupStatus').textContent='Warm-up complete';$('#warmupDone').disabled=false;clearInterval(tick)}}update();if(state.warmupEnd>Date.now())tick=setInterval(update,250)}
   function renderFinisherRunChoice(){if(state.timedFinisher){finishTimedSession();return}if(state.mode==='home'||runRestricted()||selectedRun().id==='homeRest'||(state.mode==='pt'&&clockMinutes()>=420)){completeWorkout();return}const run=selectedRun();$('#stage').innerHTML=`<article class="card"><span class="pill">Finisher completed</span><h2>Optional final run</h2><p class="desc">If there's still time, complete ${h(run.label)}. Otherwise finish now — no extra run required.</p><div class="actions"><button class="action run" id="optionalRun">I have time to run →</button><button class="action primary" id="skipRun">Finish workout now</button></div></article>`;$('#optionalRun').onclick=()=>{state.finisherRun=true;state.stage='run';save();showSession()};$('#skipRun').onclick=completeWorkout}
   function durationFor(m){return Math.max(30,Math.min(60,Number(state.durations[state.profile+':'+m.id])||(state.profile==='200'?45:35))) }
   function modified(m,lv){return state.profile==='200'&&lv===1}

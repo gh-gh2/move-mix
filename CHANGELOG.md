@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.42.0
+
+- At-home warm-ups now follow the timed PT warm-up sequence. After the sequence, any remaining selected time is labeled “Warm up on your own” and stays in the warm-up before the workout begins.
+- Added five- and ten-minute home warm-up coverage, including the self-directed remainder and reload behavior.
+- The headless Chromium suite passed, including five- and ten-minute home warm-up phases and reload behavior. Native QR image decoding was skipped while its JSON fallback passed. Physical device checks remain pending.
+
 ## 1.41.0
 
 - Moved age, weekly mileage goal, workout group, and the recurring weekly plan into a Preferences dialog opened from the home tools, alongside Progress and Records.
