@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.46.0
+
+- Updated hand-release push-up instructions to include extending the arms sideways until parallel with the ground before returning the hands beneath the shoulders and pressing up.
+
 ## 1.45.0
 
 - The movement clock, weight room, workout summary, and Records use the variation name saved with each result when comparing personal bests.
