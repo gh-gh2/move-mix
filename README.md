@@ -6,7 +6,7 @@ Move Mix helps AFROTC cadets plan detachment PT and at-home workouts, record per
 
 Open `index.html` to launch the app or serve the repository with `python -m http.server 8000` and visit `http://localhost:8000/`. The app itself is a self-contained HTML file. Local files can run without a network connection, but their browser storage and file picker behavior vary. Use the same hosted address and browser profile for reliable access to existing saved data.
 
-For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The actual release version is **1.39.0**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
+For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The actual release version is **1.40.0**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
 
 ## Privacy and local storage
 
@@ -17,7 +17,7 @@ For GitHub Pages, publish the repository root from the approved release branch a
 
 ## Running and cooldown
 
-Save a weekly mileage goal in **Preferences**. Enter your actual distance when finishing a run to add it to the local Monday–Sunday total in **My Progress**. **Run** mode offers easy, long, and tempo plans with estimated paces based on your PFRA 2-mile result and goal. Choose movement minutes to start a timed block after the run. For at-home and run workouts, the summary recommends cooldown stretches starting with the muscles used most. Tap **Timer** beside a stretch to choose a hold time and start its ring.
+Save a weekly mileage goal in **Preferences**. Enter your actual distance when finishing a run to add it to the local Monday–Sunday total in **My Progress**. **Run** mode offers easy, recovery, long, and tempo plans with estimated paces based on your PFRA 2-mile result and goal. Choose movement minutes to start a timed block after the run. For at-home and run workouts, the summary recommends cooldown stretches starting with the muscles used most. Tap **Timer** beside a stretch to choose a hold time and start its ring.
 
 Timed movement blocks reserve a final finisher. A new movement needs at least half its normal set time remaining. Once started, the set gets its full timer. One-sided sets include a three-second break to switch sides. The final three seconds on each ring cue sound and vibration where available. Check the clock for your best reps and weight, or fewest drops for hold exercises. Count one drop each time you come down to rest, with zero as the goal for a full set. The scheduled switch between sides is part of the timer.
 
@@ -32,6 +32,8 @@ After PT, tap **Start cooldown** from the workout summary. The group timer cues 
 Open **Records** from the main screen or the workout summary. Personal bests show PFRA results, exercise records, and your running records. Enter the optional minutes and seconds with your actual run distance to track your fastest time for that distance. The 25 medallions are calculated from local records, so existing history and restored backups count.
 
 ## Training calendar and workout balance
+
+Set recurring home muscle focuses and run types for each weekday in **Preferences → Typical weekly plan**. When a scheduled day arrives, the home screen offers to continue with the planned workout or change today’s choice. Balanced home workouts use local exercise history from the last seven days to favor muscles that have had less recent work. The recurring plan and workout history remain in this browser and are included in JSON backups.
 
 Open **My Progress** and tap a date in the training calendar to see completed workouts or add a goal. Edit, check off, or remove goals from the selected date. Calendar goals are included in JSON backups.
 

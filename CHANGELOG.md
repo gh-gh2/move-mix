@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.40.0
+
+- Added a recurring weekly plan with a home muscle focus and run type for each weekday, including recovery runs. On scheduled days, the home screen offers to continue with the plan or change today’s choice.
+- Balanced home workouts now use local exercise history from the previous seven days to favor muscles with less recent work.
+- Added browser coverage for weekly plan persistence, daily prompts, backup export, and recent muscle balancing. The headless Chromium suite passed; native QR image decoding was skipped while its JSON fallback passed. Physical device checks remain pending.
+
 ## 1.39.0
 
 - Added three seconds to switch sides during one-sided sets while keeping both active halves intact.

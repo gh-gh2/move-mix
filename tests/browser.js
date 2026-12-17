@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.39.0','Version meta');
+  assert(version==='1.40.0','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -497,6 +497,41 @@ async function run(){
       assert(at('#homeFocusSummary').textContent.includes('balanced mix'),'No fallback message when the focus is restricted');
       assert(!['upper','full'].includes(read().current.group),'Muscle focus overrode an injury restriction');
     });
+    await test('Typical weekly plan repeats, prompts today, and backs up',async()=>{
+      await open({});
+      assert(at('#weeklyScheduleEditor')?.children.length===7,'Weekly editor did not render');
+      for(let day=0;day<7;day++){
+        set(`[data-week-focus="${day}"]`,'chest');
+        set(`[data-week-run="${day}"]`,'recovery');
+      }
+      click('#saveWeeklySchedule');
+      assert(read().weeklySchedule.length===7&&read().weeklySchedule.every(day=>day.focus==='chest'&&day.runKind==='recovery'),'Weekly schedule did not save all seven days');
+      await open();
+      assert(!at('#todayPlan').hidden&&at('#todayPlan').textContent.includes('Chest home workout')&&at('#todayPlan').textContent.includes('Recovery run'),'Today plan did not prompt from the recurring schedule');
+      click('[data-use-plan="home"]');
+      assert(read().mode==='home'&&at('#homeFocus').value==='chest'&&at('#todayPlan').hidden,'Continuing the home plan did not apply the focus');
+      await open();
+      click('[data-use-plan="run"]');
+      assert(read().mode==='run'&&at('#runPlanKind').value==='recovery'&&at('#todayPlan').hidden,'Continuing the run plan did not apply its type');
+      click('#progressBtn');
+      const saved=await exportBackup();
+      assert(saved.settings.weeklySchedule.every(day=>day.focus==='chest'&&day.runKind==='recovery'),'Backup omitted the recurring plan');
+    });
+    await test('Balanced home selection favors muscles with less work in the last seven days',async()=>{
+      const history=Array.from({length:24},(_,index)=>({id:'recent-chest-'+index,movementId:'pushups',name:'Push-ups',group:'upper',date:Date.now()-index*3600000,session:Date.now()-index*3600000}));
+      await open({mode:'home',homeFocus:'all',homeRun:'no',history});
+      const random=win.Math.random;
+      win.Math.random=()=>.02;
+      click('#startBtn');
+      win.Math.random=random;
+      assert(!['pushups','handrelease','widepush','plyopush','benchpush'].includes(read().current?.id),'Balanced workout did not reduce weight for recently worked chest muscles');
+      await open({mode:'home',homeFocus:'all',homeRun:'no'});
+      win.Math.random=()=>.02;click('#startBtn');const baseline=read().current.id;
+      const older=Array.from({length:24},(_,index)=>({id:'old-chest-'+index,movementId:'pushups',name:'Push-ups',group:'upper',date:Date.now()-8*86_400_000-index*3600000,session:Date.now()-8*86_400_000-index*3600000}));
+      await open({mode:'home',homeFocus:'all',homeRun:'no',history:older});
+      win.Math.random=()=>.02;click('#startBtn');const oldHistoryChoice=read().current.id;win.Math.random=random;
+      assert(oldHistoryChoice===baseline,'Activity older than seven days affected Balanced home selection');
+    });
     await test('Timed home block skips a new set under half time and preserves extensions',async()=>{
       await open(runningStage('RB',{mode:'home',homeRun:'no',moveEnd:0,sessionEnd:Date.now()+12000}));
       const originalSession=read().sessionStarted;
@@ -535,7 +570,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.39.0','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.40.0','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));

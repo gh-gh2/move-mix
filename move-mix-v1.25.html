@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="1.39.0">
+<meta name="move-mix-version" content="1.40.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5InHocT3ruWvBHEOBRf7pgBsqKkY5+sxSYBZNOHgL50='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O+CRrLe2a9m7DaW01c10N+uVGuu5I7JPe7Qhnp707i0='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -77,6 +77,7 @@
 .movement-best span{color:var(--muted)}
 .stretch-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:8px 0}
 .stretch-clock{flex-shrink:0;min-height:44px;white-space:nowrap}
+.weekly-schedule{display:grid;gap:8px;margin:12px 0}.weekly-day{display:grid;grid-template-columns:minmax(66px,.65fr) 1fr 1fr;gap:7px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px}.weekly-day strong{font-size:12px}.weekly-day label{display:grid;gap:4px;color:var(--muted);font-size:10px}.weekly-day select{min-width:0;width:100%;color:var(--ink);background:#202c23;border:1px solid var(--line);border-radius:9px;padding:8px 5px;font-size:11px}.today-plan .actions{margin-top:10px}.today-plan p{margin:8px 0;color:var(--muted);font-size:13px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -101,7 +102,8 @@
   <section class="setup" id="completedWorkoutHome" hidden>
     <div class="run-row"><strong>Workout saved</strong><button class="ghost" id="reviewCompletedWorkout" type="button">View last workout</button></div>
   </section>
-  <section class="setup" id="profileSetup"><h3>Preferences</h3><div class="run-row"><label for="weeklyMilesGoal">Weekly running goal (miles)</label><input id="weeklyMilesGoal" type="number" min=".01" max="500" step=".01" inputmode="decimal" placeholder="Optional" style="width:8rem"></div><button class="ghost" id="saveWeeklyMiles" type="button">Save mileage goal</button><p class="note" id="weeklyMilesProgress" role="status"></p><label class="logfields">Age (optional, for heart rate estimates)<input id="hrAge" type="number" min="18" max="100" step="1" placeholder="Age in years"></label><div class="run-row"><div><h3>Workout group</h3><p>Saved on this phone.</p></div><select id="profileSelect" aria-label="Workout group"><option value="100">100 workout</option><option value="200">200 workout</option></select></div></section>
+  <section class="setup" id="profileSetup"><h3>Preferences</h3><div class="run-row"><label for="weeklyMilesGoal">Weekly running goal (miles)</label><input id="weeklyMilesGoal" type="number" min=".01" max="500" step=".01" inputmode="decimal" placeholder="Optional" style="width:8rem"></div><button class="ghost" id="saveWeeklyMiles" type="button">Save mileage goal</button><p class="note" id="weeklyMilesProgress" role="status"></p><label class="logfields">Age (optional, for heart rate estimates)<input id="hrAge" type="number" min="18" max="100" step="1" placeholder="Age in years"></label><div class="run-row"><div><h3>Workout group</h3><p>Saved on this phone.</p></div><select id="profileSelect" aria-label="Workout group"><option value="100">100 workout</option><option value="200">200 workout</option></select></div><h3>Typical weekly plan</h3><p class="note">Repeats every week. Pick a home workout focus, a run type, or both for each day.</p><div id="weeklyScheduleEditor" class="weekly-schedule"></div><button class="ghost" id="saveWeeklySchedule" type="button">Save weekly plan</button></section>
+  <section class="setup" id="todayPlan" hidden aria-live="polite"></section>
   <section class="setup" id="injurySetup"><div class="row-title"><h3>Are you injured?</h3><span>For this workout only</span></div><div class="choices"><button type="button" class="choice selected" id="injuryNo"><strong>No</strong><small>Standard workout</small></button><button type="button" class="choice" id="injuryYes"><strong>Yes</strong><small>Exclude affected movements</small></button></div><div id="injuryDetails" hidden><p class="note">Choose the affected area. This is a conservative exercise filter, not medical clearance. Follow your medical restrictions; stop if symptoms worsen.</p><div id="injuryRows"></div><button class="action" type="button" id="addInjury" style="width:100%;margin-top:12px">+ Add another injury</button><p class="note" id="injuryWarning"></p></div></section>
   <section class="setup" id="modeSetup"><div class="row-title"><h3>Choose workout mode</h3></div><div class="mode-options"><button class="mode-card" data-mode="pt" type="button">PT<small>Detachment physical training</small></button><button class="mode-card" data-mode="home" type="button">At home<small>Choose your workout duration</small></button><button class="mode-card" data-mode="run" type="button" style="grid-column:1/-1">Run<small>Easy, long, or tempo · with optional movement</small></button></div></section>
   <section class="setup" id="setup"><div class="row-title"><h3>Where are you working out?</h3><span>Filters available movements</span></div><div class="choices" id="locations"></div></section>
@@ -111,7 +113,7 @@
     <div class="run-row"><label for="homeFocus">Muscle focus for today</label><select id="homeFocus"><option value="all">Balanced</option></select></div>
     <label>Running <select id="homeRun"><option value="yes">Include</option><option value="optional">Optional</option><option value="no">No running</option></select></label><p><label><input type="checkbox" id="quiet"> Quiet workout</label> <label><input type="checkbox" id="recovery"> Recovery workout</label></p><div id="gearChoices"></div></section><section class="setup" id="runSetup">
     <div id="plannedRunSetup" hidden>
-      <div class="run-row"><label for="runPlanKind">Run type</label><select id="runPlanKind"><option value="easy">Easy run</option><option value="long">Long run</option><option value="tempo">Tempo run</option></select></div>
+      <div class="run-row"><label for="runPlanKind">Run type</label><select id="runPlanKind"><option value="easy">Easy run</option><option value="recovery">Recovery run</option><option value="long">Long run</option><option value="tempo">Tempo run</option></select></div>
       <div class="logfields"><label>Planned miles<input id="runPlanMiles" type="number" min=".01" max="300" step=".01" inputmode="decimal" value="1"></label><label>Movement after run (min)<input id="runPlanMinutes" type="number" min="0" max="120" step="1" inputmode="numeric" value="0"></label></div>
       <p class="note">Every run starts with a five-minute warm-up. Enter 0 movement minutes for a run only.</p>
       <div id="runPlanPace" class="runmeta" aria-live="polite"></div>
@@ -149,7 +151,7 @@
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '1.39.0';
+  const APP_VERSION = '1.40.0';
   const DATA_SCHEMA = 12;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -170,9 +172,11 @@
   const ptWarmupSeconds = ptWarmupSteps.reduce((total, [, seconds]) => total + seconds, 0);
   const runPlans = {
     easy:{label:'Easy run',speed:.75,effort:'Keep the pace conversational.'},
+    recovery:{label:'Recovery run',speed:.65,effort:'Keep this run very easy and conversational.'},
     long:{label:'Long run',speed:.72,effort:'Keep the pace steady and conversational.'},
     tempo:{label:'Tempo run',speed:.9,effort:'Aim for a sustained, controlled effort.'}
   };
+  const weekdayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const runWarmupSteps = [
     {name:'Easy walk',seconds:60,detail:'Start walking, then gradually pick up your walking pace.'},
     {name:'Easy jog',seconds:60,detail:'Ease into a relaxed jog at a pace that lets you talk comfortably.'},
@@ -371,7 +375,7 @@
   const holdMovements=new Set(movementBank.filter(m=>m.variants.some(holdVariant)).map(m=>m.id));
   const isExplosive=m=>/Plyometrics/.test(m.kind);
   const initialFeedback=()=>({effort:'good',balance:'good',power:'good'});
-  const defaultState = {weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'100',durations:{},rotationExclusions:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'RB',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,activityCount:0};
+  const defaultState = {weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,weeklySchedule:Array.from({length:7},()=>({focus:'all',runKind:''})),muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'100',durations:{},rotationExclusions:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'RB',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,activityCount:0};
 
   const injuryParts={neck:[['all','Entire neck']],arm:[['all','Entire arm'],['wrist','Wrist'],['forearm','Forearm'],['elbow','Elbow'],['upperarm','Upper arm'],['shoulder','Shoulder']],back:[['all','Entire back'],['upperback','Upper back'],['lowerback','Lower back']],leg:[['all','Entire leg'],['hip','Hip'],['thigh','Thigh'],['knee','Knee'],['shin','Shin'],['ankle','Ankle'],['foot','Foot']]};
   let state, tick=null, partner=null, partnerResults=[], unavailable=new Set();
@@ -386,7 +390,7 @@
   const MAX_IMPORT_BYTES = 5_000_000;
   const MAX_RECORDS = 50_000;
   const recordCollections = ['history','performanceLog','measurements','pfraRecords','calendar','calendarGoals','runLog'];
-  const settingKeys = ['profile','mode','place','outdoor','homeMinutes','homeWarmup','homeSpace','startCategory','homeRun','quiet','recovery','gear','weightSelected','rotationExclusions','hrAge','weeklyMilesGoal'];
+  const settingKeys = ['profile','mode','place','outdoor','homeMinutes','homeWarmup','homeSpace','startCategory','homeRun','quiet','recovery','gear','weightSelected','rotationExclusions','hrAge','weeklyMilesGoal','weeklySchedule'];
   const mapSettings = ['preferences','durations','easyStreak','goals','runAdjustments'];
   const runningCategories = ['progressive','interval','tempo','group','short','easy'];
   const nutritionGoals = ['maintain','bulk','lean','performance','endurance'];
@@ -430,6 +434,7 @@
     if(['outdoor','quiet','recovery'].includes(key))return typeof value === 'boolean';
     if(key === 'hrAge')return value === null || integerIn(value,18,100);
     if(key === 'weeklyMilesGoal')return value===null||inRange(value,.01,500);
+    if(key === 'weeklySchedule')return Array.isArray(value)&&value.length===7&&value.every(day=>isObject(day)&&Object.keys(day).every(field=>['focus','runKind'].includes(field))&&(day.focus==='all'||owns(stretches,day.focus))&&['',...Object.keys(runPlans)].includes(day.runKind));
     if(key === 'rotationExclusions')return Array.isArray(value) && value.length<=movementBank.length && new Set(value).size===value.length && value.every(id=>ownMovement(id));
     const ids = key === 'gear' ? gearList : weightWods.map(w=>w.id);
     return Array.isArray(value) && value.length <= ids.length && new Set(value).size === value.length && value.every(id => ids.includes(id));
@@ -1458,7 +1463,33 @@
     }
     if(update())tick=setInterval(update,200);
   }
-function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='function')showUpdateBanner();clearInterval(tick);$('#profileSetup').hidden=false;$('#injurySetup').hidden=false;renderInjury();$('#profileSelect').value=state.profile;$('#modeSetup').hidden=false;$('#setup').hidden=false;$('#outdoorSetup').hidden=false;$('#runSetup').hidden=false;$('#session').hidden=true;$('#outdoorToggle').checked=state.outdoor;$('#lengthSelect').value=String(state.homeMinutes);$('#warmupSelect').value=String(state.homeWarmup);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;$('#homeFocus').value=state.homeFocus;renderMode();renderRunOptions();syncRunPreferences();const active=activeWorkout();
+function renderWeeklySchedule(){
+  const focusOptions=[['all','Balanced'],...Object.entries(stretches).map(([key,[name]])=>[key,name])];
+  const runOptions=[['','No run'],...Object.entries(runPlans).map(([key,plan])=>[key,plan.label])];
+  $('#weeklyScheduleEditor').innerHTML=weekdayNames.map((day,index)=>{
+    const plan=state.weeklySchedule?.[index]||{focus:'all',runKind:''};
+    return `<div class="weekly-day"><strong>${day}</strong><label>Home focus<select data-week-focus="${index}">${focusOptions.map(([key,name])=>`<option value="${key}" ${plan.focus===key?'selected':''}>${h(name)}</option>`).join('')}</select></label><label>Run plan<select data-week-run="${index}">${runOptions.map(([key,name])=>`<option value="${key}" ${plan.runKind===key?'selected':''}>${h(name)}</option>`).join('')}</select></label></div>`;
+  }).join('');
+}
+function renderTodayPlan(){
+  const plan=state.weeklySchedule?.[new Date().getDay()]||{focus:'all',runKind:''};
+  const focusName=plan.focus==='all'?'':stretches[plan.focus]?.[0]||'';
+  const runName=runPlans[plan.runKind]?.label||'';
+  const card=$('#todayPlan');
+  if(!focusName&&!runName){card.hidden=true;card.innerHTML='';return}
+  const parts=[focusName?`${focusName} home workout`:null,runName].filter(Boolean);
+  const button=(kind,label)=>`<button class="action primary" type="button" data-use-plan="${kind}">${label}</button>`;
+  card.className='setup today-plan';
+  card.innerHTML=`<div class="row-title"><h3>Today's plan</h3><span>${weekdayNames[new Date().getDay()]}</span></div><p>You planned ${h(parts.join(' and '))}. Continue with it or change today’s workout.</p><div class="actions">${focusName&&runName?button('home','Home workout'):focusName?button('home','Continue with plan'):''}${runName&&focusName?button('run','Run'):runName?button('run','Continue with plan'):''}<button class="action" type="button" data-change-plan>Change today</button></div>`;
+  card.hidden=false;
+  card.querySelectorAll('[data-use-plan]').forEach(control=>control.onclick=()=>{
+    if(control.dataset.usePlan==='home'){state.mode='home';state.homeFocus=plan.focus;$('#homeFocus').value=plan.focus;}
+    else{state.mode='run';$('#runPlanKind').value=plan.runKind;renderRunPlanPace();}
+    saveSetting('mode');renderMode();card.hidden=true;
+  });
+  card.querySelector('[data-change-plan]').onclick=()=>{card.hidden=true;};
+}
+function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='function')showUpdateBanner();clearInterval(tick);$('#profileSetup').hidden=false;$('#injurySetup').hidden=false;renderInjury();$('#profileSelect').value=state.profile;$('#modeSetup').hidden=false;$('#setup').hidden=false;$('#outdoorSetup').hidden=false;$('#runSetup').hidden=false;$('#session').hidden=true;$('#outdoorToggle').checked=state.outdoor;$('#lengthSelect').value=String(state.homeMinutes);$('#warmupSelect').value=String(state.homeWarmup);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;$('#homeFocus').value=state.homeFocus;renderWeeklySchedule();renderTodayPlan();renderMode();renderRunOptions();syncRunPreferences();const active=activeWorkout();
     const reconnect=active&&state.partnerSession&&!partner;
     $('#startBtn').textContent='Start workout →';
     $('#startBtn').hidden=active;
@@ -1467,7 +1498,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     $('#pausedWorkoutNote').textContent=reconnect?'Reimport your partner profile to continue.':'Your workout is ready to resume.';
     if(reconnect)$('#partnerStatus').textContent='Reimport your partner profile to continue this workout.';
     $('#completedWorkoutHome').hidden=state.stage!=='done'||workoutSavePending;
-    for(const control of document.querySelectorAll('#profileSetup input,#profileSetup select,#saveWeeklyMiles,#plannedRunSetup input,#injurySetup button,#injurySetup select,#modeSetup button,#setup button,#outdoorSetup input,#weightSetup input,#extraHome input,#extraHome select,#runSetup select'))control.disabled=active;
+    for(const control of document.querySelectorAll('#profileSetup input,#profileSetup select,#saveWeeklyMiles,#saveWeeklySchedule,#plannedRunSetup input,#injurySetup button,#injurySetup select,#modeSetup button,#setup button,#outdoorSetup input,#weightSetup input,#extraHome input,#extraHome select,#runSetup select'))control.disabled=active;
   }
   function renderMode(){if($('#extraHome'))$('#extraHome').hidden=state.mode!=='home';if($('#partnerSetup'))$('#partnerSetup').hidden=state.mode!=='pt';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode)});$('#plannedRunSetup').hidden=state.mode!=='run';if(state.mode==='run')renderRunPlanPace();$('#homeWarmupRow').hidden=state.mode!=='home';$('#homeLengthRow').hidden=state.mode!=='home';$('#homeSpaceRow').hidden=state.mode!=='home';$('#outdoorSetup').hidden=state.mode!=='pt'||state.place==='WR';$('#setup').hidden=state.mode!=='pt';$('#weightSetup').hidden=state.mode!=='pt'||state.place!=='WR';$('#startAreaRow').hidden=state.mode==='run'||state.mode==='pt'&&state.place==='WR'||hasHomeFocus();$('#runSetup').hidden=false;renderRunOptions();renderWeightChoices()}
   const weightWods=[
@@ -1696,6 +1727,17 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
   }
   function homeFocusCandidates(pool){
     return hasHomeFocus()?pool.filter(movement=>targetsHomeFocus(movement.id)):[];
+  }
+  function recentMuscleLoads(){
+    const cutoff=Date.now()-7*86_400_000;
+    const loads=Object.create(null);
+    state.history.forEach(row=>{
+      if(!Number.isFinite(row.date)||row.date<cutoff||row.date>Date.now())return;
+      const groups=movementMuscles[row.movementId||row.id]||[];
+      const amount=Math.max(.15,1-(Date.now()-row.date)/(7*86_400_000));
+      groups.forEach(muscle=>loads[muscle]=(loads[muscle]||0)+amount);
+    });
+    return loads;
   }
   function pickHomeFocus(candidates){
     if(!candidates.length)return null;
@@ -3756,7 +3798,7 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 module.exports = QRCode;
 
 }},cache={};function req(n){if(cache[n])return cache[n].exports;const m=cache[n]={exports:{}};mods[n](m,m.exports,req);return m.exports}return req("./index")})();
-function adaptivePick(pool){if(!pool.length)return null;const pf=[...state.pfraRecords].sort((a,b)=>recordDate(b)-recordDate(a))[0]||{};const push=Math.min(integerIn(pf.pushups,0,300)?pf.pushups:40,partner?.pushups??40),sit=Math.min(integerIn(pf.situps,0,200)?pf.situps:40,partner?.situps??40);const weighted=pool.map(m=>({m,w:1+(m.id==='handrelease'&&push<40?2:0)+(m.id==='situps'&&sit<40?2:0)}));let n=Math.random()*weighted.reduce((a,x)=>a+x.w,0);for(const x of weighted){n-=x.w;if(n<=0)return x.m}return pool[0]}
+function adaptivePick(pool){if(!pool.length)return null;const pf=[...state.pfraRecords].sort((a,b)=>recordDate(b)-recordDate(a))[0]||{};const push=Math.min(integerIn(pf.pushups,0,300)?pf.pushups:40,partner?.pushups??40),sit=Math.min(integerIn(pf.situps,0,200)?pf.situps:40,partner?.situps??40);const balancedHome=state.mode==='home'&&state.homeFocus==='all',loads=balancedHome?recentMuscleLoads():{};const weighted=pool.map(m=>{const recentLoad=balancedHome?(movementMuscles[m.id]||[]).reduce((sum,muscle)=>sum+(loads[muscle]||0),0):0;return {m,w:(1+(m.id==='handrelease'&&push<40?2:0)+(m.id==='situps'&&sit<40?2:0))/(1+recentLoad*1.4)}});let n=Math.random()*weighted.reduce((a,x)=>a+x.w,0);for(const x of weighted){n-=x.w;if(n<=0)return x.m}return pool[0]}
 const movementInstructions={"squat": ["Stand with feet about shoulder width, toes slightly out.", "Bend hips and knees, then drive through the whole foot to stand.", "Keep knees tracking over toes; do not collapse inward.", "Partial: shorten depth; jump: land softly and reset; pistol: use support and a comfortable single-leg depth."], "lunge": ["Stand tall with feet hip width.", "Step backward, bend both knees, then push through the front foot to return; alternate sides.", "Keep front knee aligned with toes and torso steady.", "Assisted: hold stable support; jump/switch: change legs in the air only if you can land softly."], "split": ["Take a staggered stance with rear heel raised.", "Lower straight down and rise through the front foot; switch sides halfway.", "Avoid wobbling or pushing the front knee inward.", "Shallow: reduce depth; pulses: small controlled movements near bottom; jump: land in a stable split stance."], "skaterjump": ["Stand with knees soft and room on either side.", "Move sideways onto one leg, bringing the other behind for balance; alternate.", "Keep landing knee aligned and hips level.", "Steps/lunges: stay grounded; hops/bounds: land softly and pause if needed."], "bridge": ["Lie on your back, knees bent, feet flat.", "Brace and squeeze glutes to lift hips, then lower slowly.", "Avoid arching the lower back.", "March: alternate lifting feet; single-leg: extend one leg; hold: maintain the raised position."], "hinge": ["Stand tall with knees slightly bent.", "Push hips backward with a long spine, then squeeze glutes to stand.", "Do not round the back or twist hips.", "Single-leg: extend free leg behind; knee drive: bring it forward on return; hop: only with stable landings."], "hamwalk": ["Lie on your back with knees bent and lift hips.", "Take small heel steps away from hips, then walk back.", "Keep hips level; stop before the back arches.", "Hold: stay still; short/full: adjust distance; eccentric: slow the outward steps."], "calfraise": ["Stand near stable support, feet facing forward.", "Rise onto balls of feet, pause, lower heels slowly.", "Avoid rolling ankles outward.", "Single-leg: use one foot; slow: lengthen lowering; explosive: rise briskly without losing control."], "pogo": ["Stand upright with soft knees and feet hip width.", "Make small springy ankle-driven hops, landing quietly.", "Keep hops low and avoid stiff landings.", "Forward-backward: use small distances; single-leg: use one foot only if stable."], "pushups": ["Place hands beneath or slightly outside shoulders, brace trunk.", "Lower chest toward floor, then press back up.", "Keep hips from sagging and elbows angled back rather than flared.", "Knee: support on knees; diamond: hands close; archer: shift chest toward one hand, alternate sides."], "handrelease": ["Start in a straight-arm plank, hands near shoulders.", "Lower chest and thighs to floor together, briefly lift hands, replace them and press up as one unit.", "Avoid snaking upward or bouncing off the floor.", "Knee: support on knees; tempo: lower slowly; explosive: press briskly while maintaining control. Follow cadre instructions for official test form."], "widepush": ["Set hands slightly wider than shoulders.", "Lower chest with control and press up.", "Avoid extreme hand width or flared elbows.", "Knee: support on knees; slow: lengthen descent; explosive: press briskly, reset safely."], "plyopush": ["Start in a stable plank with hands near shoulders.", "Lower under control, then press quickly.", "Land with soft elbows and stop before losing control.", "Knee: support on knees; fast: keep hands grounded; plyometric/clap: only lift hands if you can land safely."], "pikepush": ["Place hands on floor and raise hips into an inverted V.", "Bend elbows to lower head toward floor, then press away.", "Keep neck neutral; never rest weight on head.", "Hold: keep elbows straight; deep: increase comfortable range; eccentric: lower slowly."], "shouldertaps": ["Start in a plank with feet wide for balance.", "Lift one hand to tap opposite shoulder, replace it and alternate.", "Keep hips square and minimize rocking.", "Kneeling: knees down; narrow stance: feet closer; single-leg: lift one foot only if stable."], "snowangel": ["Lie face down, forehead near floor, arms by sides.", "Sweep arms outward and overhead, then return slowly.", "Avoid shrugging or arching the back.", "Partial: shorten sweep; slow: move deliberately; hold: pause in a comfortable raised position."], "superman": ["Lie face down with neck neutral.", "Gently lift chest and/or limbs a small distance, then lower.", "Avoid forcing the lower back into a large arch.", "Chest lift: legs stay down; hold/pulses: small range; alternating: lift opposite arm and leg."], "situps": ["Lie on back with knees bent and feet supported as appropriate.", "Brace, curl torso upward, then lower under control.", "Do not pull on neck or use uncontrolled momentum.", "Partial: lift shoulders only; butterfly: soles together; V-up: raise legs and torso together. Follow cadre instructions for test form."], "legraise": ["Lie on back with arms at sides.", "Raise legs, then lower only as far as you can keep trunk stable.", "Avoid arching lower back.", "Bent-knee: bend knees; eccentric: lower slowly; hollow: maintain a braced trunk."], "deadbug": ["Lie on back, hips and knees bent, arms toward ceiling.", "Extend opposite arm and leg, return and alternate.", "Keep ribs down and lower back stable.", "Hold: stay still; extended-leg: straighten leg farther; slow: pause at extension."], "hollow": ["Lie on back and gently brace ribs toward pelvis.", "Lift shoulders and legs to a comfortable position; hold or rock as assigned.", "Stop if lower back lifts or neck strains.", "Tuck: bend knees; full: extend limbs; rocks: small controlled rocking; dead bug hold: knees above hips."], "sideplank": ["Lie on side with elbow directly beneath shoulder.", "Lift hips into a straight line and hold; switch sides halfway.", "Avoid shoulder collapse or rotating forward.", "Knee: bend bottom knee; dips: lower and raise hips; star: lift top leg if stable."], "bicycle": ["Lie on back with knees bent and hands lightly supporting head.", "Bring opposite shoulder toward knee while extending other leg; alternate.", "Do not pull neck or rush rotation.", "Slow: pause each side; extended: reach leg farther; V-sit: sit balanced and rotate torso gently."], "burpee": ["Stand with clear space around you.", "Squat, place hands down, move feet to plank, return feet and stand.", "Keep trunk braced and land softly.", "Step-back: step each foot; push-up: add controlled press; tuck jump: only if landing remains stable."], "mountain": ["Start in high plank with hands under shoulders.", "Drive one knee toward chest, return and alternate.", "Keep hips level and shoulders over hands.", "Slow: step feet; fast: increase cadence; cross-body: aim knee toward opposite elbow; add push-up only when assigned."], "bearcrawl": ["Start on hands and knees, hands beneath shoulders.", "Hover knees slightly; for crawls move opposite hand and foot together.", "Keep back level and path clear.", "Hold: stay still; forward-backward/multidirectional: take short controlled steps."], "inchworm": ["Stand with feet hip width.", "Hinge, walk hands to plank, then walk back and stand.", "Bend knees as needed; avoid sagging hips.", "Short: reduce reach; push-up: add at plank; jump: land softly after standing."], "jumpjack": ["Stand tall with arms at sides.", "Move feet apart as arms rise, then return.", "Keep knees soft and land quietly.", "Step: alternate stepping out; power: increase effort; squat: add shallow squat on wide stance."], "highknees": ["Stand tall with elbows bent.", "Alternate knee drives with opposite arm swing.", "Keep feet landing beneath hips; avoid leaning backward.", "March: no jumping; fast: increase cadence; acceleration: build speed only in clear space."], "broadjump": ["Stand with feet hip width and clear landing space.", "Hinge, swing arms and jump forward, landing with bent hips and knees.", "Reset balance before repeating; avoid locked knees.", "Long steps: no jump; pause: stabilize each landing; repeated/vertical combo: only with controlled landings."], "tuckjump": ["Stand with feet hip width and knees soft.", "Lower into a shallow squat, jump and land softly.", "Stop if landings become noisy or unstable.", "Knee drive: stand and lift one knee; jump squat: no tuck; tuck: bring knees up briefly; repeated: reset as needed."], "pullupbar": ["Grip a secure bar with clear space below.", "Start with controlled shoulders; pull elbows down to raise body, then lower.", "Avoid swinging, kipping or dropping from bar.", "Hang: hold; scapular: move shoulder blades with straight elbows; pull-up: raise chin toward bar without craning neck."], "wall_sit": ["Stand against a wall and step feet forward.", "Slide down to a comfortable knee bend and hold.", "Keep feet flat and knees aligned; breathe steadily.", "Shallow/deep: adjust depth; single-leg biased: shift some load only if stable."], "stepups": ["Face a stable low step with clear footing.", "Place whole foot on step, stand tall, then step down slowly; alternate.", "Avoid pushing off excessively or letting knee cave inward.", "Slow: control descent; knee drive: lift free knee at top without losing balance."], "dbrow": ["Support one hand on a stable surface, hinge with flat back.", "Pull dumbbell toward hip, then lower slowly; switch sides.", "Avoid twisting or shrugging.", "Choose a light load that permits full control."], "bandrow": ["Use a secure band anchor and inspect band for damage.", "Pull elbows back toward ribs, pause, return slowly.", "Avoid leaning back or letting band snap.", "Adjust resistance by changing tension safely."], "kbsquat": ["Hold kettlebell close to chest with both hands.", "Squat to comfortable depth and stand through whole foot.", "Keep trunk braced and knees aligned.", "Use a light load and stop before form deteriorates."], "benchpush": ["Place hands on a stable bench that cannot slide.", "Lower chest toward bench, then press up.", "Maintain straight trunk and controlled elbows.", "Use a higher stable surface to reduce difficulty."]};
 function demo(m,lv){const a=movementInstructions[m.id];if(!a)return '';const name=moveName(m,lv);return `<div class="runmeta instructions"><strong>${h(name)} · How to perform</strong><ol><li><b>Set up:</b> ${h(a[0])}</li><li><b>Perform:</b> ${h(a[1])}</li></ol><p><b>Form check:</b> ${h(a[2])}</p><p><b>Variation guide:</b> ${h(a[3])}</p>${modified(m,lv)?'<p><b>Modified combination:</b> Follow the movement name for the added action; perform it slowly and omit it if you cannot maintain form.</p>':''}<p><b>Effort:</b> Breathe steadily; count only controlled repetitions. Stop if pain or form breakdown occurs.</p></div>`}
 function addExtras(){const root=$('#stage article');if(!root)return;if(state.partnerSession){const fields=[...root.querySelectorAll('[data-log-id]')];for(const f of fields){const div=document.createElement('div');div.className='record';div.innerHTML=`<strong>Partner results · ${h(f.closest('.record')?.querySelector('strong')?.textContent||f.dataset.logId)}</strong><div class="logfields"><label>${performanceLabel(f.dataset.metric)}<input type="number" min="0" data-partner-id="${h(f.dataset.logId)}" data-metric="${h(f.dataset.metric)}" data-name="${h(f.closest('.record')?.querySelector('strong')?.textContent||f.dataset.logId)}"></label><label>Weight (lb)<input type="number" min="0" data-partner-weight="${h(f.dataset.logId)}"></label></div>`;f.closest('.record').after(div)}}if(state.stage==='move'||state.stage==='finisher'){const b=document.createElement('button');b.className='action';b.textContent='Equipment unavailable / substitute';root.append(b);b.onclick=()=>{const old=state.current;unavailable.add(old.id);const pool=rotationPool(eligible().filter(m=>m.group===old.group));if(!pool.length){unavailable.delete(old.id);alert('No suitable substitute in this muscle group. Ask PT staff or end the session.');return}state.current=pickHomeFocus(homeFocusCandidates(pool))||adaptivePick(pool);state.moveEnd=0;beginTransition(state.stage==='finisher'?'finisher':'move')}}}
@@ -4025,6 +4067,16 @@ $('#hrAge').onchange=()=>{const v=Number($('#hrAge').value);state.hrAge=integerI
     state.weeklyMilesGoal=goal;
     saveSetting('weeklyMilesGoal');
     $('#weeklyMilesProgress').textContent=weeklyRunProgress();
+  };
+  $('#saveWeeklySchedule').onclick=()=>{
+    const schedule=weekdayNames.map((_,index)=>({
+      focus:$('#weeklyScheduleEditor').querySelector(`[data-week-focus="${index}"]`).value,
+      runKind:$('#weeklyScheduleEditor').querySelector(`[data-week-run="${index}"]`).value
+    }));
+    if(!settingValid('weeklySchedule',schedule)){alert('Choose a valid focus and run type for each day.');return;}
+    state.weeklySchedule=schedule;
+    saveSetting('weeklySchedule');
+    renderTodayPlan();
   };
   for(const [key,[label]] of Object.entries(stretches)){
     $('#homeFocus').add(new Option(label,key));
