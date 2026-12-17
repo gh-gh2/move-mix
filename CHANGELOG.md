@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.44.0
+
+- No-run at-home workouts now use one timed interval as both rest and transition between movements. It shows the next movement's instructions and then starts it directly.
+- Browser functional suite passed, including the single transition, next movement instructions, and automatic start coverage. Native QR image decoding was skipped; JSON fallback passed. iOS Safari, Android Chrome, and other physical-device checks remain pending.
+
 ## 1.43.0
 
 - Changed one-sided arm and leg switches to a four-second countdown with a cue at 4, 3, 2, and 1 while keeping both active halves intact.

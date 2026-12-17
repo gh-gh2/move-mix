@@ -51,7 +51,7 @@ async function open(state,legacyKey){
   win.HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,blob:downloadBlobs.get(this.href)});};
   win.showSaveFilePicker=async()=>{throw new win.DOMException('Download fallback','NotAllowedError');};
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='1.43.0','Version meta');
+  assert(version==='1.44.0','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -506,8 +506,15 @@ async function run(){
       pressNext('#moveDone');
       assert(at('#stage h2').textContent==='Recovery / No running','Recovery still required a run');
       await open({mode:'home',homeRun:'no',homeWarmup:10});
-      assert(at('#warmupSelect').value==='10','10-minute warm-up preference');click('#startBtn');await finishHomeWarmup();click('#startNow');pressNext('#moveDone');
-      assert(!at('#runFeedback')&&at('#stage h2').textContent==='Rest before next exercise'&&at('#runDone').textContent.includes('Next exercise'),'Home no-run rest and next-exercise flow');
+      assert(at('#warmupSelect').value==='10','10-minute warm-up preference');click('#startBtn');await finishHomeWarmup();click('#startNow');
+      const firstNoRunMove=read().current.id;
+      click('#moveDone');
+      const nextNoRunMove=read().current.id;
+      assert(read().stage==='transition'&&read().transitionTo==='move'&&nextNoRunMove!==firstNoRunMove,'No-run workout did not use one transition to the next movement');
+      assert(!at('#runDone')&&at('#stage').textContent.includes('Rest & transition')&&at('#stage').textContent.includes('How to perform')&&at('#stage').textContent.includes('UP NEXT:'),'Rest transition did not show the next movement instructions');
+      assert(read().transitionLength===15&&read().round===1,'No-run workout added an extra rest interval or failed to advance the round');
+      click('#startNow');
+      assert(read().stage==='move'&&read().current.id===nextNoRunMove,'The single rest transition did not start the next movement');
     });
     await test('Home muscle focus targets a rotation and respects workout restrictions',async()=>{
       await open({mode:'home',homeRun:'no',startCategory:'lower',rotationExclusions:['pushups']});
@@ -522,12 +529,12 @@ async function run(){
       assert(chestMoves.includes(first),'First exercise did not target the chosen muscle');
       await open();
       assert(read().homeFocus==='chest'&&read().current.id===first,'Reload lost the current muscle focus');
-      pressNext('#moveDone');pressNext('#runDone');
+      pressNext('#moveDone');
       const second=read().current.id;
       assert(second!==first&&chestMoves.includes(second),'Next exercise did not vary the selected focus');
-      pressNext('#moveDone');pressNext('#runDone');
+      pressNext('#moveDone');
       assert(![...chestMoves,'pushups'].includes(read().current.id),'Targeted sets did not mix in a supporting movement');
-      pressNext('#moveDone');pressNext('#runDone');
+      pressNext('#moveDone');
       assert(chestMoves.includes(read().current.id),'Workout did not return to the selected focus');
       click('#endWorkout');
       assert(at('#homeFocus').value==='all','A new workout kept the previous day’s focus');
@@ -612,7 +619,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v1.43.0','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v1.44.0','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));

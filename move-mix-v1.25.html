@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="1.43.0">
+<meta name="move-mix-version" content="1.44.0">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QJDXt2cwSazW66BUUraHQjD9pJddjifUklMpzFm1xM0='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6fE/2QP/2zRj86qCjLH9ECs/4var5/sw/dP0go9BMsE='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -152,7 +152,7 @@
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '1.43.0';
+  const APP_VERSION = '1.44.0';
   const DATA_SCHEMA = 12;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -2228,7 +2228,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     if(remaining<length/2){finishTimedSession();return false;}
     // Reserve the current set if a next set could not reliably start after the usual transitions.
     const nextLength=Math.max(length,...rotationPool(eligible()).map(move=>movementTimer(move,levelFor(move),false).length));
-    const transitionReserve=transitionDuration()*(state.mode==='home'?2:1);
+    const transitionReserve=transitionDuration()*(state.mode==='home'&&state.homeRun!=='no'?2:1);
     if(remaining-length-transitionReserve<nextLength/2){
       state.finisherScaled=false;
       const pick=state.mode==='home'?selectHomeFinisher():selectFinisher();
@@ -2327,7 +2327,14 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
       else if(shouldFinish())enterFinisher();
       else{
         state.activityCount++;
-        beginTransition(focusDue()?'focus':'run');
+        if(state.mode==='home'&&state.homeRun==='no'){
+          state.round++;
+          const restTransition=transitionDuration();
+          state.feedback=initialFeedback();
+          state.current=nextMove();
+          if(!state.current){completeWorkout();return;}
+          beginTransition('move',restTransition);
+        }else beginTransition(focusDue()?'focus':'run');
       }
     };
     $('#bankBtn').onclick=openBank;
@@ -2359,10 +2366,11 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     const goingRun=state.transitionTo==='run';
     const run=selectedRun(),m=state.current,lv=m?(state.transitionTo==='finisher'?finisherLevel(m):levelFor(m)):2;
     const resting=goingRun&&(runRestricted()||run.id==='homeRest');const noRunRest=state.mode==='home'&&state.homeRun==='no'&&run.id==='homeRest';
+    const homeRestTransition=state.mode==='home'&&state.homeRun==='no'&&state.transitionTo==='move';
     const destination=state.transitionTo==='focus'?'Grey area · SFH':noRunRest?'Take a comfortable rest':resting?'Safe recovery area':goingRun?runDestination(run):movementDestination(m);
     const activity=state.transitionTo==='focus'?'Meet with Focus Group on the Grey':noRunRest?'Rest before the next exercise':resting?'Recovery / No running':goingRun?run.label:(m?moveName(m,lv):'Next movement');
     const detail=state.transitionTo==='focus'?'2-minute focus group meeting':noRunRest?'Rest here, then continue to your next exercise.':resting?'Rest or move gently within your restrictions.':goingRun?run.detail:(m?`${levels[lv-1]} · ${m.muscles}`:'');
-    $('#stage').innerHTML=`<article class="card"><div class="card-head"><span class="pill">Transition · ${noRunRest?'Rest':goingRun?'Run':'Movement'}</span></div><p class="tag" style="margin-top:20px">GO TO</p><h2 style="margin-top:6px">${h(destination)}</h2><div class="runmeta" style="border:1px solid var(--line);background:#253829"><strong style="display:block;color:var(--lime);font-size:18px;margin-bottom:5px">UP NEXT: ${h(activity)}</strong>${h(detail)}</div>${goingRun?paceGuide(run):''}${!goingRun&&state.transitionTo!=='focus'&&m?demo(m,lv):''}${ring()}<p class="clocklabel">${noRunRest?'Get ready to rest; the rest interval starts at zero.':'Move toward your station now · starts automatically at zero'}</p><div class="actions"><button class="action primary" id="startNow" type="button">Start Now →</button></div></article>`;
+    $('#stage').innerHTML=`<article class="card"><div class="card-head"><span class="pill">${homeRestTransition?'Rest & transition':`Transition · ${noRunRest?'Rest':goingRun?'Run':'Movement'}`}</span></div><p class="tag" style="margin-top:20px">GO TO</p><h2 style="margin-top:6px">${h(destination)}</h2><div class="runmeta" style="border:1px solid var(--line);background:#253829"><strong style="display:block;color:var(--lime);font-size:18px;margin-bottom:5px">UP NEXT: ${h(activity)}</strong>${h(detail)}</div>${goingRun?paceGuide(run):''}${!goingRun&&state.transitionTo!=='focus'&&m?demo(m,lv):''}${ring()}<p class="clocklabel">${homeRestTransition?'Rest while moving to your next exercise · starts automatically at zero':noRunRest?'Get ready to rest; the rest interval starts at zero.':'Move toward your station now · starts automatically at zero'}</p><div class="actions"><button class="action primary" id="startNow" type="button">Start Now →</button></div></article>`;
     $('#startNow').onclick=finishTransition;
     function update(){
       const remain=Math.max(0,(state.transitionEnd-Date.now())/1000);
