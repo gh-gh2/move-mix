@@ -57,7 +57,7 @@ async function open(state,legacyKey,setup=true,app='move-mix-v1.25.html'){
   }
   if(setup&&at('#ptStation option[value="court"]'))set('#ptStation','court');
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='2.0.8','Version meta');
+  assert(version==='2.0.9','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -148,7 +148,7 @@ async function run(){
       assert(other.id!==r.id&&other.sessionId===r.id&&other.assessment.hrpu===12&&other.assessment.situps===23&&other.events.length<r.events.length&&other.status==='pending','Buddy report link, scores or completed exercises');
       assert(read().attendanceReports.length===2&&r.completion==='ended early'&&r.events.filter(e=>e.type==='exercise').length===1,'Attendance includes skipped work or duplicates');
       assert(r.assessment.hrpu===19&&r.assessment.situps===null&&r.status==='pending','Attendance score or status');
-      await open();assert(read().attendanceReports[0].id===r.id,'Lost pending report');assert(at('#attendanceHomeSummary').textContent.includes('1 PT session'),'Home attendance module summary missing');click('#attendanceHomeOpen');assert(at('#ptBody').textContent.includes('pending'),'Home attendance module did not open local reports');click('#dismissPt');
+      await open();assert(read().attendanceReports[0].id===r.id,'Lost pending report');assert(doc.querySelector('#attendanceHomeOpen')&&!doc.querySelector('#attendanceHome'),'PT attendance tool missing or duplicate large card remains');click('#attendanceHomeOpen');assert(at('#ptBody').textContent.includes('pending'),'Home attendance module did not open local reports');click('#dismissPt');
       click('#preferencesBtn');click('#feedbackFormBtn');set('#fbName','');set('#fbDescription','Synthetic layout test');click('#queueFeedback');click('#queueFeedback');
       assert(read().feedbackReports.length===1&&read().feedbackReports[0].name===''&&!('assessment' in read().feedbackReports[0]),'Feedback duplication or data leakage');
       click('#dismissPt');click('#winterHomeOpen');assert(at('#ptBody').textContent.includes('Cardiovascular endurance')&&at('#ptBody').textContent.includes('deadline passed'),'Home challenge module is missing benchmark or deadline');assert(read().winter.sessions.length===1,'Completed work was not logged automatically for Move Mix');click('#dismissPt');click('#winterBtn');assert(at('#ptBody').textContent.includes('Upper-body endurance'),'Preferences challenge shortcut missing');
@@ -239,7 +239,7 @@ async function run(){
     });
     await test('Home tool names open their dialogs in a responsive grid',async()=>{
       await open(null);
-      const winterHeight=at('#winterHome').getBoundingClientRect().height,attendanceHeight=at('#attendanceHome').getBoundingClientRect().height;assert(Math.abs(winterHeight-attendanceHeight)<=1,`Home feature modules have different heights: ${winterHeight} and ${attendanceHeight}`);
+      assert(!doc.querySelector('#attendanceHome'),'Separate large attendance card is still on the home screen');
       const buttons=[...doc.querySelectorAll('.home-tools button')];
       assert(buttons.map(button=>button.textContent).join('|')==='My Progress|Records|Preferences|Running the PFRA?|Nutrition & Hydration|See PT attendance','Home tool labels');
       const sameSize=()=>{const boxes=buttons.map(button=>button.getBoundingClientRect());return boxes.every(box=>Math.abs(box.width-boxes[0].width)<=1&&Math.abs(box.height-boxes[0].height)<=1);};
@@ -771,7 +771,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v2.0.8','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v2.0.9','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));

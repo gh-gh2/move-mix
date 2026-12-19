@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.9 — local review candidate
+
+- Removed the separate large PT attendance card from the home screen. The equal-sized See PT attendance tool tile remains the entry point to saved reports.
+- Browser checks confirm the duplicate card is absent and the attendance tile still opens local reports.
+
 ## 2.0.8 — local review candidate
 
 - Moved See PT attendance into the home tools grid and matched its fixed tile size to My Progress, Records, and the other tools.

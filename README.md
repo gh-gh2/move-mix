@@ -6,7 +6,7 @@ Move Mix helps AFROTC cadets plan detachment PT and at-home workouts, record per
 
 Open `index.html` to launch the app or serve the repository with `python -m http.server 8000` and visit `http://localhost:8000/`. The app itself is a self-contained HTML file. Local files can run without a network connection, but their browser storage and file picker behavior vary. Use the same hosted address and browser profile for reliable access to existing saved data.
 
-For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The development candidate is **2.0.8**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
+For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The development candidate is **2.0.9**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
 
 ## Privacy and local storage
 
@@ -29,7 +29,7 @@ After PT, tap **Start cooldown** from the workout summary. The group timer cues 
 
 ## Records and medallions
 
-The **Winter 2026 Fitness Challenge** and **PT attendance** are featured on the home screen. Open **See PT attendance** to review locally saved reports and drafts. Dated benchmark entries and reflections stay on this device. Cardio, PFRA, social photos, repetition days, Murph proof, book reading, and cooking each have dedicated records; completed Move Mix workouts are recorded automatically. The packet composer copies formatted entries and downloads a local HTML file with saved selfies and Murph screenshots embedded. Move Mix does not upload challenge evidence. Text tracker entries are included in format 4 backups; picture files and packet-draft fields are excluded. The listed submission deadline was EOD January 12, 2026.
+The **Winter 2026 Fitness Challenge** is featured on the home screen. Open the equal-sized **See PT attendance** tool tile to review locally saved reports and drafts. Dated benchmark entries and reflections stay on this device. Cardio, PFRA, social photos, repetition days, Murph proof, book reading, and cooking each have dedicated records; completed Move Mix workouts are recorded automatically. The packet composer copies formatted entries and downloads a local HTML file with saved selfies and Murph screenshots embedded. Move Mix does not upload challenge evidence. Text tracker entries are included in format 4 backups; picture files and packet-draft fields are excluded. The listed submission deadline was EOD January 12, 2026.
 
 Open **Records** from the main screen or the workout summary. Personal bests show PFRA results, exercise records, and your running records. Enter the optional minutes and seconds with your actual run distance to track your fastest time for that distance. The 25 medallions are calculated from local records, so existing history and restored backups count.
 

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="2.0.8">
+<meta name="move-mix-version" content="2.0.9">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Iezi+95WG8FKxzd0e8nYhLfHpteu+JGc8YE74Bz9WSk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YBDN1BM1TKUfJSNYUDGohU4YdY1ZiQRFQ94XNkQdU9E='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -33,8 +33,8 @@
 .home-tools button:hover{border-color:var(--lime)}
 .home-tools button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 @media(min-width:600px){.home-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.winter-home{border-color:#627b3c;background:linear-gradient(140deg,#263629,#202d20)}.attendance-home{border-color:#526c62;background:linear-gradient(140deg,#24332e,#1a261e)}.winter-home .row-title{align-items:flex-end}.winter-home .row-title h2{font-size:21px;line-height:1.15;margin:5px 0 0;letter-spacing:-.03em}.winter-home>p:not(.note){font-size:13px;color:var(--muted);line-height:1.5;margin:0}.winter-home-progress{font-size:12px;color:var(--lime);font-weight:800;white-space:nowrap}
-.winter-home,.attendance-home{min-height:246px;display:flex;flex-direction:column}.winter-home .row-title,.attendance-home .row-title{align-items:flex-end;min-height:62px}.winter-home .row-title h2,.attendance-home .row-title h2{font-size:21px;line-height:1.15;margin:5px 0 0;letter-spacing:-.03em}.winter-home>p:not(.note),.attendance-home>p:not(.note){font-size:13px;color:var(--muted);line-height:1.5;margin:0;min-height:38px}.winter-home .start,.attendance-home .start{margin-top:auto}.winter-home .note,.attendance-home .note{min-height:26px}
+.winter-home{border-color:#627b3c;background:linear-gradient(140deg,#263629,#202d20)}.winter-home .row-title{align-items:flex-end}.winter-home .row-title h2{font-size:21px;line-height:1.15;margin:5px 0 0;letter-spacing:-.03em}.winter-home>p:not(.note){font-size:13px;color:var(--muted);line-height:1.5;margin:0}.winter-home-progress{font-size:12px;color:var(--lime);font-weight:800;white-space:nowrap}
+.winter-home{min-height:246px;display:flex;flex-direction:column}.winter-home .row-title{align-items:flex-end;min-height:62px}.winter-home .row-title h2{font-size:21px;line-height:1.15;margin:5px 0 0;letter-spacing:-.03em}.winter-home>p:not(.note){font-size:13px;color:var(--muted);line-height:1.5;margin:0;min-height:38px}.winter-home .start{margin-top:auto}.winter-home .note{min-height:26px}
 .progress-panel{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel2)}
 .progress-panel h3{margin:0 0 9px}
 .calendar-title{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -90,7 +90,6 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   <section class="update-banner" id="updateBanner" hidden role="status"><strong>Move Mix update available</strong><p id="updateMessage">A newer version is ready. Your saved workouts and preferences will be retained.</p><div class="actions"><button type="button" class="action primary" id="updateNow">Update now</button><button type="button" class="action" id="updateLater">Later</button></div></section>
   <section class="hero"><span class="tag">Your workout, mixed up</span><h2>One move. One run. A fresh station.</h2><p>Get a movement matched to RB or SFH, rate only what needs changing, complete your run, and rotate to a different target area.</p></section>
   <section class="setup winter-home" id="winterHome" aria-labelledby="winterHomeTitle"><div class="row-title"><div><span class="tag">Featured challenge</span><h2 id="winterHomeTitle">Winter 2026 Fitness Challenge</h2></div><span class="winter-home-progress" id="winterHomeProgress"></span></div><p>Track nine fitness, development, and Move Mix benchmarks. Progress is saved on this device.</p><button class="start" id="winterHomeOpen" type="button">View challenge &amp; record progress →</button><p class="note" id="winterHomeDeadline"></p></section>
-  <section class="setup attendance-home" id="attendanceHome" aria-labelledby="attendanceHomeTitle"><div class="row-title"><div><span class="tag">Local records</span><h2 id="attendanceHomeTitle">PT attendance</h2></div><span class="winter-home-progress" id="attendanceHomeSummary"></span></div><p>Review attendance reports and drafts saved on this device.</p><p class="note">Reports and drafts stay on this device.</p></section>
   <nav class="home-tools" aria-label="Workout tools">
     <button id="progressBtn" type="button" aria-haspopup="dialog" aria-controls="progressModal">My Progress</button>
     <button id="recordsBtn" type="button" aria-haspopup="dialog" aria-controls="recordsModal">Records</button>
@@ -161,7 +160,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '2.0.8';
+  const APP_VERSION = '2.0.9';
   const DATA_SCHEMA = 13;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -904,7 +903,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     report.status='pending';
     if(!collection.some(row=>row.id===report.id))collection.push(report);
     const saved=save();
-    if(saved){$('#attendanceReminder').hidden=!$('#session').hidden||!state.attendanceReports.some(row=>row.status==='draft');renderAttendanceHome();}
+    if(saved)$('#attendanceReminder').hidden=!$('#session').hidden||!state.attendanceReports.some(row=>row.status==='draft');
     $('#reportStatus').textContent=saved
       ?'Pending on this device. The reporting system has not received this report.'
       :'Could not save. Keep this page open and retry.';
@@ -914,11 +913,6 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
       data.textContent=JSON.stringify(report.sessionId?collection.filter(row=>row.sessionId===report.sessionId):report,null,2);
       preview.append(title,data);$('#reportStatus').append(preview);
     }
-  }
-  function renderAttendanceHome(){
-    const rows=state.attendanceReports.filter(r=>r.id===r.sessionId);
-    const drafts=rows.filter(r=>r.status==='draft').length;
-    $('#attendanceHomeSummary').textContent=rows.length?`${rows.length} PT session${rows.length===1?'':'s'} · ${drafts} draft${drafts===1?'':'s'}`:'No PT attendance saved yet';
   }
   function attendanceList(){
     const rows=state.attendanceReports.filter(r=>r.id===r.sessionId).reverse();
@@ -2342,7 +2336,6 @@ function setSetup(){
     }
   }
   function showHome(){
-    renderAttendanceHome();
     renderWinterHome();
     setSetup();
     window.scrollTo(0,0);
@@ -4509,7 +4502,6 @@ for(const [id,group,muscles,gear,name] of homeMovements){
 }
 state=load();
 renderWinterHome();
-renderAttendanceHome();
 $('#gearChoices').innerHTML=gearList.map(gear=>`<label style="display:block"><input type="checkbox" data-gear="${h(gear)}"> ${h(gear)}</label>`).join('');
 for(const input of document.querySelectorAll('[data-gear]')){
   input.onchange=()=>{
