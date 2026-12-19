@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="1.46.0">
+<meta name="move-mix-version" content="2.0.8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gmzm2SgWOgNT0UfPQJg9yY5hJ+Nt9U+0ZBr5A1f6Qr8='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Iezi+95WG8FKxzd0e8nYhLfHpteu+JGc8YE74Bz9WSk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -29,10 +29,12 @@
 .records-table td:first-child{min-width:115px}
 .records-table td:not(:first-child){white-space:nowrap}
 .home-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.home-tools button{min-height:50px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font-size:14px;font-weight:750;text-align:center;overflow-wrap:anywhere}
+.home-tools button{height:56px;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font-size:14px;font-weight:750;line-height:1.1;text-align:center;overflow-wrap:anywhere;display:grid;place-items:center}
 .home-tools button:hover{border-color:var(--lime)}
 .home-tools button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-@media(min-width:600px){.home-tools{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:600px){.home-tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.winter-home{border-color:#627b3c;background:linear-gradient(140deg,#263629,#202d20)}.attendance-home{border-color:#526c62;background:linear-gradient(140deg,#24332e,#1a261e)}.winter-home .row-title{align-items:flex-end}.winter-home .row-title h2{font-size:21px;line-height:1.15;margin:5px 0 0;letter-spacing:-.03em}.winter-home>p:not(.note){font-size:13px;color:var(--muted);line-height:1.5;margin:0}.winter-home-progress{font-size:12px;color:var(--lime);font-weight:800;white-space:nowrap}
+.winter-home,.attendance-home{min-height:246px;display:flex;flex-direction:column}.winter-home .row-title,.attendance-home .row-title{align-items:flex-end;min-height:62px}.winter-home .row-title h2,.attendance-home .row-title h2{font-size:21px;line-height:1.15;margin:5px 0 0;letter-spacing:-.03em}.winter-home>p:not(.note),.attendance-home>p:not(.note){font-size:13px;color:var(--muted);line-height:1.5;margin:0;min-height:38px}.winter-home .start,.attendance-home .start{margin-top:auto}.winter-home .note,.attendance-home .note{min-height:26px}
 .progress-panel{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel2)}
 .progress-panel h3{margin:0 0 9px}
 .calendar-title{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -78,6 +80,7 @@
 .stretch-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:8px 0}
 .stretch-clock{flex-shrink:0;min-height:44px;white-space:nowrap}
 .weekly-schedule{display:grid;gap:8px;margin:12px 0}.weekly-day{display:grid;grid-template-columns:minmax(66px,.65fr) 1fr 1fr;gap:7px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px}.weekly-day strong{font-size:12px}.weekly-day label{display:grid;gap:4px;color:var(--muted);font-size:10px}.weekly-day select{min-width:0;width:100%;color:var(--ink);background:#202c23;border:1px solid var(--line);border-radius:9px;padding:8px 5px;font-size:11px}.today-plan .actions{margin-top:10px}.today-plan p{margin:8px 0;color:var(--muted);font-size:13px;line-height:1.4}
+dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid var(--line);border-radius:14px;width:min(92vw,32rem);max-height:86vh;padding:20px;overflow:auto}dialog::backdrop{background:#000b}.pt-dialog label,.pt-fields label{display:grid;gap:4px;margin:10px 0}.pt-dialog input,.pt-dialog textarea,.pt-dialog select,.pt-fields input{width:100%;box-sizing:border-box;font:inherit;padding:8px}.pt-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere}.pt-dialog a{color:var(--lime);overflow-wrap:anywhere}.pt-dialog button{margin:4px 4px 4px 0}
 </style>
 </head>
 <body>
@@ -86,12 +89,15 @@
   <p id="storageStatus" role="status" class="note" style="margin:0"></p>
   <section class="update-banner" id="updateBanner" hidden role="status"><strong>Move Mix update available</strong><p id="updateMessage">A newer version is ready. Your saved workouts and preferences will be retained.</p><div class="actions"><button type="button" class="action primary" id="updateNow">Update now</button><button type="button" class="action" id="updateLater">Later</button></div></section>
   <section class="hero"><span class="tag">Your workout, mixed up</span><h2>One move. One run. A fresh station.</h2><p>Get a movement matched to RB or SFH, rate only what needs changing, complete your run, and rotate to a different target area.</p></section>
+  <section class="setup winter-home" id="winterHome" aria-labelledby="winterHomeTitle"><div class="row-title"><div><span class="tag">Featured challenge</span><h2 id="winterHomeTitle">Winter 2026 Fitness Challenge</h2></div><span class="winter-home-progress" id="winterHomeProgress"></span></div><p>Track nine fitness, development, and Move Mix benchmarks. Progress is saved on this device.</p><button class="start" id="winterHomeOpen" type="button">View challenge &amp; record progress →</button><p class="note" id="winterHomeDeadline"></p></section>
+  <section class="setup attendance-home" id="attendanceHome" aria-labelledby="attendanceHomeTitle"><div class="row-title"><div><span class="tag">Local records</span><h2 id="attendanceHomeTitle">PT attendance</h2></div><span class="winter-home-progress" id="attendanceHomeSummary"></span></div><p>Review attendance reports and drafts saved on this device.</p><p class="note">Reports and drafts stay on this device.</p></section>
   <nav class="home-tools" aria-label="Workout tools">
     <button id="progressBtn" type="button" aria-haspopup="dialog" aria-controls="progressModal">My Progress</button>
     <button id="recordsBtn" type="button" aria-haspopup="dialog" aria-controls="recordsModal">Records</button>
     <button id="preferencesBtn" type="button" aria-haspopup="dialog" aria-controls="preferencesModal">Preferences</button>
     <button id="splitOpen" type="button" aria-haspopup="dialog" aria-controls="splitModal">Running the PFRA?</button>
     <button id="nutritionBtn" type="button" aria-haspopup="dialog" aria-controls="nutritionModal">Nutrition &amp; Hydration</button>
+    <button id="attendanceHomeOpen" type="button">See PT attendance</button>
   </nav>
   <section class="setup" id="pausedWorkout" hidden>
     <h3>Workout paused</h3><p class="note" id="pausedWorkoutNote"></p>
@@ -103,13 +109,15 @@
   <section class="setup" id="completedWorkoutHome" hidden>
     <div class="run-row"><strong>Workout saved</strong><button class="ghost" id="reviewCompletedWorkout" type="button">View last workout</button></div>
   </section>
+  <section class="setup" id="attendanceReminder" hidden><button type="button" class="action" id="reviewDrafts">Review outstanding PT attendance</button></section>
   <section class="setup" id="todayPlan" hidden aria-live="polite"></section>
   <section class="setup" id="injurySetup"><div class="row-title"><h3>Are you injured?</h3><span>For this workout only</span></div><div class="choices"><button type="button" class="choice selected" id="injuryNo"><strong>No</strong><small>Standard workout</small></button><button type="button" class="choice" id="injuryYes"><strong>Yes</strong><small>Exclude affected movements</small></button></div><div id="injuryDetails" hidden><p class="note">Choose the affected area. This is a conservative exercise filter, not medical clearance. Follow your medical restrictions; stop if symptoms worsen.</p><div id="injuryRows"></div><button class="action" type="button" id="addInjury" style="width:100%;margin-top:12px">+ Add another injury</button><p class="note" id="injuryWarning"></p></div></section>
   <section class="setup" id="modeSetup"><div class="row-title"><h3>Choose workout mode</h3></div><div class="mode-options"><button class="mode-card" data-mode="pt" type="button">PT<small>Detachment physical training</small></button><button class="mode-card" data-mode="home" type="button">At home<small>Choose your workout duration</small></button><button class="mode-card" data-mode="run" type="button" style="grid-column:1/-1">Run<small>Easy, long, or tempo · with optional movement</small></button></div></section>
+  <section class="setup" id="partnerSetup"><h3>Partner PT</h3><label>Station team <select id="teamSize"><option value="1">Individual</option><option value="2">Buddy pair</option><option value="4">Two buddy pairs</option></select></label><div class="pt-fields" id="buddySetup" hidden><p>Use one phone per pair. With your buddy’s agreement, enter their attendance here. Import their profile below to apply their movement restrictions.</p><label>Buddy’s first and last name<input id="buddyName" autocomplete="off" maxlength="160"></label><label>Buddy classification<select id="buddyClass"><option value="">Choose classification</option><option>BC</option><option>BCL</option></select></label></div><p class="note" id="partnerStatus">Individual workout</p><button class="action" id="profileQR">Generate private partner profile QR</button> <button class="action" id="scanQR">Scan / import partner QR</button> <button class="ghost" id="clearPartner">Disconnect</button></section>
   <section class="setup" id="setup"><div class="row-title"><h3>Where are you working out?</h3><span>Filters available movements</span></div><div class="choices" id="locations"></div></section>
   <section class="setup" id="weightSetup" hidden><div class="row-title"><h3>Choose weight-room workouts</h3><span>Select one or more</span></div><p class="note">Equipment and space must be available. Use appropriate loads and follow your medical restrictions. No prescribed maximum lifts.</p><div id="weightChoices" class="exercise-list"></div></section>
   <section class="setup" id="outdoorSetup"><div class="toggle-row"><div><h3 style="font-size:14px;margin:0">Outdoor routes available today?</h3><p>Turn on the loop, straightaway, and hill options when weather permits.</p></div><label class="switch" aria-label="Outdoor routes available"><input id="outdoorToggle" type="checkbox"><span class="slider"></span></label></div></section>
-  <section class="setup" id="partnerSetup"><h3>Partner PT</h3><p class="note" id="partnerStatus">Individual workout</p><button class="action" id="profileQR">Generate private partner profile QR</button> <button class="action" id="scanQR">Scan / import partner QR</button> <button class="ghost" id="clearPartner">Disconnect</button></section><section class="setup" id="extraHome" hidden><h3>Home options</h3>
+<section class="setup" id="extraHome" hidden><h3>Home options</h3>
     <div class="run-row"><label for="homeFocus">Muscle focus for today</label><select id="homeFocus"><option value="all">Balanced</option></select></div>
     <label>Running <select id="homeRun"><option value="yes">Include</option><option value="optional">Optional</option><option value="no">No running</option></select></label><p><label><input type="checkbox" id="quiet"> Quiet workout</label> <label><input type="checkbox" id="recovery"> Recovery workout</label></p><div id="gearChoices"></div></section><section class="setup" id="runSetup">
     <div id="plannedRunSetup" hidden>
@@ -118,13 +126,14 @@
       <p class="note">Every run starts with a five-minute warm-up. Enter 0 movement minutes for a run only.</p>
       <div id="runPlanPace" class="runmeta" aria-live="polite"></div>
     </div>
-    <div class="run-row" id="homeWarmupRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Warm-up</h3><p>Follow the PT warm-up, then warm up on your own if time remains.</p></div><select id="warmupSelect" aria-label="Warm-up duration"><option value="5">5 minutes</option><option value="10">10 minutes</option></select></div><div class="run-row" id="homeLengthRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Session length</h3><p>At-home workouts use a timed session.</p></div><select id="lengthSelect" aria-label="Workout session length"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="run-row" id="homeSpaceRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Running space</h3></div><select id="spaceSelect" aria-label="Running space"><option value="open">Open space</option><option value="track">Track available</option></select></div><div class="run-row" id="startAreaRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Where do you want to begin?</h3><p>Choose your first movement category.</p></div><select id="startCategory" aria-label="Starting workout category"><option value="all">Surprise me</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="core">Core</option><option value="full">Full body</option><option value="cardio">Plyometrics / cardio</option></select></div><button class="start" id="startBtn" type="button">Build my first station →</button></section>
-  <section class="session" id="session" hidden><div class="progressline"><span id="roundLabel">ROUND 1 OF 6</span><span id="levelLabel">CHALLENGE 2 / 3</span></div><div class="progress"><span id="bar"></span></div><div id="stage"></div><div class="history" id="history"></div><div class="actions" id="activeWorkoutActions"><button class="action" id="pauseWorkout" type="button">Pause workout</button><button class="action" id="endWorkout" type="button">End workout</button></div></section>
-  <p class="bottom">Your workout, measurement and PFRA records stay in this browser. They are not uploaded or shared. Exports and backups are saved only when you choose to download them.<br>Scale or stop any movement if you feel pain, dizziness, or unusual shortness of breath.<br><span id="appVersion"></span></p>
+    <div class="run-row" id="homeWarmupRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Warm-up</h3><p>Follow the PT warm-up, then warm up on your own if time remains.</p></div><select id="warmupSelect" aria-label="Warm-up duration"><option value="5">5 minutes</option><option value="10">10 minutes</option></select></div><div class="run-row" id="homeLengthRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Session length</h3><p>At-home workouts use a timed session.</p></div><select id="lengthSelect" aria-label="Workout session length"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="run-row" id="homeSpaceRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Running space</h3></div><select id="spaceSelect" aria-label="Running space"><option value="open">Open space</option><option value="track">Track available</option></select></div><div class="run-row" id="startAreaRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Where do you want to begin?</h3><p>Choose your first movement category.</p></div><select id="startCategory" aria-label="Starting workout category"><option value="all">Surprise me</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="core">Core</option><option value="full">Full body</option><option value="cardio">Plyometrics / cardio</option></select></div><div id="ptSetup"><label>Assigned starting location <select id="ptStation"></select></label></div><div id="assessmentSetup"><h3>Beginning-of-PT assessment</h3><p>Buddy A performs one minute of hand-release push-ups and one minute of sit-ups while Buddy B counts. Switch roles. Two buddy pairs can share a station. If someone is absent, check in with your assigned backup pair.</p><button type="button" class="action" id="assessmentBtn">Record today’s scores</button></div><button class="start" id="startBtn" type="button">Build my first station →</button></section>
+  <section class="session" id="session" hidden><div class="progressline"><span id="roundLabel">ROUND 1 OF 6</span><span id="levelLabel">CHALLENGE 2 / 3</span></div><div class="progress"><span id="bar"></span></div><p class="runmeta" id="stationNotice" hidden></p><div id="stage"></div><div class="history" id="history"></div><div class="actions" id="activeWorkoutActions"><button class="action" id="correctStation" hidden>Change station / exercise number</button><button class="action" id="forceFinisher" hidden>Make next exercise the finisher</button><button class="action" id="pauseWorkout" type="button">Pause workout</button><button class="action" id="endWorkout" type="button">End workout</button></div></section>
+  <p class="bottom">Workouts, assessments, attendance, feedback and PFRA records stay on this device. Partner transfers contain only the information you choose to share. Exports and backups are saved only when you choose to download them.<br>Scale or stop any movement if you feel pain, dizziness, or unusual shortness of breath.<br><span id="appVersion"></span></p>
 </div>
+<dialog class="pt-dialog" id="ptDialog" aria-labelledby="ptTitle"><h2 id="ptTitle"></h2><div id="ptBody"></div></dialog>
 <div class="modal" id="nutritionModal" role="dialog" aria-modal="true" aria-labelledby="nutritionTitle"><div class="sheet"><div class="sheethead"><h2 id="nutritionTitle">Nutrition &amp; Hydration</h2><button class="close" id="closeNutrition" type="button">Close</button></div><div id="nutritionContent"></div></div></div>
 <div class="modal" id="progressModal" role="dialog" aria-modal="true" aria-labelledby="progressTitle"><div class="sheet"><div class="sheethead"><h2 id="progressTitle">My Progress</h2><button class="close" id="closeProgress" type="button">Close</button></div><div id="progressContent"></div></div></div>
-<div class="modal" id="preferencesModal" role="dialog" aria-modal="true" aria-labelledby="preferencesTitle"><div class="sheet"><div class="sheethead"><h2 id="preferencesTitle">Preferences</h2><button class="close" id="closePreferences" type="button">Close</button></div><div id="profileSetup"><div class="run-row"><label for="weeklyMilesGoal">Weekly running goal (miles)</label><input id="weeklyMilesGoal" type="number" min=".01" max="500" step=".01" inputmode="decimal" placeholder="Optional" style="width:8rem"></div><button class="ghost" id="saveWeeklyMiles" type="button">Save mileage goal</button><p class="note" id="weeklyMilesProgress" role="status"></p><label class="logfields">Age (optional, for heart rate estimates)<input id="hrAge" type="number" min="18" max="100" step="1" placeholder="Age in years"></label><div class="run-row"><div><h3>Workout group</h3><p>Saved on this phone.</p></div><select id="profileSelect" aria-label="Workout group"><option value="100">100 workout</option><option value="200">200 workout</option></select></div><h3>Typical weekly plan</h3><p class="note">Repeats every week. Pick a home workout focus, a run type, or both for each day.</p><div id="weeklyScheduleEditor" class="weekly-schedule"></div><button class="ghost" id="saveWeeklySchedule" type="button">Save weekly plan</button></div></div></div>
+<div class="modal" id="preferencesModal" role="dialog" aria-modal="true" aria-labelledby="preferencesTitle"><div class="sheet"><div class="sheethead"><h2 id="preferencesTitle">Preferences</h2><button class="close" id="closePreferences" type="button">Close</button></div><div id="profileSetup"><div class="actions"><button class="action" id="winterBtn">Winter Fitness Challenge</button><button class="action" id="attendanceList">Attendance records</button><button class="action" id="feedbackFormBtn">Feedback and bug reports</button></div><button class="action" id="editIdentity">Edit cadet name and classification</button><div class="run-row"><label for="weeklyMilesGoal">Weekly running goal (miles)</label><input id="weeklyMilesGoal" type="number" min=".01" max="500" step=".01" inputmode="decimal" placeholder="Optional" style="width:8rem"></div><button class="ghost" id="saveWeeklyMiles" type="button">Save mileage goal</button><p class="note" id="weeklyMilesProgress" role="status"></p><label class="logfields">Age (optional, for heart rate estimates)<input id="hrAge" type="number" min="18" max="100" step="1" placeholder="Age in years"></label><div class="run-row"><div><h3>Workout group</h3><p>Saved on this phone.</p></div><select id="profileSelect" aria-label="Workout group"><option value="BC">BC</option><option value="BCL">BCL</option></select></div><h3>Typical weekly plan</h3><p class="note">Repeats every week. Pick a home workout focus, a run type, or both for each day.</p><div id="weeklyScheduleEditor" class="weekly-schedule"></div><button class="ghost" id="saveWeeklySchedule" type="button">Save weekly plan</button></div></div></div>
 <div class="modal" id="recordsModal" role="dialog" aria-modal="true" aria-labelledby="recordsTitle">
   <div class="sheet">
     <div class="sheethead"><h2 id="recordsTitle">Records</h2><button class="close" id="closeRecords" type="button">Close</button></div>
@@ -152,8 +161,8 @@
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '1.46.0';
-  const DATA_SCHEMA = 12;
+  const APP_VERSION = '2.0.8';
+  const DATA_SCHEMA = 13;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
   const ptWarmupSteps = [
@@ -376,16 +385,31 @@
   const holdMovements=new Set(movementBank.filter(m=>m.variants.some(holdVariant)).map(m=>m.id));
   const isExplosive=m=>/Plyometrics/.test(m.kind);
   const initialFeedback=()=>({effort:'good',balance:'good',power:'good'});
-  const defaultState = {weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,weeklySchedule:Array.from({length:7},()=>({focus:'all',runKind:''})),muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'100',durations:{},rotationExclusions:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'RB',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,activityCount:0};
+  const defaultState = {winter:{sessions:[],manual:{},tracker:{cardio:[],pfra:null,social:[],hrpu:[],situps:[],murph:null,book:null,cookingMeals:[],cookingLearned:''}},winterPacketDraft:{},dailyAssessments:{},attendanceReports:[],feedbackReports:[],ptSession:null,weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,weeklySchedule:Array.from({length:7},()=>({focus:'all',runKind:''})),muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'BC',durations:{},rotationExclusions:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'SFH',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,activityCount:0};
 
+  const winterPacketFields=[
+    {key:'cadetName',label:'Cadet name',single:true},
+    {key:'cardioLog',label:'Cardio log · 15 lines with date, minutes, and exercise type',hint:'Example: 2026-01-03 — 35 minutes — cycling'},
+    {key:'previousPfra',label:'Most recent official PFRA · push-up reps, sit-up reps, 2-mile time, total score'},
+    {key:'mockPfra',label:'Mock PFRA · push-up reps, sit-up reps, 2-mile time, total score'},
+    {key:'socialLog',label:'Social fitness · five dates, workout partner, and workout completed'},
+    {key:'hrpuLog',label:'Hand-release push-ups · ten dates and reps (60 per day)'},
+    {key:'situpLog',label:'Sit-ups · ten dates and reps (70 per day)'},
+    {key:'murphDetails',label:'Murph · completion time, reps, and pull-up standard used'},
+    {key:'moveMixDates',label:'Move Mix · five use dates'},
+    {key:'bookMfr',label:'Book title and MFR · lessons learned and officer development plan (one page maximum)'},
+    {key:'cookingMeals',label:'Healthy cooking · three meal descriptions'},
+    {key:'cookingReflection',label:'Healthy cooking reflection · one paragraph on what you learned, can stop, and can improve'}
+  ];
   const injuryParts={neck:[['all','Entire neck']],arm:[['all','Entire arm'],['wrist','Wrist'],['forearm','Forearm'],['elbow','Elbow'],['upperarm','Upper arm'],['shoulder','Shoulder']],back:[['all','Entire back'],['upperback','Upper back'],['lowerback','Lower back']],leg:[['all','Entire leg'],['hip','Hip'],['thigh','Thigh'],['knee','Knee'],['shin','Shin'],['ankle','Ankle'],['foot','Foot']]};
   let state, tick=null, partner=null, partnerResults=[], unavailable=new Set();
+  let winterEvidenceFiles={social:[],murph:[]};
   let configuredSettings = new Set();
   let storageBlocked = false;
   let lastStoreValue = null;
   let heartDialogCleanup = null;
   let workoutSavePending = false;
-  const activeWorkout = (stage=state.stage) => ['move','run','plannedRun','transition','finisher','focus','weight','warmup','homeGoal'].includes(stage);
+  const activeWorkout = (stage=state.stage) => ['stationHold','move','run','plannedRun','transition','finisher','focus','weight','warmup','homeGoal'].includes(stage);
   const $=s=>document.querySelector(s);
   $('#appVersion').textContent='Move Mix v'+APP_VERSION;
   const MAX_IMPORT_BYTES = 5_000_000;
@@ -429,8 +453,13 @@
     if(!owns(limits,key))return false;
     return (key === 'score' ? inRange : integerIn)(value,...limits[key]);
   }
+  function migrateProfile(value){
+    if(['AS100','100'].includes(value))return 'BC';
+    if(['AS200','200'].includes(value))return 'BCL';
+    return value;
+  }
   function settingValid(key,value){
-    const choices = {profile:['100','200'],mode:['pt','home','run'],place:['RB','SFH','WR'],homeMinutes:[10,15,20,30,45,60],homeWarmup:[5,10],homeSpace:['open','track'],startCategory:categories.map(c=>c[0]),homeRun:['yes','optional','no']};
+    const choices = {profile:['BC','BCL'],mode:['pt','home','run'],place:['RB','SFH','WR'],homeMinutes:[10,15,20,30,45,60],homeWarmup:[5,10],homeSpace:['open','track'],startCategory:categories.map(c=>c[0]),homeRun:['yes','optional','no']};
     if(owns(choices,key))return choices[key].includes(value);
     if(['outdoor','quiet','recovery'].includes(key))return typeof value === 'boolean';
     if(key === 'hrAge')return value === null || integerIn(value,18,100);
@@ -446,7 +475,7 @@
     for(const [id,item] of Object.entries(value)){
       if(key === 'preferences')requireSchema(historyMovement(id) && integerIn(item,1,4),key);
       if(key === 'durations'){
-        const match = /^(100|200):(.+)$/.exec(id);
+        const match = /^(100|200|BC|BCL):(.+)$/.exec(id);
         requireSchema(match && historyMovement(match[2]) && integerIn(item,30,60),key);
       }
       if(key === 'easyStreak')requireSchema(historyMovement(id) && integerIn(item,0,MAX_RECORDS),key);
@@ -456,7 +485,8 @@
         checkFields(item,['factor','streak'],key);
         requireSchema(inRange(item.factor,.7,1.05) && integerIn(item.streak,0,1),key);
       }
-      result[id] = item;
+      const normalized=key==='durations'?id.replace(/^100:/,'BC:').replace(/^200:/,'BCL:'):id;
+      result[normalized] = item;
     }
     return result;
   }
@@ -522,13 +552,22 @@
     return result;
   }
   function validateBackup(data){
-    requireSchema(isObject(data) && data.app === 'MoveMix' && [1,2,3].includes(data.format),'Move Mix backup format');
+    requireSchema(isObject(data) && data.app === 'MoveMix' && [1,2,3,4].includes(data.format),'Move Mix backup format');
     const legacy = data.format < 3;
     const collections = legacy ? ['performanceLog','measurements','pfraRecords'] : recordCollections;
     const maps = legacy ? ['preferences','durations'] : mapSettings;
-    checkFields(data,['app','format','exportedAt',...collections,...maps,...(legacy?[]:['nutritionGoal','settings'])],'backup fields');
+    checkFields(data,['app','format','exportedAt',...(data.format===4?['winter','dailyAssessments']:[]),...collections,...maps,...(legacy?[]:['nutritionGoal','settings'])],'backup fields');
     if(owns(data,'exportedAt'))requireSchema(typeof data.exportedAt === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(data.exportedAt) && timestamp(Date.parse(data.exportedAt)) && new Date(data.exportedAt).toISOString()===data.exportedAt,'backup export date');
     const result = {};
+    if(data.format===4){
+      checkFields(data.winter,['sessions','manual','tracker'],'Winter Challenge');
+      requireSchema(Array.isArray(data.winter.sessions)&&data.winter.sessions.length<=MAX_RECORDS&&data.winter.sessions.every(t=>timestamp(t)&&t>0),'challenge sessions');
+      requireSchema(isObject(data.winter.manual)&&Object.entries(data.winter.manual).every(([id,n])=>recordId(id)&&Number.isSafeInteger(n)&&n>=0),'manual challenge progress');
+      const tracker=owns(data.winter,'tracker')?validateWinterTracker(data.winter.tracker):null;
+      requireSchema(isObject(data.dailyAssessments)&&Object.entries(data.dailyAssessments).every(([date,scores])=>
+        validDay(date)&&isObject(scores)&&Object.keys(scores).length===2&&['hrpu','situps'].every(k=>scores[k]===null||Number.isSafeInteger(scores[k])&&scores[k]>=0)),'daily assessment scores');
+      result.winter={...data.winter,...(tracker?{tracker}: {})};result.dailyAssessments=data.dailyAssessments;
+    }
     for(const key of collections){
       if((key==='runLog'||key==='calendarGoals')&&!owns(data,key))continue;
       requireSchema(Array.isArray(data[key]) && data[key].length <= MAX_RECORDS,key);
@@ -540,6 +579,7 @@
       result.nutritionGoal = data.nutritionGoal;
     }
     if(owns(data,'settings')){
+      if(owns(data.settings,'profile'))data.settings.profile=migrateProfile(data.settings.profile);
       checkFields(data.settings,settingKeys,'workout settings');
       for(const [key,value] of Object.entries(data.settings))requireSchema(settingValid(key,value),key);
       result.settings = {...data.settings};
@@ -567,6 +607,398 @@
   }
 
 
+  const ptStations={
+    SFH:[
+      {id:'court',name:'Basketball Court · floor lane',muscle:'Chest',moves:['pushups','handrelease','widepush','plyopush']},
+      {id:'annex',name:'Annex North · standing area',muscle:'Legs',moves:['hinge','squat','lunge','split','calfraise']},
+      {id:'bars',name:'Pull Up Bars',muscle:'Back',moves:['pullupbar']},
+      {id:'core',name:'Annex South · mat lane',muscle:'Core',moves:['situps','hollow','deadbug','bicycle']}
+    ],
+    RB:[
+      {id:'court',name:'Basketball Court · push-up lane',muscle:'Chest',moves:['pushups','handrelease','widepush']},
+      {id:'legs',name:'Basketball Court · standing lane',muscle:'Legs',moves:['squat','split','lunge','hinge']},
+      {id:'core',name:'Basketball Court · mat lane',muscle:'Core',moves:['situps','deadbug','hollow']},
+      {id:'back',name:'Basketball Court · back lane',muscle:'Back',moves:['superman','snowangel']}
+    ]
+  };
+  function stationList(){return ptStations[state.place]||[];}
+  function stationMode(){return state.mode==='pt'&&stationList().length>0;}
+  function currentStation(round=state.round){
+    if(!stationMode()||!state.ptStart)return null;
+    const list=stationList(),start=list.findIndex(s=>s.id===state.ptStart);
+    return start<0?null:list[(start+round)%list.length];
+  }
+  function stationOptions(){
+    const starts=stationList().slice();
+    if(state.place==='SFH'){const order=['annex','core','bars','court'];starts.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));}
+    return starts.map(s=>`<option value="${s.id}">${s.name} · ${s.muscle}</option>`).join('');
+  }
+  function renderStations(){
+    const select=$('#ptStation'),old=select.dataset.place===state.place?select.value:'';
+    select.innerHTML='<option value="">Select assignment</option>'+stationOptions();
+    select.value=old;select.dataset.place=state.place;
+    $('#ptSetup').hidden=!stationMode();$('#assessmentSetup').hidden=state.mode!=='pt';
+    $('#ptStation').disabled=activeWorkout();
+  }
+  function renderStationNotice(){
+    const s=currentStation(),running=state.stage==='run'||state.stage==='transition'&&state.transitionTo==='run';
+    const next=running?currentStation(state.round+1):s;
+    const visible=!!s&&activeWorkout();
+    $('#stationNotice').hidden=!visible;
+    $('#stationNotice').textContent=visible?(state.finisherRun?'Final run · regroup with your PFO at '+s.name+'.':(running?'After the interval, regroup at ':'Assigned station · ')+next.name+' · '+next.muscle):'';
+    $('#correctStation').hidden=!visible||state.finisher;
+    $('#forceFinisher').hidden=!visible||state.finisher||state.stage==='stationHold';
+    $('#forceFinisher').textContent=state.forceFinisher?'Finisher queued':'Make next exercise the finisher';
+  }
+  function dialog(title,html,mandatory=false){
+    const d=$('#ptDialog');
+    $('#ptTitle').textContent=title;
+    $('#ptBody').innerHTML=html+(mandatory?'':'<button class="ghost" id="dismissPt">Close</button>');
+    if(!mandatory)$('#dismissPt').onclick=()=>d.close();
+    d.oncancel=e=>{if(mandatory)e.preventDefault()};
+    if(!d.open)d.showModal();
+    d.onclose=()=>showUpdateBanner();showUpdateBanner();
+  }
+  function validName(name){return typeof name==='string'&&label(name)&&name.trim().split(/\s+/).length>=2;}
+  function identityDialog(){
+    dialog('Cadet profile',`<form id="identityForm"><label>First and last name<input id="cadetName" maxlength="160" required autocomplete="name" value="${h(state.cadetName||'')}"></label><label>Workout classification<select id="identityGroup"><option value="">Choose classification</option><option>BC</option><option>BCL</option></select></label><p>Saved on this device.</p><button class="action primary">Save profile</button></form>`,!validName(state.cadetName));
+    $('#identityGroup').value=configuredSettings.has('profile')||validName(state.cadetName)?state.profile:'';
+    $('#identityForm').onsubmit=e=>{
+      e.preventDefault();const name=$('#cadetName').value.trim(),group=$('#identityGroup').value;
+      if(!validName(name)||!group){alert('Enter first and last name and choose a classification.');return;}
+      state.cadetName=name;state.profile=group;configuredSettings.add('profile');
+      if(save()){$('#profileSelect').value=group;$('#ptDialog').close();}
+    };
+  }
+  // Populate only after leadership approves dates, objectives and targets.
+  const winterChallenge={from:null,through:null,objectives:[]};
+  if(!winterChallenge.objectives.length){winterChallenge.through='2026-01-12';winterChallenge.objectives=[
+    {id:'cardio-days',title:'Cardiovascular endurance',type:'manual',target:15,unit:'days',detail:'Complete at least 30 minutes of cardio on 15 separate days. Record the date, duration, and exercise type.'},
+    {id:'pfra-improvement',title:'PFRA improvement',type:'manual',target:1,unit:'mock PFRA',detail:'Complete a mock PFRA and improve on your latest official score. Record old and new push-up and sit-up reps, 2-mile times, and total scores. If your prior score was 100, maintain 100 and improve reps or run time.'},
+    {id:'social-fitness',title:'Social fitness',type:'manual',target:5,unit:'workouts',detail:'Work out with another person on five separate occasions. Any benchmark-focused workout counts. Include a group selfie for each occasion.'},
+    {id:'hrpu-days',title:'Upper-body endurance',type:'manual',target:10,unit:'days',detail:'Complete 60 hand-release push-ups per day on 10 separate days. Record dates and repetitions.'},
+    {id:'situp-days',title:'Abdominal endurance',type:'manual',target:10,unit:'days',detail:'Complete 70 sit-ups per day on 10 separate days. Record dates and repetitions.'},
+    {id:'murph',title:'Murph',type:'manual',target:1,unit:'completion',detail:'Finish within 60 minutes: 1-mile run, pull-ups (50 female / 100 male), push-ups (100 female / 200 male), squats (200 female / 300 male), then another 1-mile run. Male cadets do unassisted pull-ups; female cadets may use assistance. Provide a fitness-app screenshot proving both runs.'},
+    {id:'move-mix-uses',title:'Move Mix',type:'manual',target:5,unit:'uses',detail:'Use the Move Mix fitness website five times.',links:[['Open Move Mix','https://gh-gh2.github.io/move-mix/move-mix-v1.25.html']]},
+    {id:'book-reading',title:'Book reading',type:'manual',target:1,unit:'book + MFR',detail:'Read one book in full from the CSAF, CMSAF, or CSO reading lists, or Starship Troopers, Band of Brothers, Unbroken, Endurance, or Extreme Ownership. Submit an MFR of no more than one page on lessons learned and how you will apply them as an officer.',links:[['CSAF and CMSAF lists','https://afrl.libguides.com'],['CSO Leadership Library','https://www.spaceforce.mil/about-us/cso-leadership-library/']]},
+    {id:'healthy-cooking',title:'Healthy cooking',type:'manual',target:3,unit:'meals',detail:'Prepare three meals following the Dietary Guidelines for Americans, 2025–2030. Submit one paragraph on what you learned, what you can stop, and what you can improve.',links:[['Dietary Guidelines','https://www.realfood.gov']]}
+  ];}
+  function renderWinterHome(){
+    const sessions=winterSessionTimes().length,objectives=winterChallenge.objectives;
+    const done=objectives.filter(o=>{const progress=objectiveProgress(o.id,sessions);return (progress===undefined?(state.winter.manual[o.id]||0):progress)>=o.target;}).length;
+    $('#winterHomeProgress').textContent=`${done} / ${objectives.length} complete`;
+    const ended=winterChallenge.through&&localDay()>winterChallenge.through;
+    $('#winterHomeDeadline').textContent=ended?'Submission deadline passed · EOD January 12, 2026.':'Complete benchmarks by EOD January 12, 2026.';
+  }
+  function emptyWinterTracker(){return {cardio:[],pfra:null,social:[],hrpu:[],situps:[],murph:null,book:null,cookingMeals:[],cookingLearned:''};}
+  function normalizeWinterTracker(value){
+    const t=isObject(value)?value:{};const rows=(key,predicate)=>(Array.isArray(t[key])?t[key]:[]).filter(isObject).filter(predicate).slice(0,MAX_RECORDS);
+    const day=row=>validDay(row.date),id=row=>recordId(row.id);
+    const safeName=value=>typeof value==='string'?value.slice(0,180):'';
+    const cardio=rows('cardio',r=>id(r)&&day(r)&&integerIn(r.duration,30,1440)&&label(r.type)).map(r=>({id:r.id,date:r.date,duration:r.duration,type:safeName(r.type)}));
+    const social=rows('social',r=>id(r)&&day(r)&&(!owns(r,'photoId')||recordId(r.photoId))&&(!owns(r,'photoName')||typeof r.photoName==='string')).map(r=>({id:r.id,date:r.date,...(recordId(r.photoId)?{photoId:r.photoId}:{}),photoName:safeName(r.photoName)}));
+    const repsRows=(key,min)=>rows(key,r=>id(r)&&day(r)&&integerIn(r.reps,min,10000)).map(r=>({id:r.id,date:r.date,reps:r.reps}));
+    const pfraAttempt=a=>isObject(a)&&validDay(a.date)&&integerIn(a.pushups,0,500)&&integerIn(a.situps,0,500)&&integerIn(a.runSeconds,1,7200)&&integerIn(a.score,0,100)?{date:a.date,pushups:a.pushups,situps:a.situps,runSeconds:a.runSeconds,score:a.score}:null;
+    const pfra=isObject(t.pfra)&&pfraAttempt(t.pfra.previous)&&pfraAttempt(t.pfra.current)?{previous:pfraAttempt(t.pfra.previous),current:pfraAttempt(t.pfra.current)}:null;
+    const murph=isObject(t.murph)&&validDay(t.murph.date)&&integerIn(t.murph.minutes,1,60)&&(!owns(t.murph,'photoId')||recordId(t.murph.photoId))?{date:t.murph.date,minutes:t.murph.minutes,...(recordId(t.murph.photoId)?{photoId:t.murph.photoId}:{}),photoName:safeName(t.murph.photoName)}:null;
+    const book=isObject(t.book)&&validDay(t.book.date)&&label(t.book.title)&&typeof t.book.learned==='string'?{date:t.book.date,title:safeName(t.book.title),learned:t.book.learned.slice(0,3500)}:null;
+    const cookingMeals=rows('cookingMeals',r=>id(r)&&day(r)&&label(r.meal)).map(r=>({id:r.id,date:r.date,meal:safeName(r.meal)}));
+    return {cardio,pfra,social,hrpu:repsRows('hrpu',60),situps:repsRows('situps',70),murph,book,cookingMeals,cookingLearned:typeof t.cookingLearned==='string'?t.cookingLearned.slice(0,2000):''};
+  }
+  function validateWinterTracker(value){
+    checkFields(value,['cardio','pfra','social','hrpu','situps','murph','book','cookingMeals','cookingLearned'],'Winter tracker');
+    const checkRows=(key,allowed,valid)=>{
+      requireSchema(Array.isArray(value[key])&&value[key].length<=MAX_RECORDS,'Winter tracker '+key);
+      value[key].forEach(row=>{checkFields(row,allowed,'Winter tracker '+key+' entry');requireSchema(valid(row),'Winter tracker '+key+' entry');});
+      requireSchema(new Set(value[key].map(row=>row.id)).size===value[key].length,'Winter tracker duplicate IDs');
+    };
+    checkRows('cardio',['id','date','duration','type'],r=>recordId(r.id)&&validDay(r.date)&&integerIn(r.duration,30,1440)&&label(r.type)&&r.type.length<=180);
+    checkRows('social',['id','date','photoId','photoName'],r=>recordId(r.id)&&validDay(r.date)&&(!owns(r,'photoId')||recordId(r.photoId))&&(!owns(r,'photoName')||typeof r.photoName==='string'&&r.photoName.length<=180));
+    checkRows('hrpu',['id','date','reps'],r=>recordId(r.id)&&validDay(r.date)&&integerIn(r.reps,60,10000));
+    checkRows('situps',['id','date','reps'],r=>recordId(r.id)&&validDay(r.date)&&integerIn(r.reps,70,10000));
+    checkRows('cookingMeals',['id','date','meal'],r=>recordId(r.id)&&validDay(r.date)&&label(r.meal)&&r.meal.length<=300);
+    if(value.pfra!==null){checkFields(value.pfra,['previous','current'],'Winter PFRA');for(const attempt of [value.pfra.previous,value.pfra.current]){checkFields(attempt,['date','pushups','situps','runSeconds','score'],'Winter PFRA attempt');requireSchema(validDay(attempt.date)&&integerIn(attempt.pushups,0,500)&&integerIn(attempt.situps,0,500)&&integerIn(attempt.runSeconds,1,7200)&&integerIn(attempt.score,0,100),'Winter PFRA attempt');}}
+    if(value.murph!==null){checkFields(value.murph,['date','minutes','photoId','photoName'],'Winter Murph');requireSchema(validDay(value.murph.date)&&integerIn(value.murph.minutes,1,60)&&(!owns(value.murph,'photoId')||recordId(value.murph.photoId))&&(!owns(value.murph,'photoName')||typeof value.murph.photoName==='string'&&value.murph.photoName.length<=180),'Winter Murph');}
+    if(value.book!==null){checkFields(value.book,['date','title','learned'],'Winter book');requireSchema(validDay(value.book.date)&&label(value.book.title)&&value.book.title.length<=180&&typeof value.book.learned==='string'&&value.book.learned.length<=3500,'Winter book');}
+    requireSchema(typeof value.cookingLearned==='string'&&value.cookingLearned.length<=2000,'Winter cooking reflection');
+    return normalizeWinterTracker(value);
+  }
+  function trackerForBackup(value){
+    const t=normalizeWinterTracker(value);
+    return {...t,social:t.social.map(({photoId,...row})=>row),murph:t.murph?(({photoId,...row})=>row)(t.murph):null};
+  }
+  function mergeWinterTracker(local,incoming){
+    const a=normalizeWinterTracker(local),b=normalizeWinterTracker(incoming);
+    const mergeRows=(left,right)=>[...new Map([...right,...left].map(row=>[row.id,row])).values()];
+    return {cardio:mergeRows(a.cardio,b.cardio),pfra:a.pfra||b.pfra,social:mergeRows(a.social,b.social),hrpu:mergeRows(a.hrpu,b.hrpu),situps:mergeRows(a.situps,b.situps),murph:a.murph||b.murph,book:a.book||b.book,cookingMeals:mergeRows(a.cookingMeals,b.cookingMeals),cookingLearned:a.cookingLearned||b.cookingLearned};
+  }
+  const WINTER_EVIDENCE_DB='moveMixWinterEvidence_v1';
+  function winterEvidenceRequest(request){return new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||Error('Evidence storage failed'));});}
+  function openWinterEvidence(){
+    if(!('indexedDB' in window))return Promise.reject(Error('This browser does not support local picture storage.'));
+    return new Promise((resolve,reject)=>{const request=indexedDB.open(WINTER_EVIDENCE_DB,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('images'))request.result.createObjectStore('images',{keyPath:'id'});};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||Error('Could not open local picture storage'));});
+  }
+  function validWinterImage(file){return file instanceof File&&['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)&&file.size>0&&file.size<=10*1024*1024;}
+  async function saveWinterImage(id,file){const db=await openWinterEvidence();try{const tx=db.transaction('images','readwrite');tx.objectStore('images').put({id,name:file.name,type:file.type,blob:file});await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Picture save was cancelled'));});}finally{db.close();}}
+  async function getWinterImage(id){if(!id)return null;const db=await openWinterEvidence();try{return await winterEvidenceRequest(db.transaction('images').objectStore('images').get(id));}finally{db.close();}}
+  async function deleteWinterImage(id){if(!id)return;const db=await openWinterEvidence();try{const tx=db.transaction('images','readwrite');tx.objectStore('images').delete(id);await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}finally{db.close();}}
+  function clearWinterEvidence(){if(!('indexedDB' in window))return Promise.resolve();return new Promise((resolve,reject)=>{const request=indexedDB.deleteDatabase(WINTER_EVIDENCE_DB);request.onsuccess=()=>resolve();request.onerror=()=>reject(request.error||Error('Could not clear challenge pictures'));request.onblocked=()=>reject(Error('Close other Move Mix tabs before clearing challenge pictures'));});}
+  function objectiveProgress(id,sessions){
+    const t=state.winter.tracker;
+    return ({'cardio-days':new Set(t.cardio.map(row=>row.date)).size,'pfra-improvement':Number(!!t.pfra),'social-fitness':t.social.length,'hrpu-days':new Set(t.hrpu.map(row=>row.date)).size,'situp-days':new Set(t.situps.map(row=>row.date)).size,'murph':Number(!!t.murph),'move-mix-uses':sessions,'book-reading':Number(!!t.book),'healthy-cooking':t.cookingMeals.length})[id];
+  }
+  function winterSessionTimes(){return state.winter.sessions.filter(time=>{const day=localDay(new Date(time));return (!winterChallenge.from||day>=winterChallenge.from)&&(!winterChallenge.through||day<=winterChallenge.through);});}
+  function winterDialog(){
+    const sessions=winterSessionTimes().length,objectives=winterChallenge.objectives;
+    const progress=o=>{const tracked=objectiveProgress(o.id,sessions);return tracked===undefined?(o.type==='sessions'?sessions:(state.winter.manual[o.id]||0)):tracked;};
+    const done=objectives.filter(o=>progress(o)>=o.target).length,all=objectives.length>0&&done===objectives.length;
+    const awards=[[4,done>=4],[6,done>=6],['All',all]],deadlinePassed=winterChallenge.through&&localDay()>winterChallenge.through;
+    dialog('Winter 2026 Fitness Challenge',`<p>${all?'Challenge complete':done+' of '+objectives.length+' benchmarks complete'}</p><p>${deadlinePassed?'<strong>Submission deadline passed · EOD January 12, 2026.</strong>':'Complete benchmarks by EOD January 12, 2026.'}</p><p>Record each benchmark below. Written entries and dates save on this device. Evidence photos are stored locally in this browser. Nothing is uploaded.</p><button class="action primary" id="winterPacketOpen" type="button">Prepare copy/paste submission packet</button>
+      ${objectives.map(o=>`<article class="exercise"><b>${h(o.title)} · ${progress(o)} / ${o.target} ${h(o.unit||'')}</b><small>${h(o.detail)}</small>${winterTrackerCard(o.id,progress(o))}</article>`).join('')}
+      <h3>Challenge medallions</h3>${awards.map(([name,earned])=>`<p>${earned?'🏅 Earned':'Locked'} · ${name} objectives</p>`).join('')}`);
+    $('#winterPacketOpen').onclick=winterPacketDialog;
+    renderWinterHome();
+    $('#ptBody').querySelectorAll('[data-objective]').forEach(input=>input.onchange=()=>{if(!input.reportValidity()||!Number.isSafeInteger(input.valueAsNumber))return;state.winter.manual[input.dataset.objective]=input.valueAsNumber;if(save())winterDialog();});
+    bindWinterTrackerForms();
+  }
+  function winterTrackerCard(id,progress){
+    const t=state.winter.tracker,rows=(key,render)=>t[key].map(row=>`<div class="record">${render(row)} <button class="ghost" type="button" data-winter-remove="${key}" data-entry-id="${h(row.id)}">Delete</button></div>`).join('')||'<p class="note">No entries yet.</p>';
+    const date=`<input type="date" name="date" value="${localDay()}" required>`;
+    const number=(name,label,min,max)=>`<label>${label}<input type="number" name="${name}" min="${min}" max="${max}" step="1" required></label>`;
+    const photo=(name,label)=>`<label>${label}<input type="file" name="${name}" accept="image/png,image/jpeg,image/webp,image/gif" required></label>`;
+    const form=(formId,contents,button)=>`<form id="${formId}">${contents}<button class="action" type="submit">${button}</button><p class="note" data-form-status role="status"></p></form>`;
+    if(id==='cardio-days')return `<h4>Cardio sessions · ${progress} / 15 days</h4>${form('winterCardioForm',`<label>Date${date}</label>${number('duration','Duration in minutes',30,1440)}<label>Exercise type<input name="type" maxlength="120" required placeholder="Run, cycling, swimming…"></label>`,'Save cardio day')}${rows('cardio',r=>`${h(r.date)} · ${r.duration} minutes · ${h(r.type)}`)}`;
+    if(id==='pfra-improvement'){
+      const attempt=(key,title)=>`<h4>${title}</h4><label>Date<input type="date" name="${key}Date" value="${localDay()}" required></label>${number(key+'Pushups','Push-up repetitions',0,500)}${number(key+'Situps','Sit-up repetitions',0,500)}<div class="logfields"><label>2-mile minutes<input type="number" name="${key}RunMin" min="0" max="120" step="1" required></label><label>2-mile seconds<input type="number" name="${key}RunSec" min="0" max="59" step="1" required></label></div>${number(key+'Score','Total score',0,100)}`;
+      const saved=t.pfra?`<div class="record"><b>Previous official</b><small>${h(pfraLine(t.pfra.previous))}</small><b>New mock</b><small>${h(pfraLine(t.pfra.current))}</small><button class="ghost" type="button" id="editWinterPfra">Edit PFRA entries</button></div>`:'';
+      return `<h4>PFRA attempts</h4><p class="note">Enter the most recent official result and the new mock result. A previous 100 must remain 100 and improve reps or 2-mile time.</p>${saved}${form('winterPfraForm',attempt('previous','Previous official PFRA')+attempt('current','New mock PFRA'),'Save both PFRA attempts')}`;
+    }
+    if(id==='social-fitness')return `<h4>Social workouts · ${progress} / 5</h4>${form('winterSocialForm',`<label>Date${date}</label>${photo('picture','Selfie with workout group')}`,'Save social workout and picture')}${rows('social',r=>`${h(r.date)} · ${h(r.photoName||'Picture unavailable')}${r.photoId?'':' · picture not in backup; upload again'}`)}`;
+    if(id==='hrpu-days')return `<h4>Hand-release push-ups · ${progress} / 10 days</h4>${form('winterHrpuForm',`<label>Date${date}</label>${number('reps','Repetitions (60 minimum)',60,10000)}`,'Save push-up day')}${rows('hrpu',r=>`${h(r.date)} · ${r.reps} repetitions`)}`;
+    if(id==='situp-days')return `<h4>Sit-ups · ${progress} / 10 days</h4>${form('winterSitupsForm',`<label>Date${date}</label>${number('reps','Repetitions (70 minimum)',70,10000)}`,'Save sit-up day')}${rows('situps',r=>`${h(r.date)} · ${r.reps} repetitions`)}`;
+    if(id==='murph')return `<h4>Murph proof</h4>${t.murph?`<div class="record"><b>${h(t.murph.date)} · ${t.murph.minutes} minutes</b><small>${h(t.murph.photoName||'Screenshot unavailable')}${t.murph.photoId?'':' · picture not in backup; upload again'}</small><button class="ghost" type="button" id="editWinterMurph">Replace Murph entry</button></div>`:''}${form('winterMurphForm',`<label>Date${date}</label>${number('minutes','Completion time in minutes (60 maximum)',1,60)}${photo('picture','Fitness-app screenshot showing both runs')}`,'Save Murph date and screenshot')}`;
+    if(id==='move-mix-uses')return `<h4>Move Mix workouts · ${progress} / 5</h4><p>Completed workouts with activity are recorded automatically.</p>${sessionsList(winterSessionTimes())}`;
+    if(id==='book-reading')return `<h4>Book and lessons learned</h4>${t.book?`<div class="record"><b>${h(t.book.date)} · ${h(t.book.title)}</b><small>${h(t.book.learned)}</small><button class="ghost" type="button" id="editWinterBook">Edit book entry</button></div>`:''}${form('winterBookForm',`<label>Date<input type="date" name="date" value="${h(t.book?.date||localDay())}" required></label><label>Book title<input name="title" maxlength="240" value="${h(t.book?.title||'')}" required></label><label>What you learned and how you will apply it as an officer<textarea name="learned" maxlength="3500" rows="6" required>${h(t.book?.learned||'')}</textarea></label>`,'Save book and reflection')}`;
+    if(id==='healthy-cooking')return `<h4>Meals prepared · ${progress} / 3</h4>${form('winterMealForm',`<label>Date${date}</label><label>Meal description<input name="meal" maxlength="300" required placeholder="Describe the meal"></label>`,'Save meal')}${rows('cookingMeals',r=>`${h(r.date)} · ${h(r.meal)}`)}<label>What you learned, what you can stop, and what you can improve<textarea id="winterCookingLearned" rows="4" maxlength="2000">${h(t.cookingLearned)}</textarea></label><p class="note" id="winterCookingStatus" role="status">Reflection saves on this device as you type.</p>`;
+    return otypeFixtureInput(id,progress);
+  }
+  function otypeFixtureInput(id,progress){return `<label>Recorded progress<input data-objective="${h(id)}" type="number" min="0" step="1" value="${progress}"></label>`;}
+  function pfraLine(a){return `${a.date} · HRPU ${a.pushups} · sit-ups ${a.situps} · 2-mile ${Math.floor(a.runSeconds/60)}:${String(a.runSeconds%60).padStart(2,'0')} · score ${a.score}`;}
+  function sessionsList(times){return times.length?times.map(time=>`<p class="record">${h(localDay(new Date(time)))}</p>`).join(''):'<p class="note">Completed workouts will appear here automatically.</p>';}
+  function bindWinterTrackerForms(){
+    const submit=(id,handler)=>{const el=$('#'+id);if(el)el.onsubmit=async e=>{e.preventDefault();const status=el.querySelector('[data-form-status]');try{await handler(new FormData(el));if(save())winterDialog();else if(status)status.textContent='Could not save. Keep this page open and retry.';}catch(error){if(status)status.textContent=error.message||'Could not save this entry.';}};};
+    const tracker=state.winter.tracker;
+    submit('winterCardioForm',async fd=>{const date=String(fd.get('date'));if(tracker.cardio.some(row=>row.date===date))throw Error('Cardio progress needs 15 separate dates. Delete or edit the existing date entry.');tracker.cardio.push({id:newRecordId(),date,duration:Number(fd.get('duration')),type:String(fd.get('type')).trim()});});
+    submit('winterPfraForm',async fd=>{const attempt=key=>({date:String(fd.get(key+'Date')),pushups:Number(fd.get(key+'Pushups')),situps:Number(fd.get(key+'Situps')),runSeconds:Number(fd.get(key+'RunMin'))*60+Number(fd.get(key+'RunSec')),score:Number(fd.get(key+'Score'))});const previous=attempt('previous'),current=attempt('current');if(previous.runSeconds<1||current.runSeconds<1)throw Error('Enter a valid 2-mile time.');if(previous.score<100&&current.score<=previous.score)throw Error('The mock PFRA total score must improve on the official score.');if(previous.score===100&&(current.score!==100||current.pushups<=previous.pushups&&current.situps<=previous.situps&&current.runSeconds>=previous.runSeconds))throw Error('Maintain 100 and improve push-ups, sit-ups, or 2-mile time.');tracker.pfra={previous,current};});
+    submit('winterSocialForm',async fd=>{const file=fd.get('picture');if(!validWinterImage(file))throw Error('Select a PNG, JPEG, WebP, or GIF group selfie under 10 MB.');const id=newRecordId();await saveWinterImage(id,file);tracker.social.push({id:newRecordId(),date:String(fd.get('date')),photoId:id,photoName:file.name});});
+    submit('winterHrpuForm',async fd=>{const date=String(fd.get('date'));if(tracker.hrpu.some(row=>row.date===date))throw Error('Record one qualifying push-up entry per separate day.');tracker.hrpu.push({id:newRecordId(),date,reps:Number(fd.get('reps'))});});
+    submit('winterSitupsForm',async fd=>{const date=String(fd.get('date'));if(tracker.situps.some(row=>row.date===date))throw Error('Record one qualifying sit-up entry per separate day.');tracker.situps.push({id:newRecordId(),date,reps:Number(fd.get('reps'))});});
+    submit('winterMurphForm',async fd=>{const file=fd.get('picture');if(!validWinterImage(file))throw Error('Select a PNG, JPEG, WebP, or GIF screenshot under 10 MB.');const id=newRecordId();await saveWinterImage(id,file);tracker.murph={date:String(fd.get('date')),minutes:Number(fd.get('minutes')),photoId:id,photoName:file.name};});
+    submit('winterBookForm',async fd=>tracker.book={date:String(fd.get('date')),title:String(fd.get('title')).trim(),learned:String(fd.get('learned')).trim()});
+    submit('winterMealForm',async fd=>tracker.cookingMeals.push({id:newRecordId(),date:String(fd.get('date')),meal:String(fd.get('meal')).trim()}));
+    const learned=$('#winterCookingLearned');if(learned)learned.oninput=()=>{tracker.cookingLearned=learned.value;save();};
+    $('#ptBody').querySelectorAll('[data-winter-remove]').forEach(button=>button.onclick=async()=>{const key=button.dataset.winterRemove,row=tracker[key].find(item=>item.id===button.dataset.entryId);if(row?.photoId)await deleteWinterImage(row.photoId);tracker[key]=tracker[key].filter(item=>item.id!==button.dataset.entryId);if(save())winterDialog();});
+    $('#editWinterPfra')?.addEventListener('click',()=>{tracker.pfra=null;save();winterDialog();});
+    $('#editWinterMurph')?.addEventListener('click',async()=>{if(tracker.murph?.photoId)await deleteWinterImage(tracker.murph.photoId);tracker.murph=null;save();winterDialog();});
+    $('#editWinterBook')?.addEventListener('click',()=>{tracker.book=null;save();winterDialog();});
+  }
+  function winterPacketText(){
+    const t=state.winter.tracker,lines=['WINTER 2026 FITNESS CHALLENGE SUBMISSION','Cadet: '+(state.cadetName||'[enter name]'),''];
+    lines.push('CARDIOVASCULAR ENDURANCE',...t.cardio.map(row=>`${row.date} — ${row.duration} minutes — ${row.type}`),'');
+    lines.push('PFRA IMPROVEMENT',t.pfra?`Previous official: ${pfraLine(t.pfra.previous)}`:'Previous official: [enter both PFRA attempts]',t.pfra?`New mock: ${pfraLine(t.pfra.current)}`:'New mock: [enter both PFRA attempts]','');
+    lines.push('SOCIAL FITNESS',...t.social.map(row=>`${row.date} — selfie: ${row.photoName||'picture unavailable'}`),'');
+    lines.push('HAND-RELEASE PUSH-UPS',...t.hrpu.map(row=>`${row.date} — ${row.reps} repetitions`),'');
+    lines.push('SIT-UPS',...t.situps.map(row=>`${row.date} — ${row.reps} repetitions`),'');
+    lines.push('MURPH',t.murph?`${t.murph.date} — ${t.murph.minutes} minutes — screenshot: ${t.murph.photoName||'picture unavailable'}`:'[enter date and attach run screenshot]','');
+    lines.push('MOVE MIX',...winterSessionTimes().map(time=>localDay(new Date(time))),'');
+    lines.push('BOOK READING',t.book?`${t.book.date} — ${t.book.title}`:'[enter date and book title]',t.book?.learned||'[enter lessons learned]','');
+    lines.push('HEALTHY COOKING',...t.cookingMeals.map(row=>`${row.date} — ${row.meal}`),t.cookingLearned||'[enter what you learned, can stop, and can improve]','');
+    const legacy=Object.entries(state.winterPacketDraft||{}).filter(([key,value])=>key!=='cadetName'&&value);
+    if(legacy.length)lines.push('Earlier saved packet notes',...legacy.map(([key,value])=>`${key}: ${value}`),'');
+    lines.push('Attach all five social workout selfies and the fitness-app screenshot showing both Murph runs. Review these answers and attach the pictures in the official form.');
+    return lines.join('\n');
+  }
+  function renderWinterPacketText(){const output=$('#winterPacketCopy');if(output)output.value=winterPacketText();}
+  function winterPacketDialog(){
+    const t=state.winter.tracker,photoNames=[...t.social.map(row=>`${row.photoName||'selfie'}${row.photoId?'':' (reattach; picture is not on this device)'}`),...(t.murph?.photoName?[`${t.murph.photoName}${t.murph.photoId?'':' (reattach; picture is not on this device)'}`]:[])];
+    dialog('Winter Challenge submission packet',`<p>This packet uses the dated tracker entries and saved reflections. Copy its text into the matching questions in the official submission form when it is available. Browser security prevents this page from filling another website automatically.</p><p>Pictures saved with social workouts and Murph are kept locally in this browser and embedded in the downloaded packet. Pictures do not transfer through JSON backups; re-upload them after restoring on another device. No data is uploaded. The downloaded file contains private fitness answers and photos; store it securely. Tracker text is included in JSON backups; picture files are not.</p><p>${photoNames.length?'Saved pictures: '+h(photoNames.join(', ')):'No evidence pictures have been saved yet.'}</p><h3>Copy-ready packet text</h3><textarea id="winterPacketCopy" rows="16" readonly aria-label="Copy-ready challenge submission packet">${h(winterPacketText())}</textarea><p id="winterPacketStatus" class="note" role="status"></p><button class="action primary" id="copyWinterPacket" type="button">Copy packet text</button><button class="action" id="downloadWinterPacket" type="button">Download packet with saved pictures</button>`);
+    $('#copyWinterPacket').onclick=async()=>{
+      let copied=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(winterPacketText());copied=true;}}catch{}
+      if(!copied){const area=$('#winterPacketCopy');area.focus();area.select();try{copied=document.execCommand('copy');}catch{copied=false;}}
+      $('#winterPacketStatus').textContent=copied?'Packet text copied. Paste it into the matching form questions.':'Select the packet text above and copy it into the form.';
+    };
+    $('#downloadWinterPacket').onclick=async()=>{
+      const refs=[...t.social.map(row=>({id:row.photoId,label:'Social fitness selfie',name:row.photoName})),...(t.murph?[{id:t.murph.photoId,label:'Murph run proof screenshot',name:t.murph.photoName}]:[])];
+      try{
+        const stored=[];for(const ref of refs){const image=await getWinterImage(ref.id);if(image?.blob)stored.push({blob:image.blob,name:ref.name||image.name,label:ref.label});}
+        const embedded=await Promise.all(stored.map(item=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(`<figure><img alt="${h(item.label)}" src="${reader.result}"><figcaption>${h(item.label)} · ${h(item.name)}</figcaption></figure>`);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(item.blob);} )));
+        const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Winter 2026 Fitness Challenge packet</title><style>body{font:16px system-ui;max-width:850px;margin:2rem auto;padding:0 1rem;color:#18221a}pre{white-space:pre-wrap;font:inherit}figure{margin:1rem 0}img{max-width:100%;height:auto}figcaption{font-size:.9rem;color:#465746}</style><h1>Winter 2026 Fitness Challenge submission packet</h1><pre>${h(winterPacketText())}</pre><h2>Evidence pictures</h2>${embedded.join('')||'<p>No saved pictures were available on this device.</p>'}</html>`;
+        downloadFile('Winter_2026_Challenge_Packet.html',html,'text/html');$('#winterPacketStatus').textContent='Local packet downloaded with '+stored.length+' pictures embedded. Nothing was uploaded.';
+      }catch(error){$('#winterPacketStatus').textContent='Could not prepare packet: '+h(error.message||error);}
+    };
+  }
+  function ptElapsed(){return state.intervalStart?(Date.now()-state.intervalStart)/1000:null;}
+  function logPtEvent(type,name,seconds){
+    if(state.mode!=='pt'||!state.ptSession)return;
+    state.ptSession.events.push({eventId:newRecordId(),type,name,seconds:seconds===null?null:Math.max(0,Math.round(seconds))});
+  }
+  function setupBuddy(){
+    const draft=state.buddyDraft;
+    return draft?.date===localDay()?draft:null;
+  }
+  function renderBuddy(){
+    const draft=setupBuddy();
+    $('#teamSize').value=draft?.size||1;$('#buddySetup').hidden=!draft;
+    $('#buddyName').value=draft?.name||'';$('#buddyClass').value=draft?.classification||'';
+  }
+  function changeBuddy(){
+    const size=Number($('#teamSize').value);
+    state.buddyDraft=size===1?null:{date:localDay(),size,name:$('#buddyName').value.trim(),
+      classification:$('#buddyClass').value,assessment:setupBuddy()?.assessment||{hrpu:null,situps:null}};
+    $('#buddySetup').hidden=size===1;
+    if(size===1&&partner)clearPartner(true);
+    save();
+  }
+  function todayScores(){
+    return state.dailyAssessments[localDay()]||{hrpu:null,situps:null};
+  }
+  function scoreFields(scores,prefix='score'){
+    return [['hrpu','One-minute hand-release push-ups'],['situps','One-minute sit-ups']].map(([key,title])=>
+      `<label>${title}<input type="number" min="0" step="1" inputmode="numeric" id="${prefix}-${key}" value="${h(scores[key]??'')}"></label>`).join('');
+  }
+  function readScores(prefix='score'){
+    const result={};
+    for(const key of ['hrpu','situps']){
+      const input=$('#'+prefix+'-'+key);
+      if(!input.reportValidity())return null;
+      result[key]=input.value===''?null:input.valueAsNumber;
+      if(result[key]!==null&&!Number.isSafeInteger(result[key])){alert('Use a whole repetition count.');return null;}
+    }
+    return result;
+  }
+  function editAssessment(){
+    const date=localDay(),buddy=activeWorkout()?state.ptSession?.buddy:setupBuddy();
+    const days=Object.keys(state.dailyAssessments).sort().reverse();
+    const history=days.length?'<details><summary>Previous scores on this phone</summary><ul>'+days.map(day=>{
+      const scores=state.dailyAssessments[day];
+      return `<li>${h(day)} · HRPU ${h(scores.hrpu??'—')} · Sit-ups ${h(scores.situps??'—')}</li>`;
+    }).join('')+'</ul></details>':'';
+    dialog('Today’s PT assessment',`<p>${h(state.cadetName)} · ${date}</p>${scoreFields(todayScores())}${buddy?'<h3>Buddy · '+h(buddy.name||'Partner')+'</h3>'+scoreFields(buddy.assessment,'buddyScore'):''}<button class="action primary" id="saveScores">Save scores</button>${history}`);
+    $('#saveScores').onclick=()=>{
+      const scores=readScores();if(!scores)return;
+      if(buddy){const other=readScores('buddyScore');if(!other)return;buddy.assessment=other;}
+      state.dailyAssessments[date]=scores;
+      if(activeWorkout()&&state.ptSession?.date===date)state.ptSession.assessment={...scores};
+      if(save())$('#ptDialog').close();
+    };
+  }
+  // Each adapter owns its report contract. A future service must acknowledge the
+  // same id before a queued record can be marked received.
+  function queueAttendance(report){
+    persistPending(state.attendanceReports,report);
+  }
+  function queueFeedback(report){
+    persistPending(state.feedbackReports,report);
+  }
+  function persistPending(collection,report){
+    report.status='pending';
+    if(!collection.some(row=>row.id===report.id))collection.push(report);
+    const saved=save();
+    if(saved){$('#attendanceReminder').hidden=!$('#session').hidden||!state.attendanceReports.some(row=>row.status==='draft');renderAttendanceHome();}
+    $('#reportStatus').textContent=saved
+      ?'Pending on this device. The reporting system has not received this report.'
+      :'Could not save. Keep this page open and retry.';
+    if(saved){
+      const preview=document.createElement('details'),title=document.createElement('summary'),data=document.createElement('pre');
+      title.textContent='Inspect saved reporting data';
+      data.textContent=JSON.stringify(report.sessionId?collection.filter(row=>row.sessionId===report.sessionId):report,null,2);
+      preview.append(title,data);$('#reportStatus').append(preview);
+    }
+  }
+  function renderAttendanceHome(){
+    const rows=state.attendanceReports.filter(r=>r.id===r.sessionId);
+    const drafts=rows.filter(r=>r.status==='draft').length;
+    $('#attendanceHomeSummary').textContent=rows.length?`${rows.length} PT session${rows.length===1?'':'s'} · ${drafts} draft${drafts===1?'':'s'}`:'No PT attendance saved yet';
+  }
+  function attendanceList(){
+    const rows=state.attendanceReports.filter(r=>r.id===r.sessionId).reverse();
+    dialog('Attendance records',rows.length?rows.map(r=>`<p><button class="action" data-report="${h(r.id)}">${h(r.date)} · ${h(r.name)} · ${h(r.status)}</button></p>`).join(''):'<p>Finish or end an organized PT workout to review attendance.</p>');
+    $('#ptBody').querySelectorAll('[data-report]').forEach(b=>b.onclick=()=>reviewAttendance(b.dataset.report));
+  }
+  function buddyActivityFields(events,completed){
+    return events.map((e,i)=>{
+      const entry=completed.find(b=>b.eventId===e.eventId);
+      return `<div class="record"><label><span><input style="width:auto" type="checkbox" data-buddy-event="${i}" ${entry?'checked':''}> ${h(e.name)} · ${h(e.type)}</span></label>
+        <label>Buddy seconds (optional)<input type="number" min="0" step="1" id="buddyTime-${i}" value="${h(entry?.seconds??'')}"></label></div>`;
+    }).join('');
+  }
+  function reviewAttendance(id){
+    const r=state.attendanceReports.find(row=>row.id===id);if(!r)return;
+    const buddy=state.attendanceReports.find(row=>row.sessionId===id&&row.id!==id);
+    const buddyReview=buddy?`<h3>Buddy attendance · ${h(buddy.classification)}</h3>
+      <label>Buddy’s first and last name<input id="buddyReportName" maxlength="160" value="${h(buddy.name)}"></label>
+      ${scoreFields(buddy.assessment,'buddyScore')}<label>Buddy workout status<select id="buddyCompletion"><option>completed</option><option>ended early</option></select></label>
+      <p>Confirm activities completed by your buddy. Clear any they missed. Adjust the shared clock times or leave unmeasured times blank.</p>
+      ${buddyActivityFields(r.events,buddy.events)}`:'';
+    dialog(buddy?'Review attendance for both cadets':'Review attendance',`<p>${h(r.date)} · ${h(r.classification)} · ${h(r.completion)} · ${h(r.elapsedSeconds)} seconds elapsed</p><label>Cadet name<input id="reportName" maxlength="160" value="${h(r.name)}"></label>${scoreFields(r.assessment)}
+      <h3>Completed activities</h3>${r.events.length?'<ul>'+r.events.map(e=>`<li>${h(e.type)} · ${h(e.name)}${e.seconds===null?'':' · '+h(e.seconds)+' s'}</li>`).join('')+'</ul>':'<p>No completed activities recorded.</p>'}
+      ${buddyReview}<small>Session ${h(r.id)} · Move Mix ${h(r.version)}</small><p>Excel reporting is pending. Save your reviewed report on this device.</p><button class="action primary" id="queueAttendance">${buddy?'Save both reports for submission':'Save for submission'}</button><p role="status" id="reportStatus"></p>`);
+    if(buddy)$('#buddyCompletion').value=buddy.completion;
+    $('#queueAttendance').onclick=()=>{
+      const name=$('#reportName').value.trim(),scores=readScores();if(!scores)return;
+      if(!validName(name)){alert('Enter first and last name.');return;}
+      if(buddy){
+        const otherName=$('#buddyReportName').value.trim(),otherScores=readScores('buddyScore');
+        if(!otherScores)return;
+        if(!validName(otherName)){alert('Enter your buddy’s first and last name.');return;}
+        const completed=[];
+        for(const box of $('#ptBody').querySelectorAll('[data-buddy-event]:checked')){
+          const index=Number(box.dataset.buddyEvent),input=$('#buddyTime-'+index);
+          if(!input.reportValidity())return;
+          const seconds=input.value===''?null:input.valueAsNumber;
+          if(seconds!==null&&!Number.isSafeInteger(seconds)){alert('Enter whole seconds or leave the buddy time blank.');return;}
+          completed.push({...r.events[index],seconds});
+        }
+        Object.assign(buddy,{name:otherName,assessment:otherScores,completion:$('#buddyCompletion').value,
+          events:completed,status:'pending'});
+      }
+      r.name=name;r.assessment=scores;
+      // A later session on the same day may have its own assessment.
+      if(!state.attendanceReports.some(row=>row.date===r.date&&row.started>r.started)){
+        state.dailyAssessments[r.date]={...scores};
+      }
+      queueAttendance(r);
+    };
+  }
+  function feedbackDialog(id){
+    const r=state.feedbackReports.find(row=>row.id===id)||{id:newRecordId(),name:state.cadetName,category:'General feedback',description:'',section:'',version:APP_VERSION,time:new Date().toISOString()};
+    dialog('Feedback and bug reports',`<p>${h(r.time)} · Move Mix ${h(r.version)}</p><label>Name (optional)<input id="fbName" maxlength="160" value="${h(r.name)}"></label>
+      <label>Category<select id="fbCategory">${['Bug report','Improvement suggestion','Exercise suggestion','General feedback'].map(c=>`<option>${c}</option>`).join('')}</select></label>
+      <label>Application section<input id="fbSection" maxlength="160" value="${h(r.section)}"></label><label>Description<textarea id="fbDescription" maxlength="4000" required>${h(r.description)}</textarea></label>
+      <p>Excel reporting is pending. Save feedback locally for review.</p><button id="queueFeedback" class="action primary">Save feedback for submission</button><p role="status" id="reportStatus"></p>
+      ${state.feedbackReports.map((item,i)=>`<button class="ghost" data-fb="${i}">Review ${h(item.category)} · ${h(item.time)}</button>`).join('')}`);
+    $('#fbCategory').value=r.category;
+    $('#ptBody').querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>feedbackDialog(state.feedbackReports[Number(b.dataset.fb)].id));
+    $('#queueFeedback').onclick=()=>{
+      const description=$('#fbDescription').value.trim();if(!description){alert('Enter a description.');return;}
+      Object.assign(r,{name:$('#fbName').value.trim(),category:$('#fbCategory').value,section:$('#fbSection').value.trim(),description});
+      queueFeedback(r);
+    };
+  }
+  function correctStation(){
+    dialog('Rejoin your rotation',`<label>Assigned starting location<select id="correctStart">${stationOptions()}</select></label><label>Exercise number<input id="correctRound" type="number" min="1" max="50000" value="${state.round+1}"></label><button class="action" id="applyStation">Go to exercise</button>`);
+    $('#correctStart').value=state.ptStart;
+    $('#applyStation').onclick=()=>{
+      const round=Number($('#correctRound').value);
+      if(!integerIn(round,1,50000)){alert('Enter a whole exercise number from 1 to 50000.');return;}
+      state.ptStart=$('#correctStart').value;state.round=round-1;
+      state.focusSlot=state.place==='SFH'?1+stationList().findIndex(s=>s.id===state.ptStart)%3:0;
+      state.current=nextMove();state.feedback=initialFeedback();state.moveEnd=0;state.runEnd=0;
+      $('#ptDialog').close();clearInterval(tick);
+      if(state.current)beginTransition('move');
+      else{state.stage='stationHold';save();showSession();}
+    };
+  }
   function load(){
     let saved={};
     try {
@@ -583,7 +1015,12 @@
       console.warn('Move Mix could not open its saved data.',e);
       $('#storageStatus').textContent='Saved data could not be opened. The stored copy is protected from writes.';
     }
+    if(owns(saved,'profile'))saved.profile=migrateProfile(saved.profile);
     const result={...freshState(),...saved};
+    result.winter={...freshState().winter,...(isObject(saved.winter)?saved.winter:{})};
+    result.winter.tracker=normalizeWinterTracker(saved.winter?.tracker);
+    result.winterPacketDraft=Object.create(null);
+    for(const field of winterPacketFields){const value=saved.winterPacketDraft?.[field.key];result.winterPacketDraft[field.key]=typeof value==='string'?value.slice(0,12000):'';}
     const recovery=isObject(saved.legacyRecovery)?{...saved.legacyRecovery}:{};
     configuredSettings = new Set(settingKeys.filter(key => Array.isArray(saved.configuredSettings)
       ? saved.configuredSettings.includes(key) && settingValid(key,saved[key])
@@ -607,7 +1044,7 @@
     result.workoutActivity=validCalendarActivity(saved.workoutActivity)?saved.workoutActivity:{runs:0,circuits:[]};
     result.partnerSession=!!saved.partnerSession && activeWorkout(saved.stage);
     for(const key of ['partnerProfile','partnerResults','pendingPartnerTransfer'])delete result[key];
-    result.profile=result.profile==='200'?'200':'100';
+    result.profile=result.profile==='BCL'?'BCL':'BC';
     const savedInjuries=Array.isArray(saved.injuries)?saved.injuries:[{area:saved.injuryArea,part:saved.injuryPart}];
     result.injuries=savedInjuries.filter(item=>isObject(item)&&typeof item.area==='string'&&owns(injuryParts,item.area))
       .map(({area,part})=>({area,part:injuryParts[area].some(([id])=>id===part)?part:'all'}));
@@ -974,7 +1411,7 @@
     <h3>Update PFRA score</h3><p class="note">Enter your actual Air Force PFRA results. This app does not calculate an official score; enter the score reported to you. Use the same testing protocol for meaningful comparisons.</p><div class="logfields"><label>Test date<input id="pfraDate" type="date" value="${localDay()}"></label><label>2-mile minutes<input id="pfraMinutes" type="number" min="0" max="120" step="1" inputmode="numeric"></label><label>2-mile seconds (0–59)<input id="pfraSeconds" type="number" min="0" max="59" step="1" inputmode="numeric"></label><label>2-min hand-release push-ups<input id="pfraPushups" type="number" min="0" max="300" step="1" inputmode="numeric"></label><label>1-min sit-ups<input id="pfraSitups" type="number" min="0" max="200" step="1" inputmode="numeric"></label><label>Height (in)<input id="pfraHeight" type="number" min="30" max="100" step="0.1" inputmode="decimal" value="${h(last(ms)?.height||'')}"></label><label>Waist (in)<input id="pfraWaist" type="number" min="10" max="90" step="0.1" inputmode="decimal" value="${h(last(ms)?.waist||'')}"></label><label>Official PFRA score (optional)<input id="pfraScore" type="number" min="0" max="100" step="0.1" inputmode="decimal"></label></div><button class="action primary" id="savePFRA" type="button">Save PFRA result</button>
     ${progressTable('PFRA history and growth',pRows)}
     <h3>Performance history</h3><p class="note">${perf} recorded exercise entries. Personal bests are tracked separately for each exercise variation.</p><div style="overflow-x:auto;max-height:220px;overflow-y:auto"><table class="summary-table"><thead><tr><th>Date</th><th>Movement</th><th>Result</th></tr></thead><tbody>${state.performanceLog.slice(-30).reverse().map(r=>`<tr><td>${dateLabel(r.date)}</td><td>${h(r.name||r.id)}</td><td>${h(r.reps??r.seconds??r.drops??'—')} ${performanceUnit(r.metric)}${r.weight!==undefined?' · '+h(r.weight)+' lb':''}</td></tr>`).join('')||'<tr><td colspan="3">No records</td></tr>'}</tbody></table></div>
-    <h3>Backup &amp; restore</h3><p class="note">JSON backs up completed workout history, performance, PFRA results, measurements, goals, preferences and the calendar. It excludes injury restrictions, unfinished workouts and pending partner transfers. Backups are readable files containing private data. Choose a local folder to keep the file off cloud storage. CSV is for spreadsheet analysis.</p><div class="actions"><button class="action primary" id="exportJSON" type="button">Export JSON backup</button><button class="action" id="exportCSV" type="button">Export CSV</button></div><label class="record" style="display:block">Import JSON backup<input id="importJSON" type="file" accept=".json,application/json" style="display:block;margin-top:8px;max-width:100%"></label><p class="note" id="importStatus">Import adds missing records and updates matching IDs only when the imported record is newer. Preview before confirming.</p>
+    <h3>Backup &amp; restore</h3><p class="note">JSON backs up completed workout history, performance, PFRA results, measurements, goals, preferences and the calendar. It also includes your daily scores and Winter Challenge progress. The Winter Challenge packet draft and selected evidence pictures are excluded. Names, attendance and feedback reports, buddy information, injuries and unfinished workouts stay outside the backup. Backups are readable files containing private data. Choose a local folder to keep the file off cloud storage. CSV is for spreadsheet analysis.</p><div class="actions"><button class="action primary" id="exportJSON" type="button">Export JSON backup</button><button class="action" id="exportCSV" type="button">Export CSV</button></div><label class="record" style="display:block">Import JSON backup<input id="importJSON" type="file" accept=".json,application/json" style="display:block;margin-top:8px;max-width:100%"></label><p class="note" id="importStatus">Import adds missing records and updates matching IDs only when the imported record is newer. Preview before confirming.</p>
     <h3>Reset all data</h3><p class="note">Delete your saved workouts, records and preferences from this browser.</p><button class="ghost" id="hardResetBtn" type="button">Hard reset</button>`;
     renderTrainingCalendar();
     renderWorkoutBalance();
@@ -1047,6 +1484,13 @@
       const data = validateBackup(JSON.parse(await file.text()));
       const next = {...state};
       const summaries = [];
+      if(data.winter){
+        next.winter={sessions:[...new Set([...state.winter.sessions,...data.winter.sessions])],
+          manual:{...data.winter.manual,...state.winter.manual},
+          tracker:data.winter.tracker?mergeWinterTracker(state.winter.tracker,data.winter.tracker):state.winter.tracker};
+        next.dailyAssessments={...data.dailyAssessments,...state.dailyAssessments};
+        summaries.push('Winter Challenge and daily scores: fill missing local records');
+      }
       for(const key of recordCollections){
         if(!data[key])continue;
         const {rows,stats} = mergeRecords(key,state[key],data[key]);
@@ -1076,7 +1520,7 @@
   function makeBackup(){
     const settings = {};
     for(const key of configuredSettings)if(settingValid(key,state[key]))settings[key] = state[key];
-    const backup = {app:'MoveMix',format:3,exportedAt:new Date().toISOString(),settings};
+    const backup = {app:'MoveMix',format:4,exportedAt:new Date().toISOString(),settings,winter:{sessions:state.winter.sessions,manual:state.winter.manual,tracker:trackerForBackup(state.winter.tracker)},dailyAssessments:state.dailyAssessments};
     for(const key of recordCollections){
       const finished = state[key].filter(row=>key==='runLog'||!activeWorkout()||!state.sessionStarted||row.session!==state.sessionStarted);
       if((key==='runLog'||key==='calendarGoals')&&!finished.length)continue;
@@ -1134,6 +1578,15 @@
    function renderRunOptions(){const runs=availableRuns();if(!runs.some(r=>r.id===state.run))state.run=runs[0].id;}
    function assignRun(){
      const runs=availableRuns();let pool=runs;
+     if(currentStation()){
+       const offset=stationList().findIndex(s=>s.id===state.ptStart)+state.round;
+       if(state.place==='RB'){
+         const sprint=offset%2===1;
+         pool=runs.filter(r=>sprint?(r.category==='sprint'||['straightaway','hillRepeat'].includes(r.id)):(r.category==='perimeter'||r.id==='outdoorLoop'));
+         state.run=pool[Math.floor(offset/2)%pool.length].id;
+       }else state.run=runs[offset%runs.length].id;
+       return;
+     }
      if(state.mode==='pt'&&state.place==='RB'){
        const category=state.lastRBRunCategory==='perimeter'?'sprint':'perimeter';
        pool=runs.filter(r=>(r.category||(r.id==='outdoorLoop'?'perimeter':'sprint'))===category);
@@ -1510,7 +1963,8 @@ function renderTodayPlan(){
   });
   card.querySelector('[data-change-plan]').onclick=()=>{card.hidden=true;};
 }
-function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='function')showUpdateBanner();clearInterval(tick);$('#injurySetup').hidden=false;renderInjury();$('#profileSelect').value=state.profile;$('#modeSetup').hidden=false;$('#setup').hidden=false;$('#outdoorSetup').hidden=false;$('#runSetup').hidden=false;$('#session').hidden=true;$('#outdoorToggle').checked=state.outdoor;$('#lengthSelect').value=String(state.homeMinutes);$('#warmupSelect').value=String(state.homeWarmup);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;$('#homeFocus').value=state.homeFocus;renderTodayPlan();renderMode();renderRunOptions();syncRunPreferences();const active=activeWorkout();
+function setSetup(){
+    $('#attendanceReminder').hidden=!state.attendanceReports.some(row=>row.status==='draft');$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='function')showUpdateBanner();clearInterval(tick);$('#injurySetup').hidden=false;renderInjury();$('#profileSelect').value=state.profile;$('#modeSetup').hidden=false;$('#setup').hidden=false;$('#outdoorSetup').hidden=false;$('#runSetup').hidden=false;$('#session').hidden=true;$('#outdoorToggle').checked=state.outdoor;$('#lengthSelect').value=String(state.homeMinutes);$('#warmupSelect').value=String(state.homeWarmup);$('#spaceSelect').value=state.homeSpace;$('#startCategory').value=state.startCategory;$('#homeFocus').value=state.homeFocus;renderTodayPlan();renderMode();renderRunOptions();syncRunPreferences();const active=activeWorkout();
     const reconnect=active&&state.partnerSession&&!partner;
     $('#startBtn').textContent='Start workout →';
     $('#startBtn').hidden=active;
@@ -1518,10 +1972,11 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     $('#resumePaused').disabled=reconnect;
     $('#pausedWorkoutNote').textContent=reconnect?'Reimport your partner profile to continue.':'Your workout is ready to resume.';
     if(reconnect)$('#partnerStatus').textContent='Reimport your partner profile to continue this workout.';
+    for(const control of document.querySelectorAll('#partnerSetup select,#partnerSetup input'))control.disabled=active;
     $('#completedWorkoutHome').hidden=state.stage!=='done'||workoutSavePending;
     for(const control of document.querySelectorAll('#plannedRunSetup input,#injurySetup button,#injurySetup select,#modeSetup button,#setup button,#outdoorSetup input,#weightSetup input,#extraHome input,#extraHome select,#runSetup select'))control.disabled=active;
   }
-  function renderMode(){if($('#extraHome'))$('#extraHome').hidden=state.mode!=='home';if($('#partnerSetup'))$('#partnerSetup').hidden=state.mode!=='pt';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode)});$('#plannedRunSetup').hidden=state.mode!=='run';if(state.mode==='run')renderRunPlanPace();$('#homeWarmupRow').hidden=state.mode!=='home';$('#homeLengthRow').hidden=state.mode!=='home';$('#homeSpaceRow').hidden=state.mode!=='home';$('#outdoorSetup').hidden=state.mode!=='pt'||state.place==='WR';$('#setup').hidden=state.mode!=='pt';$('#weightSetup').hidden=state.mode!=='pt'||state.place!=='WR';$('#startAreaRow').hidden=state.mode==='run'||state.mode==='pt'&&state.place==='WR'||hasHomeFocus();$('#runSetup').hidden=false;renderRunOptions();renderWeightChoices()}
+  function renderMode(){renderBuddy();renderStations();if($('#extraHome'))$('#extraHome').hidden=state.mode!=='home';if($('#partnerSetup'))$('#partnerSetup').hidden=state.mode!=='pt';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode)});$('#plannedRunSetup').hidden=state.mode!=='run';if(state.mode==='run')renderRunPlanPace();$('#homeWarmupRow').hidden=state.mode!=='home';$('#homeLengthRow').hidden=state.mode!=='home';$('#homeSpaceRow').hidden=state.mode!=='home';$('#outdoorSetup').hidden=state.mode!=='pt'||state.place==='WR';$('#setup').hidden=state.mode!=='pt';$('#weightSetup').hidden=state.mode!=='pt'||state.place!=='WR';$('#startAreaRow').hidden=state.mode!=='home'||hasHomeFocus();$('#runSetup').hidden=false;renderRunOptions();renderWeightChoices()}
   const weightWods=[
     {id:'circuit',name:'Foundations Circuit',format:'3 rounds · quality over speed',moves:'10 air squats · 8 incline push-ups · 12 sit-ups · 30-sec easy bike/row',areas:['leg','arm','back','neck']},
     {id:'rowcore',name:'Row + Core',format:'12-minute alternating intervals',moves:'1 min easy/moderate rowing · 1 min dead bugs or controlled plank; repeat',areas:['arm','back','leg','neck']},
@@ -1735,7 +2190,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
       return `<tr><td>${h(row.name)}</td><td>${value||'—'}</td><td>${change}</td></tr>`;
     }).join('');
   }
-  function renderWeight(){const ids=state.weightSelected.filter(id=>allowedWods().some(w=>w.id===id));const w=weightWods.find(w=>w.id===ids[state.weightIndex]);if(!w){completeWorkout();return}$('#roundLabel').textContent=`WEIGHT ROOM · ${state.weightIndex+1} OF ${ids.length}`;$('#levelLabel').textContent='SELF-PACED';const entries=(wodExercises[w.id]||[]).map(([id,name,metric])=>`<div class="record"><strong>${h(name)}</strong>${entryFields(id,name,metric,'wod')}</div>`).join('');$('#stage').innerHTML=`<article class="card"><span class="pill">Weight room · Workout ${state.weightIndex+1} of ${ids.length}</span><h2>${h(w.name)}</h2><p class="dose">${h(w.format)}</p><p class="desc">${h(w.moves)}</p><p class="note">Optional performance log: enter total reps/time and weight for each exercise. For multiple rounds, record your best completed set consistently. Weight is in pounds.</p><div id="weightRecords">${entries}</div><div class="runmeta">Choose safe loads and follow medical restrictions. Increasing weight is not required.</div><div class="actions"><button class="action primary" id="weightNext">${state.weightIndex===ids.length-1?'Finish weight-room session':'Workout complete → Next'}</button></div></article>`;addExtras();$('#weightNext').onclick=()=>{if(!recordVisiblePerformance())return;addMuscleWork(circuitMuscles[w.id],120);if(!state.workoutActivity.circuits.includes(w.id))state.workoutActivity.circuits.push(w.id);state.weightIndex++;save();const advance=()=>{if(state.weightIndex>=ids.length)completeWorkout();else showSession()};if(hrDue())heartCheck(advance);else advance()}}
+  function renderWeight(){if(!state.intervalStart){state.intervalStart=Date.now();save();}const ids=state.weightSelected.filter(id=>allowedWods().some(w=>w.id===id));const w=weightWods.find(w=>w.id===ids[state.weightIndex]);if(!w){completeWorkout();return}$('#roundLabel').textContent=`WEIGHT ROOM · ${state.weightIndex+1} OF ${ids.length}`;$('#levelLabel').textContent='SELF-PACED';const entries=(wodExercises[w.id]||[]).map(([id,name,metric])=>`<div class="record"><strong>${h(name)}</strong>${entryFields(id,name,metric,'wod')}</div>`).join('');$('#stage').innerHTML=`<article class="card"><span class="pill">Weight room · Workout ${state.weightIndex+1} of ${ids.length}</span><h2>${h(w.name)}</h2><p class="dose">${h(w.format)}</p><p class="desc">${h(w.moves)}</p><p class="note">Optional performance log: enter total reps/time and weight for each exercise. For multiple rounds, record your best completed set consistently. Weight is in pounds.</p><div id="weightRecords">${entries}</div><div class="runmeta">Choose safe loads and follow medical restrictions. Increasing weight is not required.</div><div class="actions"><button class="action primary" id="weightNext">${state.weightIndex===ids.length-1?'Finish weight-room session':'Workout complete → Next'}</button></div></article>`;addExtras();$('#weightNext').onclick=()=>{if(!recordVisiblePerformance())return;logPtEvent('circuit',w.name,ptElapsed());state.intervalStart=Date.now();addMuscleWork(circuitMuscles[w.id],120);if(!state.workoutActivity.circuits.includes(w.id))state.workoutActivity.circuits.push(w.id);state.weightIndex++;save();const advance=()=>{if(state.weightIndex>=ids.length)completeWorkout();else showSession()};if(hrDue())heartCheck(advance);else advance()}}
   function clockMinutes(){const d=new Date();return d.getHours()*60+d.getMinutes()}
   function ptFinisherDue(){return state.mode==='pt'&&clockMinutes()>=396&&clockMinutes()<420}
   function sessionDue(){return state.mode!=='pt'&&state.stage!=='warmup'&&!state.finisher&&state.sessionEnd>0&&Date.now()>=state.sessionEnd}
@@ -1743,7 +2198,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     if(state.mode==='run')completeWorkout();
     else reachHomeGoal();
   }
-  function shouldFinish(){return !state.finisher&&ptFinisherDue()}
+  function shouldFinish(){return !state.finisher&&(state.forceFinisher||ptFinisherDue())}
   function rotationPool(pool){const exclusions=new Set(state.rotationExclusions||[]),included=pool.filter(m=>!exclusions.has(m.id));return included.length?included:pool}
   function hasHomeFocus(){
     return state.mode==='home'&&owns(stretches,state.homeFocus);
@@ -1774,6 +2229,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     return adaptivePick(primary.length?primary:pool);
   }
   function selectFirst(){
+    if(currentStation())return adaptivePick(rotationPool(eligible()));
     const options=eligible();
     if(hasHomeFocus()){
       const rotation=rotationPool(options);
@@ -1815,7 +2271,11 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     if(state.finisher)return;
     state.finisherScaled=false;
     const movement=state.mode==='home'?selectHomeFinisher():selectFinisher();
-    if(!movement){completeWorkout();return;}
+    if(!movement){
+      if(currentStation()){state.current=null;state.stage='stationHold';save();showSession();}
+      else completeWorkout();
+      return;
+    }
     state.finisher=true;
     state.moveEnd=0;
     state.current=movement;
@@ -1827,6 +2287,21 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     const toHome=returnHome===true;
     heartDialogCleanup?.();
     closeBank();
+    const didWork=state.workoutActivity.runs>0||state.workoutActivity.circuits.length>0||
+      state.history.some(row=>row.session===state.sessionStarted);
+    if(didWork&&state.sessionStarted&&!state.winter.sessions.includes(state.sessionStarted)){
+      state.winter.sessions.push(state.sessionStarted);
+    }
+    if(state.mode==='pt'&&state.ptSession){
+      const {buddy,...session}=state.ptSession;
+      if(!state.attendanceReports.some(row=>row.id===session.id)){
+        const report={...session,sessionId:session.id,status:'draft',completion:toHome?'ended early':'completed',
+          elapsedSeconds:Math.max(0,Math.round((Date.now()-session.started-state.pausedDuration)/1000))};
+        state.attendanceReports.push(report);
+        if(buddy)state.attendanceReports.push({...report,id:buddy.id,name:buddy.name,classification:buddy.classification,
+          assessment:{...buddy.assessment},events:[...report.events]});
+      }
+    }
     state.stage='done';
     state.completedHome=toHome;
     if(toHome&&state.mode==='home')state.homeFocus='all';
@@ -1867,6 +2342,8 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     }
   }
   function showHome(){
+    renderAttendanceHome();
+    renderWinterHome();
     setSetup();
     window.scrollTo(0,0);
   }
@@ -1875,7 +2352,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     const pausedDraft={stage:state.stage,movement:state.current?.id??null,values:captureWorkoutFields(workoutFields)};
     const next={...state,pausedAt:Date.now(),pausedDraft};
     if(!save(next))return;
-    pausedPartnerDraft=state.partnerSession?captureWorkoutFields(partnerFields):null;
+    pausedPartnerDraft=state.partnerSession||state.ptSession?.buddy?captureWorkoutFields(partnerFields):null;
     state=next;
     showHome();
   }
@@ -1884,7 +2361,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     const pausedFor=state.pausedAt?Math.max(0,Date.now()-state.pausedAt):0;
     const draft=state.pausedDraft;
     const next={...state,pausedAt:0,pausedDuration:state.pausedDuration+pausedFor,pausedDraft:null};
-    for(const deadline of ['warmupEnd','moveEnd','runEnd','transitionEnd','focusEnd','sessionEnd']){
+    for(const deadline of ['intervalStart','warmupEnd','moveEnd','runEnd','transitionEnd','focusEnd','sessionEnd']){
       if(next[deadline]>0)next[deadline]+=pausedFor;
     }
     if(!save(next))return;
@@ -1898,7 +2375,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
   }
   function discardCurrentWorkout(question){
     if(!activeWorkout()||!confirm(question))return;
-    const next={...state,stage:'setup',current:null,sessionStarted:0,sessionLog:[],partnerSession:false,
+    const next={...state,ptSession:null,ptStart:null,forceFinisher:false,stage:'setup',current:null,sessionStarted:0,sessionLog:[],partnerSession:false,
       pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,warmupEnd:0,moveEnd:0,runEnd:0,
       transitionEnd:0,focusEnd:0,sessionEnd:0,ptCooldownEnd:0,muscleWork:{},
       round:0,weightIndex:0,timedFinisher:false,finisher:false,finisherDone:false,finisherRun:false,workoutActivity:{runs:0,circuits:[]}};
@@ -1952,9 +2429,10 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     });
   }
   function runRestricted(){return activeInjuries().some(x=>['neck','back','leg'].includes(x.area))}
-  function eligible(){return movementBank.filter(m=>!unavailable.has(m.id)&&(!state.quiet||state.mode!=='home'||!isExplosive(m))&&(!state.recovery||state.mode!=='home'||['deadbug','bridge','hinge','snowangel'].includes(m.id))&&(state.mode==='pt'?m.where.includes(state.place):(!m.gear||state.mode==='home'&&state.gear?.includes(m.gear))&&!['Bar station','Stair station','Wall station'].includes(m.kind))&&!injuryExcluded(m))}
+  function eligible(){const station=currentStation();return movementBank.filter(m=>(!station||station.moves.includes(m.id))&&!unavailable.has(m.id)&&(!state.quiet||state.mode!=='home'||!isExplosive(m))&&(!state.recovery||state.mode!=='home'||['deadbug','bridge','hinge','snowangel'].includes(m.id))&&(state.mode==='pt'?m.where.includes(state.place):(!m.gear||state.mode==='home'&&state.gear?.includes(m.gear))&&!['Bar station','Stair station','Wall station'].includes(m.kind))&&!injuryExcluded(m))}
   function levelFor(m){return Math.max(1,Math.min(4,state.preferences[m.id]||state.level||2))}
   function nextMove(){
+    if(currentStation())return adaptivePick(rotationPool(eligible()));
     let rotation=rotationPool(eligible());
     const focused=homeFocusCandidates(rotation).filter(movement=>movement.id!==state.current?.id);
     if(focused.length){
@@ -1972,6 +2450,16 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     return adaptivePick(fresh.length?fresh:choices)||rotation[0];
   }
   function start(){
+    if(!validName(state.cadetName)){identityDialog();return;}
+    const buddy=state.mode==='pt'?setupBuddy():null;
+    if(buddy&&(!validName(buddy.name)||!['BC','BCL'].includes(buddy.classification))){
+      alert('Enter your buddy’s first and last name and classification, or select Individual.');return;
+    }
+    const station=$('#ptStation').value;
+    if(stationMode()&&!station){alert('Select your assigned starting station.');return;}
+    state.ptStart=stationMode()?station:null;
+    state.round=0;
+    state.forceFinisher=false;
     state.hrChecked=false;
     state.hrResult=null;
     unavailable.clear();
@@ -1999,7 +2487,13 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     }
 
     state.sessionStarted=Date.now();
-    state.sessionLog=[];
+    state.ptSession=state.mode==='pt'?{
+      id:newRecordId(),date:localDay(),name:state.cadetName,classification:state.profile,
+      version:APP_VERSION,started:state.sessionStarted,events:[],assessment:{...todayScores()},
+      buddy:buddy?{...buddy,id:newRecordId()}:null
+    }:null;
+    if(state.mode==='pt')state.buddyDraft=null;
+    state.sessionLog=[];state.intervalStart=0;
     state.workoutActivity={runs:0,circuits:[]};
     state.pausedAt=0;
     state.pausedDuration=0;
@@ -2028,7 +2522,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     state.finisherRun=false;
     state.round=0;
     state.activityCount=0;
-    state.focusSlot=state.mode==='pt'&&state.place==='SFH'?1+Math.floor(Math.random()*3):0;
+    state.focusSlot=state.mode==='pt'&&state.place==='SFH'?1+stationList().findIndex(s=>s.id===state.ptStart)%3:0;
     state.focusDone=false;
     state.focusEnd=0;
     state.lastRBRunCategory=null;
@@ -2058,7 +2552,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     }
     start();
   }
-  function showSession(){showUpdateBanner();$('#activeWorkoutActions').hidden=state.stage==='done';$('#pausedWorkout').hidden=true;$('#completedWorkoutHome').hidden=true;$('#splitOpen').hidden=true;$('#todayPlan').hidden=true;$('#extraHome').hidden=true;$('#partnerSetup').hidden=true;clearInterval(tick);$('#injurySetup').hidden=true;$('#modeSetup').hidden=true;$('#setup').hidden=true;$('#outdoorSetup').hidden=true;$('#runSetup').hidden=true;$('#weightSetup').hidden=true;$('#session').hidden=false;$('#roundLabel').textContent=state.stage==='done'?'WORKOUT COMPLETE':state.finisher?'FINAL FINISHER':`STATION ${state.round+1} · ${state.mode==='pt'?'PT':state.mode==='run'?'RUN WORKOUT':'AT HOME'}`;$('#levelLabel').textContent=state.current?`${(modified(state.current,levelFor(state.current))?'Modified Normal':levels[levelFor(state.current)-1]).toUpperCase()} · ${state.current.group.toUpperCase()}`:'COMPLETE';$('#bar').parentElement.hidden=true;$('#history').innerHTML=state.history.slice(-5).map(x=>`<span>${h(x.name)} · ${h(x.group)}</span>`).join('');if(state.stage==='warmup'){if(state.mode==='pt')renderPtWarmup();else if(state.mode==='run')renderRunWarmup();else renderWarmup();}else if(state.stage==='move')renderMove();else if(state.stage==='plannedRun')renderPlannedRun();else if(state.stage==='run')renderRun();else if(state.stage==='transition')renderTransition();else if(state.stage==='finisher')renderFinisher();else if(state.stage==='focus')renderFocus();else if(state.stage==='weight')renderWeight();else if(state.stage==='homeGoal')renderHomeGoal();else if(state.stage==='done')renderDone()}
+  function showSession(){$('#attendanceReminder').hidden=true;renderStationNotice();showUpdateBanner();$('#activeWorkoutActions').hidden=state.stage==='done';$('#pausedWorkout').hidden=true;$('#completedWorkoutHome').hidden=true;$('#splitOpen').hidden=true;$('#todayPlan').hidden=true;$('#extraHome').hidden=true;$('#partnerSetup').hidden=true;clearInterval(tick);$('#injurySetup').hidden=true;$('#modeSetup').hidden=true;$('#setup').hidden=true;$('#outdoorSetup').hidden=true;$('#runSetup').hidden=true;$('#weightSetup').hidden=true;$('#session').hidden=false;$('#roundLabel').textContent=state.stage==='done'?'WORKOUT COMPLETE':state.finisher?'FINAL FINISHER':`STATION ${state.round+1} · ${state.mode==='pt'?'PT':state.mode==='run'?'RUN WORKOUT':'AT HOME'}`;$('#levelLabel').textContent=state.current?`${(modified(state.current,levelFor(state.current))?'Modified Normal':levels[levelFor(state.current)-1]).toUpperCase()} · ${state.current.group.toUpperCase()}`:'COMPLETE';$('#bar').parentElement.hidden=true;$('#history').innerHTML=state.history.slice(-5).map(x=>`<span>${h(x.name)} · ${h(x.group)}</span>`).join('');if(state.stage==='warmup'){if(state.mode==='pt')renderPtWarmup();else if(state.mode==='run')renderRunWarmup();else renderWarmup();}else if(state.stage==='move')renderMove();else if(state.stage==='plannedRun')renderPlannedRun();else if(state.stage==='run')renderRun();else if(state.stage==='transition')renderTransition();else if(state.stage==='finisher')renderFinisher();else if(state.stage==='focus')renderFocus();else if(state.stage==='weight')renderWeight();else if(state.stage==='homeGoal')renderHomeGoal();else if(state.stage==='stationHold')$('#stage').innerHTML='<article class="card"><h2>Ask your PFO for an alternative</h2><p>No eligible exercise at this station. Change to an approved station or end the workout.</p></article>';else if(state.stage==='done')renderDone()}
   function renderFinisher(){renderMove()}
   const extensionMinutes=[5,10,15,20,25,30];
   function reachHomeGoal(){
@@ -2169,9 +2663,9 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     update();
     if(state.warmupEnd>Date.now())tick=setInterval(update,200);
   }
-  function renderFinisherRunChoice(){if(state.timedFinisher){finishTimedSession();return}if(state.mode==='home'||runRestricted()||selectedRun().id==='homeRest'||(state.mode==='pt'&&clockMinutes()>=420)){completeWorkout();return}const run=selectedRun();$('#stage').innerHTML=`<article class="card"><span class="pill">Finisher completed</span><h2>Optional final run</h2><p class="desc">If there's still time, complete ${h(run.label)}. Otherwise finish now — no extra run required.</p><div class="actions"><button class="action run" id="optionalRun">I have time to run →</button><button class="action primary" id="skipRun">Finish workout now</button></div></article>`;$('#optionalRun').onclick=()=>{state.finisherRun=true;state.stage='run';save();showSession()};$('#skipRun').onclick=completeWorkout}
-  function durationFor(m){return Math.max(30,Math.min(60,Number(state.durations[state.profile+':'+m.id])||(state.profile==='200'?45:35))) }
-  function modified(m,lv){return state.profile==='200'&&lv===1}
+  function renderFinisherRunChoice(){if(state.timedFinisher){finishTimedSession();return}if(state.mode==='home'||runRestricted()||selectedRun().id==='homeRest'||(state.mode==='pt'&&clockMinutes()>=420)){completeWorkout();return}const run=selectedRun();$('#stage').innerHTML=`<article class="card"><span class="pill">Finisher completed</span><h2>Optional final run</h2><p class="desc">If there's still time, complete ${h(run.label)}. Otherwise finish now — no extra run required.</p><div class="actions"><button class="action run" id="optionalRun">I have time to run →</button><button class="action primary" id="skipRun">Finish workout now</button></div></article>`;$('#optionalRun').onclick=()=>{state.finisherRun=true;state.intervalStart=Date.now();state.stage='run';save();showSession()};$('#skipRun').onclick=completeWorkout}
+  function durationFor(m){return Math.max(30,Math.min(60,Number(state.durations[state.profile+':'+m.id])||(state.profile==='BCL'?45:35))) }
+  function modified(m,lv){return state.profile==='BCL'&&lv===1}
   const modifiedNames={"squat": "Partial squats with calf raises", "lunge": "Supported reverse lunges with a bottom pause", "split": "Shallow split squats with pulses", "skaterjump": "Lateral steps with shallow squat", "bridge": "Glute bridges with two-second squeeze", "hinge": "Good mornings with slow lowering", "hamwalk": "Bridge holds with alternating heel lifts", "calfraise": "Two-leg calf raises with slow lowering", "pogo": "Small ankle bounces with controlled pauses", "pushups": "Knee push-ups with shoulder taps", "handrelease": "Knee hand-release push-ups with slow lowering", "widepush": "Knee wide push-ups with bottom pause", "plyopush": "Knee push-ups with brisk press and slow lowering", "pikepush": "Downward-dog holds with alternating heel lifts", "shouldertaps": "Kneeling shoulder taps with two-second holds", "snowangel": "Partial reverse snow angels with pauses", "superman": "Prone chest lifts with two-second holds", "situps": "Partial curl-ups with alternating cross-body reaches", "legraise": "Bent-knee raises with slow lowering", "deadbug": "Dead bug holds with alternating heel taps", "hollow": "Dead bug holds with alternating arm reaches", "sideplank": "Knee side planks with small hip dips", "bicycle": "Slow bicycle crunches with brief pauses", "burpee": "Step-back squat thrusts with calf raise on standing", "mountain": "Slow cross-body mountain climbers", "bearcrawl": "Bear holds with alternating heel lifts", "inchworm": "Short inchworms with shoulder taps", "jumpjack": "Step jacks with shallow squats", "highknees": "Marching high knees with cross-body reaches", "broadjump": "Long steps with controlled knee drive", "tuckjump": "Squat knee drives with calf raise", "pullupbar": "Active hangs with gentle scapular pulls", "wall_sit": "Shallow wall sits with alternating heel raises", "stepups": "Low step-ups with controlled knee drive"};
   function quietLevel(m,lv){
     if(state.mode!=='home'||!state.quiet)return lv;
@@ -2286,6 +2780,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     const showSwitch=!!sideSwitch&&state.moveLength>0;
     function saveSet(){
       if(!recordVisiblePerformance())return false;
+      logPtEvent('exercise',moveName(m,lv),Math.max(0,state.moveLength-Math.max(0,(state.moveEnd-Date.now())/1000)));
       trackMovement();
       state.moveEnd=0;
       state.moveSwitchSeconds=0;
@@ -2351,8 +2846,10 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
   function applyFeedback(){const m=state.current;const completedName=moveName(m,state.stage==='finisher'?finisherLevel(m):levelFor(m));const key=state.profile+':'+m.id;state.durations[key]=Math.max(30,Math.min(60,durationFor(m)+(state.feedback.effort==='easy'?5:state.feedback.effort==='hard'?-5:0)));state.easyStreak=state.easyStreak||{};state.easyStreak[m.id]=state.feedback.effort==='easy'?(state.easyStreak[m.id]||0)+1:0;let delta=state.feedback.effort==='easy'&&state.easyStreak[m.id]>=2?1:state.feedback.effort==='hard'?-1:0;if(state.feedback.balance==='hard'||state.feedback.power==='hard')delta=Math.min(delta,-1);state.preferences[m.id]=Math.max(1,Math.min(4,levelFor(m)+delta));state.history.push({id:newRecordId(),movementId:m.id,name:completedName,group:m.group,date:Date.now(),session:state.sessionStarted});state.lastGroup=m.group;if(m.group==='lower')state.lastLowerRound=state.round;state.editing=null;save()}
   function transitionDuration(){const values=Object.values(state.feedback);return values.includes('hard')?20:values.includes('easy')?10:15}
   function beginTransition(to,seconds){if(sessionDue()){finishTimedSession();return;}if(hrDue()){heartCheck(()=>beginTransition(to,seconds));return;}if(to==='run'){assignRun();state.runEnd=0;}state.transitionTo=to;state.transitionLength=seconds??transitionDuration();state.transitionEnd=Date.now()+state.transitionLength*1000;state.stage='transition';save();showSession()}
-  function finishTransition(){clearInterval(tick);if(sessionDue()){finishTimedSession();return}if(state.transitionTo!=='finisher'&&shouldFinish()){enterFinisher();return}state.stage=state.transitionTo;if(state.stage==='focus'&&!state.focusEnd)state.focusEnd=Date.now()+120000;save();showSession()}
+  function finishTransition(){clearInterval(tick);if(sessionDue()){finishTimedSession();return}if(state.transitionTo!=='finisher'&&shouldFinish()){enterFinisher();return}logPtEvent('transition',state.transitionTo,Math.min(state.transitionLength,Math.max(0,state.transitionLength-(state.transitionEnd-Date.now())/1000)));
+    state.stage=state.transitionTo;if(state.stage==='run')state.intervalStart=Date.now();if(state.stage==='focus'&&!state.focusEnd)state.focusEnd=Date.now()+120000;save();showSession()}
   function movementDestination(m){
+    if(currentStation())return currentStation().name;
     if(!m||state.mode==='home')return 'Clear workout space';
     const name=(m.id+' '+m.kind+' '+m.variants.join(' ')).toLowerCase();
     if(name.includes('pull-up')||name.includes('hang'))return 'SFH hallway pull-up bars';
@@ -2399,14 +2896,16 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
      const run=selectedRun();
      const restricted=runRestricted()||run.id==='homeRest';const optional=state.mode==='home'&&state.homeRun==='optional'&&!restricted;const timedRB=state.mode==='pt'&&state.place==='RB'&&run.id.startsWith('rb');
      if(timedRB&&!state.runEnd){state.runEnd=Date.now()+240000;save()}
-     $('#stage').innerHTML=`<article class="card"><div class="card-head"><span class="pill">${state.mode==='home'&&state.homeRun==='no'?'Rest interval':run.id==='homeRest'?'Recovery interval':'Run interval'}</span><span class="tag">${run.id==='homeRest'?'No running':timedRB?(restricted?'4-minute recovery':'4-minute run'):'Your pace'}</span></div>${timedRB?'': '<div class="runicon">↗</div>'}<h2>${state.mode==='home'&&state.homeRun==='no'&&run.id==='homeRest'?'Rest before next exercise':restricted?'Recovery / No running':h(run.label)}</h2><p class="desc">${runRestricted()?'Running is excluded for this injury selection. Follow approved recovery instructions from PT staff.':h(run.detail)}</p>${restricted?'':paceGuide(run)+distanceInput()}${restricted?'':`<div class="record"><label>How was your running pace? <select id="runFeedback"><option value="">No feedback</option><option value="fast">Too fast</option><option value="good">Good pace</option><option value="slow">Too slow</option></select></label></div>`}${timedRB?`${ring()}<p class="clocklabel" id="runStatus">4-minute interval · seconds remaining</p>`:''}${state.mode==='home'&&state.homeRun==='no'?'<div class="runmeta">Rest as long as you need, then continue to your next exercise.</div>':'<div class="runmeta">Lower-body movements are spaced out because running also loads the legs. Use a controlled effort on hills and sprints.</div>'}<div class="actions"><button class="action run" id="runDone" type="button">${state.mode==='home'&&state.homeRun==='no'&&run.id==='homeRest'?'Rest complete → Next exercise':restricted?'Continue → Next':timedRB?'Finish run → Next':'Run complete → Next'}</button>${optional?'<button class="action" id="skipHomeRun" type="button">Skip run</button>':''}<button class="action" id="backMove" type="button">Back to movement</button></div></article>`;
+     $('#stage').innerHTML=`<article class="card"><div class="card-head"><span class="pill">${state.mode==='home'&&state.homeRun==='no'?'Rest interval':run.id==='homeRest'?'Recovery interval':'Run interval'}</span><span class="tag">${run.id==='homeRest'?'No running':timedRB?(restricted?'4-minute recovery':'4-minute run'):'Your pace'}</span></div>${timedRB?'': '<div class="runicon">↗</div>'}<h2>${state.mode==='home'&&state.homeRun==='no'&&run.id==='homeRest'?'Rest before next exercise':restricted?'Recovery / No running':h(run.label)}</h2><p class="desc">${runRestricted()?'Running is excluded for this injury selection. Follow approved recovery instructions from PT staff.':h(run.detail)}</p>${restricted?'':paceGuide(run)+distanceInput()}${restricted?'':`<div class="record"><label>How was your running pace? <select id="runFeedback"><option value="">No feedback</option><option value="fast">Too fast</option><option value="good">Good pace</option><option value="slow">Too slow</option></select></label></div>`}${timedRB?`${ring()}<p class="clocklabel" id="runStatus">4-minute interval · seconds remaining</p>`:''}${state.mode==='home'&&state.homeRun==='no'?'<div class="runmeta">Rest as long as you need, then continue to your next exercise.</div>':'<div class="runmeta">Use a controlled effort. Follow the marked running lanes.</div>'}<div class="actions"><button class="action run" id="runDone" type="button">${state.mode==='home'&&state.homeRun==='no'&&run.id==='homeRest'?'Rest complete → Next exercise':restricted?'Continue → Next':timedRB?'Finish run → Next':'Run complete → Next'}</button>${optional?'<button class="action" id="skipHomeRun" type="button">Skip run</button>':''}<button class="action" id="backMove" type="button">Back to movement</button></div></article>`;
      if(timedRB){
        function update(){const left=Math.max(0,(state.runEnd-Date.now())/1000);paintRing(left,240,true);if(left===0){$('#runStatus').textContent='4 minutes complete · tap Finish run';clearInterval(tick)}}
        update();if(state.runEnd>Date.now())tick=setInterval(update,200);
      }
      const finishInterval=logRun=>{
+       if(restricted&&logRun)logPtEvent('recovery','Recovery interval',ptElapsed());
        if(!restricted&&logRun){
          if(!recordRunDistance(true))return;
+         logPtEvent('run',run.label,ptElapsed());
          saveRunFeedback(run,$('#runFeedback')?.value);
        }
        clearInterval(tick);
@@ -2419,8 +2918,12 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
        else if(shouldFinish())enterFinisher();
        else{
          state.current=nextMove();
-         if(!state.current){completeWorkout();return;}
-         beginTransition(focusDue()?'focus':'move');
+         if(!state.current){
+           if(currentStation()){state.stage='stationHold';save();showSession();}
+           else completeWorkout();
+           return;
+         }
+         beginTransition(!currentStation()&&focusDue()?'focus':'move');
        }
      };
      $('#runDone').onclick=()=>finishInterval(true);
@@ -2523,12 +3026,13 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     const rows=currentWorkoutEntries();
     const count=rows.length;
     const runMiles=milesIn(state.runLog.filter(row=>row.session===state.sessionStarted));
-    const completed=place==='WR'&&mode==='pt'?h(state.weightIndex)+' selected weight-room workouts'
+    const attendance=state.attendanceReports.find(r=>r.id===state.ptSession?.id);
+    const completed=attendance?attendance.events.filter(e=>['exercise','circuit'].includes(e.type)).length+' movement blocks and '+attendance.events.filter(e=>e.type==='run').length+' runs':place==='WR'&&mode==='pt'?h(state.weightIndex)+' selected weight-room workouts'
       : h(state.round)+' movement + run stations';
     $('#stage').innerHTML=`<article class="card done">
       <div class="emoji">✦</div>
       <span class="pill" id="workoutSaveStatus" role="status">${workoutSavePending?'Session not saved':'Session saved'}</span>
-      <h2>Workout complete.</h2>
+      <h2>${attendance?.completion==='ended early'?'Workout ended early.':'Workout complete.'}</h2>
       ${mode==='run'?(runMiles?'':'<p>No run distance logged.</p>'):`<p>You completed <strong>${completed}</strong>${state.finisherDone?' and your finisher.':'.'}</p>`}
       ${runMiles?'<p id="sessionRunMiles">'+runDistanceText(runMiles)+' this workout · '+h(weeklyRunProgress())+'</p>':''}
       ${newWorkoutMedallions()}
@@ -2541,10 +3045,12 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
           <button class="action primary" id="retryWorkoutSave" type="button">Try saving again</button>
           <button class="action" id="backupWorkout" type="button">Download workout backup</button>`:''}
         <button class="action ${workoutSavePending?'':'primary'}" id="backToHome" type="button">Back to home</button>
+        ${mode==='pt'&&state.ptSession?'<button class="action primary" id="submitAttendance">Submit Attendance</button>':''}
         <button class="action" id="workoutRecords" type="button">View records and medallions</button>
         <button class="action" id="bankDoneBtn" type="button">Review movement bank</button>
       </div>
     </article>`;
+    if($('#submitAttendance'))$('#submitAttendance').onclick=()=>reviewAttendance(state.ptSession.id);
     if(workoutSavePending){
       $('#retryWorkoutSave').onclick=()=>{
         workoutSavePending=!save();
@@ -2573,7 +3079,7 @@ function setSetup(){$('#splitOpen').hidden=false;if(typeof showUpdateBanner==='f
     const x=a.split('.').map(Number),y=b.split('.').map(Number);
     for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)-(y[i]||0)}return 0;
   }
-  function safeToUpdate(){return !activeWorkout() && !workoutSavePending && !partner && !partnerResults.length && !$('#ptCooldownModal').classList.contains('open') && !$('#stretchTimerModal').classList.contains('open');}
+  function safeToUpdate(){return !$('#ptDialog').open && !activeWorkout() && !workoutSavePending && !partner && !partnerResults.length && !$('#ptCooldownModal').classList.contains('open') && !$('#stretchTimerModal').classList.contains('open');}
   function showUpdateBanner(){
     const visible=!!availableVersion&&availableVersion!==dismissedVersion&&safeToUpdate();
     $('#updateBanner').hidden=!visible;
@@ -3849,7 +4355,12 @@ module.exports = QRCode;
 function adaptivePick(pool){if(!pool.length)return null;const pf=[...state.pfraRecords].sort((a,b)=>recordDate(b)-recordDate(a))[0]||{};const push=Math.min(integerIn(pf.pushups,0,300)?pf.pushups:40,partner?.pushups??40),sit=Math.min(integerIn(pf.situps,0,200)?pf.situps:40,partner?.situps??40);const balancedHome=state.mode==='home'&&state.homeFocus==='all',loads=balancedHome?recentMuscleLoads():{};const weighted=pool.map(m=>{const recentLoad=balancedHome?(movementMuscles[m.id]||[]).reduce((sum,muscle)=>sum+(loads[muscle]||0),0):0;return {m,w:(1+(m.id==='handrelease'&&push<40?2:0)+(m.id==='situps'&&sit<40?2:0))/(1+recentLoad*1.4)}});let n=Math.random()*weighted.reduce((a,x)=>a+x.w,0);for(const x of weighted){n-=x.w;if(n<=0)return x.m}return pool[0]}
 const movementInstructions={"squat": ["Stand with feet about shoulder width, toes slightly out.", "Bend hips and knees, then drive through the whole foot to stand.", "Keep knees tracking over toes; do not collapse inward.", "Partial: shorten depth; jump: land softly and reset; pistol: use support and a comfortable single-leg depth."], "lunge": ["Stand tall with feet hip width.", "Step backward, bend both knees, then push through the front foot to return; alternate sides.", "Keep front knee aligned with toes and torso steady.", "Assisted: hold stable support; jump/switch: change legs in the air only if you can land softly."], "split": ["Take a staggered stance with rear heel raised.", "Lower straight down and rise through the front foot; switch sides halfway.", "Avoid wobbling or pushing the front knee inward.", "Shallow: reduce depth; pulses: small controlled movements near bottom; jump: land in a stable split stance."], "skaterjump": ["Stand with knees soft and room on either side.", "Move sideways onto one leg, bringing the other behind for balance; alternate.", "Keep landing knee aligned and hips level.", "Steps/lunges: stay grounded; hops/bounds: land softly and pause if needed."], "bridge": ["Lie on your back, knees bent, feet flat.", "Brace and squeeze glutes to lift hips, then lower slowly.", "Avoid arching the lower back.", "March: alternate lifting feet; single-leg: extend one leg; hold: maintain the raised position."], "hinge": ["Stand tall with knees slightly bent.", "Push hips backward with a long spine, then squeeze glutes to stand.", "Do not round the back or twist hips.", "Single-leg: extend free leg behind; knee drive: bring it forward on return; hop: only with stable landings."], "hamwalk": ["Lie on your back with knees bent and lift hips.", "Take small heel steps away from hips, then walk back.", "Keep hips level; stop before the back arches.", "Hold: stay still; short/full: adjust distance; eccentric: slow the outward steps."], "calfraise": ["Stand near stable support, feet facing forward.", "Rise onto balls of feet, pause, lower heels slowly.", "Avoid rolling ankles outward.", "Single-leg: use one foot; slow: lengthen lowering; explosive: rise briskly without losing control."], "pogo": ["Stand upright with soft knees and feet hip width.", "Make small springy ankle-driven hops, landing quietly.", "Keep hops low and avoid stiff landings.", "Forward-backward: use small distances; single-leg: use one foot only if stable."], "pushups": ["Place hands beneath or slightly outside shoulders, brace trunk.", "Lower chest toward floor, then press back up.", "Keep hips from sagging and elbows angled back rather than flared.", "Knee: support on knees; diamond: hands close; archer: shift chest toward one hand, alternate sides."], "handrelease": ["Start in a straight-arm plank, hands near shoulders.", "Lower chest and thighs to the floor together. Lift your hands and extend your arms straight out to the sides until they are parallel with the ground. Bring your hands back beneath your shoulders, then press up as one unit.", "Avoid snaking upward or bouncing off the floor.", "Knee: support on knees; tempo: lower slowly; explosive: press briskly while maintaining control. Follow cadre instructions for official test form."], "widepush": ["Set hands slightly wider than shoulders.", "Lower chest with control and press up.", "Avoid extreme hand width or flared elbows.", "Knee: support on knees; slow: lengthen descent; explosive: press briskly, reset safely."], "plyopush": ["Start in a stable plank with hands near shoulders.", "Lower under control, then press quickly.", "Land with soft elbows and stop before losing control.", "Knee: support on knees; fast: keep hands grounded; plyometric/clap: only lift hands if you can land safely."], "pikepush": ["Place hands on floor and raise hips into an inverted V.", "Bend elbows to lower head toward floor, then press away.", "Keep neck neutral; never rest weight on head.", "Hold: keep elbows straight; deep: increase comfortable range; eccentric: lower slowly."], "shouldertaps": ["Start in a plank with feet wide for balance.", "Lift one hand to tap opposite shoulder, replace it and alternate.", "Keep hips square and minimize rocking.", "Kneeling: knees down; narrow stance: feet closer; single-leg: lift one foot only if stable."], "snowangel": ["Lie face down, forehead near floor, arms by sides.", "Sweep arms outward and overhead, then return slowly.", "Avoid shrugging or arching the back.", "Partial: shorten sweep; slow: move deliberately; hold: pause in a comfortable raised position."], "superman": ["Lie face down with neck neutral.", "Gently lift chest and/or limbs a small distance, then lower.", "Avoid forcing the lower back into a large arch.", "Chest lift: legs stay down; hold/pulses: small range; alternating: lift opposite arm and leg."], "situps": ["Lie on back with knees bent and feet supported as appropriate.", "Brace, curl torso upward, then lower under control.", "Do not pull on neck or use uncontrolled momentum.", "Partial: lift shoulders only; butterfly: soles together; V-up: raise legs and torso together. Follow cadre instructions for test form."], "legraise": ["Lie on back with arms at sides.", "Raise legs, then lower only as far as you can keep trunk stable.", "Avoid arching lower back.", "Bent-knee: bend knees; eccentric: lower slowly; hollow: maintain a braced trunk."], "deadbug": ["Lie on back, hips and knees bent, arms toward ceiling.", "Extend opposite arm and leg, return and alternate.", "Keep ribs down and lower back stable.", "Hold: stay still; extended-leg: straighten leg farther; slow: pause at extension."], "hollow": ["Lie on back and gently brace ribs toward pelvis.", "Lift shoulders and legs to a comfortable position; hold or rock as assigned.", "Stop if lower back lifts or neck strains.", "Tuck: bend knees; full: extend limbs; rocks: small controlled rocking; dead bug hold: knees above hips."], "sideplank": ["Lie on side with elbow directly beneath shoulder.", "Lift hips into a straight line and hold; switch sides halfway.", "Avoid shoulder collapse or rotating forward.", "Knee: bend bottom knee; dips: lower and raise hips; star: lift top leg if stable."], "bicycle": ["Lie on back with knees bent and hands lightly supporting head.", "Bring opposite shoulder toward knee while extending other leg; alternate.", "Do not pull neck or rush rotation.", "Slow: pause each side; extended: reach leg farther; V-sit: sit balanced and rotate torso gently."], "burpee": ["Stand with clear space around you.", "Squat, place hands down, move feet to plank, return feet and stand.", "Keep trunk braced and land softly.", "Step-back: step each foot; push-up: add controlled press; tuck jump: only if landing remains stable."], "mountain": ["Start in high plank with hands under shoulders.", "Drive one knee toward chest, return and alternate.", "Keep hips level and shoulders over hands.", "Slow: step feet; fast: increase cadence; cross-body: aim knee toward opposite elbow; add push-up only when assigned."], "bearcrawl": ["Start on hands and knees, hands beneath shoulders.", "Hover knees slightly; for crawls move opposite hand and foot together.", "Keep back level and path clear.", "Hold: stay still; forward-backward/multidirectional: take short controlled steps."], "inchworm": ["Stand with feet hip width.", "Hinge, walk hands to plank, then walk back and stand.", "Bend knees as needed; avoid sagging hips.", "Short: reduce reach; push-up: add at plank; jump: land softly after standing."], "jumpjack": ["Stand tall with arms at sides.", "Move feet apart as arms rise, then return.", "Keep knees soft and land quietly.", "Step: alternate stepping out; power: increase effort; squat: add shallow squat on wide stance."], "highknees": ["Stand tall with elbows bent.", "Alternate knee drives with opposite arm swing.", "Keep feet landing beneath hips; avoid leaning backward.", "March: no jumping; fast: increase cadence; acceleration: build speed only in clear space."], "broadjump": ["Stand with feet hip width and clear landing space.", "Hinge, swing arms and jump forward, landing with bent hips and knees.", "Reset balance before repeating; avoid locked knees.", "Long steps: no jump; pause: stabilize each landing; repeated/vertical combo: only with controlled landings."], "tuckjump": ["Stand with feet hip width and knees soft.", "Lower into a shallow squat, jump and land softly.", "Stop if landings become noisy or unstable.", "Knee drive: stand and lift one knee; jump squat: no tuck; tuck: bring knees up briefly; repeated: reset as needed."], "pullupbar": ["Grip a secure bar with clear space below.", "Start with controlled shoulders; pull elbows down to raise body, then lower.", "Avoid swinging, kipping or dropping from bar.", "Hang: hold; scapular: move shoulder blades with straight elbows; pull-up: raise chin toward bar without craning neck."], "wall_sit": ["Stand against a wall and step feet forward.", "Slide down to a comfortable knee bend and hold.", "Keep feet flat and knees aligned; breathe steadily.", "Shallow/deep: adjust depth; single-leg biased: shift some load only if stable."], "stepups": ["Face a stable low step with clear footing.", "Place whole foot on step, stand tall, then step down slowly; alternate.", "Avoid pushing off excessively or letting knee cave inward.", "Slow: control descent; knee drive: lift free knee at top without losing balance."], "dbrow": ["Support one hand on a stable surface, hinge with flat back.", "Pull dumbbell toward hip, then lower slowly; switch sides.", "Avoid twisting or shrugging.", "Choose a light load that permits full control."], "bandrow": ["Use a secure band anchor and inspect band for damage.", "Pull elbows back toward ribs, pause, return slowly.", "Avoid leaning back or letting band snap.", "Adjust resistance by changing tension safely."], "kbsquat": ["Hold kettlebell close to chest with both hands.", "Squat to comfortable depth and stand through whole foot.", "Keep trunk braced and knees aligned.", "Use a light load and stop before form deteriorates."], "benchpush": ["Place hands on a stable bench that cannot slide.", "Lower chest toward bench, then press up.", "Maintain straight trunk and controlled elbows.", "Use a higher stable surface to reduce difficulty."]};
 function demo(m,lv){const a=movementInstructions[m.id];if(!a)return '';const name=moveName(m,lv);return `<div class="runmeta instructions"><strong>${h(name)} · How to perform</strong><ol><li><b>Set up:</b> ${h(a[0])}</li><li><b>Perform:</b> ${h(a[1])}</li></ol><p><b>Form check:</b> ${h(a[2])}</p><p><b>Variation guide:</b> ${h(a[3])}</p>${modified(m,lv)?'<p><b>Modified combination:</b> Follow the movement name for the added action; perform it slowly and omit it if you cannot maintain form.</p>':''}<p><b>Effort:</b> Breathe steadily; count only controlled repetitions. Stop if pain or form breakdown occurs.</p></div>`}
-function addExtras(){const root=$('#stage article');if(!root)return;if(state.partnerSession){const fields=[...root.querySelectorAll('[data-log-id]')];for(const f of fields){const div=document.createElement('div');div.className='record';div.innerHTML=`<strong>Partner results · ${h(f.closest('.record')?.querySelector('strong')?.textContent||f.dataset.logId)}</strong><div class="logfields"><label>${performanceLabel(f.dataset.metric)}<input type="number" min="0" data-partner-id="${h(f.dataset.logId)}" data-metric="${h(f.dataset.metric)}" data-name="${h(f.closest('.record')?.querySelector('strong')?.textContent||f.dataset.logId)}"></label><label>Weight (lb)<input type="number" min="0" data-partner-weight="${h(f.dataset.logId)}"></label></div>`;f.closest('.record').after(div)}}if(state.stage==='move'||state.stage==='finisher'){const b=document.createElement('button');b.className='action';b.textContent='Equipment unavailable / substitute';root.append(b);b.onclick=()=>{const old=state.current;unavailable.add(old.id);const pool=rotationPool(eligible().filter(m=>m.group===old.group));if(!pool.length){unavailable.delete(old.id);alert('No suitable substitute in this muscle group. Ask PT staff or end the session.');return}state.current=pickHomeFocus(homeFocusCandidates(pool))||adaptivePick(pool);state.moveEnd=0;beginTransition(state.stage==='finisher'?'finisher':'move')}}}
+function addExtras(){const root=$('#stage article');if(!root)return;
+  if(state.mode==='pt'&&state.ptSession?.buddy){
+    const cue=document.createElement('p');cue.className='runmeta';
+    cue.textContent=state.ptSession.buddy.size===4?'Two-pair station: each pair takes a lane. Alternate movement and counting within each pair. Log only your buddy here.':'Buddy station: one performs the assigned movement while the other counts, then switch. Record each result separately.';
+    root.append(cue);
+  }if(state.partnerSession||state.ptSession?.buddy&&state.mode==='pt'){const fields=[...root.querySelectorAll('[data-log-id]')];for(const f of fields){const div=document.createElement('div');div.className='record';div.innerHTML=`<strong>Partner results · ${h(f.closest('.record')?.querySelector('strong')?.textContent||f.dataset.logId)}</strong><div class="logfields"><label>${performanceLabel(f.dataset.metric)}<input type="number" min="0" data-partner-id="${h(f.dataset.logId)}" data-metric="${h(f.dataset.metric)}" data-name="${h(f.closest('.record')?.querySelector('strong')?.textContent||f.dataset.logId)}"></label><label>Weight (lb)<input type="number" min="0" data-partner-weight="${h(f.dataset.logId)}"></label></div>`;f.closest('.record').after(div)}}if(state.stage==='move'||state.stage==='finisher'){const b=document.createElement('button');b.className='action';b.textContent='Equipment unavailable / substitute';root.append(b);b.onclick=()=>{const old=state.current;unavailable.add(old.id);const pool=rotationPool(eligible().filter(m=>m.group===old.group));if(!pool.length){unavailable.delete(old.id);alert('No suitable substitute in this muscle group. Ask PT staff or end the session.');return}state.current=pickHomeFocus(homeFocusCandidates(pool))||adaptivePick(pool);state.moveEnd=0;beginTransition(state.stage==='finisher'?'finisher':'move')}}}
 const transferDialogs = new Set();
 function registerTransferDialog(box){
   transferDialogs.add(box);
@@ -3870,7 +4381,7 @@ function clearPartner(discardResults=false){
   showUpdateBanner();
 }
 function recordPartner(){
-  if(!partner || !state.partnerSession)return;
+  if(!state.partnerSession&&!state.ptSession?.buddy)return;
   for(const input of document.querySelectorAll('[data-partner-id]')){
     const movementId=input.dataset.partnerId, metric=input.dataset.metric;
     const weight=input.closest('.record').querySelector('[data-partner-weight]').value;
@@ -3921,6 +4432,7 @@ function acceptTransfer(payload){
   if(data.type==='profile'){
     requireSchema(state.mode==='pt','partner workout mode');
     requireSchema(!activeWorkout()||state.partnerSession,'partner workout state');
+    if(!activeWorkout()&&!setupBuddy()){$('#teamSize').value='2';changeBuddy();}
     partner={pushups:data.pushups,situps:data.situps,injuries:data.injuries};
     $('#partnerStatus').textContent='Partner connected · workout adjusted';
     $('#resumePaused').disabled=false;
@@ -3947,7 +4459,8 @@ $('#clearPartner').onclick=()=>{
   const interrupted=activeWorkout()&&state.partnerSession;
   if(interrupted&&!confirm('Disconnect and end this partner workout?'))return;
   clearPartner(true);
-  if(interrupted)completeWorkout();
+  if(interrupted)completeWorkout(true);
+  else if(!activeWorkout()){state.buddyDraft=null;renderBuddy();save();}
 };
 $('#scanQR').onclick=()=>{
   const box=document.createElement('div');
@@ -3995,6 +4508,8 @@ for(const [id,group,muscles,gear,name] of homeMovements){
   movementBank.push({id,group,muscles,gear,kind:'Strength',variants:[name,name,name,name],where:[]});
 }
 state=load();
+renderWinterHome();
+renderAttendanceHome();
 $('#gearChoices').innerHTML=gearList.map(gear=>`<label style="display:block"><input type="checkbox" data-gear="${h(gear)}"> ${h(gear)}</label>`).join('');
 for(const input of document.querySelectorAll('[data-gear]')){
   input.onchange=()=>{
@@ -4176,8 +4691,9 @@ $('#hrAge').onchange=()=>{const v=Number($('#hrAge').value);state.hrAge=integerI
     else if(state.stage==='done')goHomeFromSummary();
     else showHome();
   };
-  function hardReset(){
+  async function hardReset(){
     if(!confirm('Permanently delete all Move Mix workouts, records and preferences from this browser?'))return;
+    try{await clearWinterEvidence();}catch(error){alert(error.message||'Saved challenge pictures could not be cleared. Close other Move Mix tabs and try again.');return;}
     heartDialogCleanup?.();
     closeBank();
     clearPartner(true);
@@ -4190,6 +4706,7 @@ $('#hrAge').onchange=()=>{const v=Number($('#hrAge').value);state.hrAge=integerI
       $('#storageStatus').textContent='';
     }catch(e){$('#storageStatus').textContent='Browser storage could not be reset.';return;}
     state=freshState();
+    $('#ptDialog').close();
     configuredSettings.clear();
     workoutSavePending=false;
     pausedPartnerDraft=null;
@@ -4197,11 +4714,25 @@ $('#hrAge').onchange=()=>{const v=Number($('#hrAge').value);state.hrAge=integerI
     syncSettings();
     renderPlaces();
     showHome();
+    identityDialog();
   }
-  if(activeWorkout()&&!state.pausedAt&&state.mode==='pt'&&clockMinutes()>=420&&state.finisher&&!state.finisherDone){state.finisher=false;state.stage='move';state.moveEnd=0;save()}
+  $('#winterBtn').onclick=winterDialog;
+  $('#winterHomeOpen').onclick=winterDialog;
+  $('#attendanceHomeOpen').onclick=attendanceList;
+  $('#teamSize').onchange=changeBuddy;
+  $('#buddyName').onchange=changeBuddy;
+  $('#buddyClass').onchange=changeBuddy;
+  $('#assessmentBtn').onclick=editAssessment;
+  $('#attendanceList').onclick=attendanceList;$('#reviewDrafts').onclick=attendanceList;
+  $('#feedbackFormBtn').onclick=()=>feedbackDialog();
+  $('#editIdentity').onclick=identityDialog;
+  $('#correctStation').onclick=correctStation;
+  $('#forceFinisher').onclick=()=>{state.forceFinisher=true;save();renderStationNotice();};
+  if(activeWorkout()&&!state.pausedAt&&state.mode==='pt'&&clockMinutes()>=420&&!state.forceFinisher&&state.finisher&&!state.finisherDone){state.finisher=false;state.stage='move';state.moveEnd=0;save()}
   if(state.stage==='done'&&!state.completedHome)showSession();
   else if(activeWorkout()&&!state.pausedAt&&!(state.partnerSession&&!partner))resumeOrStart();
   else setSetup();
+  if(!validName(state.cadetName))identityDialog();
 
 })();
 </script>

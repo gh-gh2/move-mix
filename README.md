@@ -6,13 +6,13 @@ Move Mix helps AFROTC cadets plan detachment PT and at-home workouts, record per
 
 Open `index.html` to launch the app or serve the repository with `python -m http.server 8000` and visit `http://localhost:8000/`. The app itself is a self-contained HTML file. Local files can run without a network connection, but their browser storage and file picker behavior vary. Use the same hosted address and browser profile for reliable access to existing saved data.
 
-For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The actual release version is **1.46.0**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
+For GitHub Pages, publish the repository root from the approved release branch and keep `index.html`, `move-mix-v1.25.html`, and `version.json` together. The root opens the existing `move-mix-v1.25.html` URL. That filename remains stable for bookmarks and existing update checks. The development candidate is **2.0.8**. Keep the same Pages origin. If the domain or protocol changes, export on the old origin and restore on the new one. Publish the HTML and version manifest together from one approved revision.
 
 ## Privacy and local storage
 
 - The browser stores workouts, PFRA results, measurements, and preferences in `localStorage`. The current key is `moveMixCadetPT_v4`. The app can read the older `v3` and `v2` keys and leaves those originals in place during migration. The browser profile and origin determine who can access local data. Use a separate browser profile on a shared device.
 - The hosted app checks for updates by fetching a fixed `version.json` on its own origin. The request has no credentials, referrer, query string, or data payload. The app uses no analytics, external services, or database. A content security policy limits script execution to the bundled script and limits connections to the hosting origin.
-- A received partner profile stays in memory until completion, disconnect, reset, or page close. A paused partner workout needs the profile again after a reload before it can resume. The stored marker identifies an active partner workout and contains no partner details. Outgoing partner results stay in memory until cleared, another workout starts, or the page closes. Recipients can explicitly merge a results transfer into their own performance history.
+- Buddy names, classifications, daily assessment scores and reviewed attendance stay on the host device. A received partner restriction profile stays in memory until completion, disconnect, reset, or page close. A paused partner workout needs the profile again after a reload before it can resume. The stored marker identifies an active partner workout and contains no partner details. Outgoing partner results stay in memory until cleared, another workout starts, or the page closes. Recipients can explicitly merge a results transfer into their own performance history.
 - Partner QR codes and transfer files are readable by anyone who has them. Only share them with the intended person. Move Mix does not upload exports, but a folder or sharing app that syncs externally can upload copies. Choose a local folder when you want files to stay on the device.
 
 ## Running and cooldown
@@ -29,6 +29,8 @@ After PT, tap **Start cooldown** from the workout summary. The group timer cues 
 
 ## Records and medallions
 
+The **Winter 2026 Fitness Challenge** and **PT attendance** are featured on the home screen. Open **See PT attendance** to review locally saved reports and drafts. Dated benchmark entries and reflections stay on this device. Cardio, PFRA, social photos, repetition days, Murph proof, book reading, and cooking each have dedicated records; completed Move Mix workouts are recorded automatically. The packet composer copies formatted entries and downloads a local HTML file with saved selfies and Murph screenshots embedded. Move Mix does not upload challenge evidence. Text tracker entries are included in format 4 backups; picture files and packet-draft fields are excluded. The listed submission deadline was EOD January 12, 2026.
+
 Open **Records** from the main screen or the workout summary. Personal bests show PFRA results, exercise records, and your running records. Enter the optional minutes and seconds with your actual run distance to track your fastest time for that distance. The 25 medallions are calculated from local records, so existing history and restored backups count.
 
 ## Training calendar and workout balance
@@ -43,7 +45,7 @@ The workout balance charts show cardio versus strength and strength by main musc
 
 Open **My Progress → Backup & restore** and export a JSON backup. It includes completed workout history, performance, PFRA results, measurements, goals, difficulty and duration settings, running adjustments, nutrition preferences, configured workout settings, and the completed workout calendar. It excludes injury restrictions, unfinished workouts, temporary partner profiles, pending partner results, and the pulse reading for the current session. CSV is a readable export for spreadsheet use.
 
-Select the JSON file to preview the merge. Move Mix adds missing records and updates matching IDs only when the imported record has a newer revision. Existing preferences take precedence, and backups fill gaps. Repeat imports do not add the same records again. Format 3 is the current backup format. Valid format 1 and 2 backups can also be imported. Importing settings that would change an active workout requires ending that workout first.
+Select the JSON file to preview the merge. Move Mix adds missing records and updates matching IDs only when the imported record has a newer revision. Existing preferences take precedence, and backups fill gaps. Repeat imports do not add the same records again. Format 4 adds the host’s daily assessments and Winter Challenge progress. Formats 1 through 3 remain readable. Cadet names, buddy data, attendance drafts, pending reports and feedback stay outside the backup. Restore preserves existing same-day scores and manual counts and merges challenge sessions by ID. Importing settings that would change an active workout requires ending that workout first.
 
 **Hard reset**, inside **My Progress**, deletes Move Mix’s saved records and preferences from this browser and origin. Export a backup first. Previously downloaded files remain available.
 
@@ -77,3 +79,31 @@ print('sha256-' + b64encode(sha256(script.encode()).digest()).decode())
 ```
 
 Run the [physical device checklist](tests/MANUAL.md) before publishing and record the device, OS, browser, outcome, and any skipped checks.
+
+## Organized PT field guide
+
+On first launch, save your first and last name and confirm BC or BCL. Edit either in **Preferences**. Choose PT, then select Individual, Buddy pair, or Two buddy pairs. Each pair uses one active phone. Enter the buddy’s name and classification with their agreement. Both classifications retain their earlier timing and difficulty settings. Import a partner profile when partner restrictions should participate in exercise filtering.
+
+Confirm SFH, RB, or the existing weight-room circuit. At SFH, choose the PFO-assigned start at Annex North, Annex South, Pull Up Bars, or Basketball Court. At RB, choose the assigned basketball-court lane. In **Record today’s scores**, enter each cadet’s one-minute HRPU and sit-ups and save. Blank means unmeasured. After the group warm-up, follow the station displayed above the workout. The run screen identifies the regroup point. **Change station / exercise number** rejoins the current rotation, including after a late arrival. It skips the unfinished activity. **Make next exercise the finisher** queues the normal finisher. **End workout** saves an early end.
+
+At the summary, **Submit Attendance** opens review. One person confirms both cadets’ names, scores, and completed activities. Review the buddy’s checked activities and completion status together. Movement and transition times are elapsed app timer values. Buddy times initially reflect the pair’s phone. Adjust individual activity times during review or leave them blank if unmeasured. **Save both reports for submission** records both in one local save. Each record has its own ID and shares the pair’s session ID. Inspect the saved reporting data to test its structure. Outstanding drafts are accessible from home and all reports from **Preferences → Attendance records**. Keep the phone’s browser data until the reporting mechanism is available. The Excel service has received nothing at this stage.
+
+At the summary, generate the partner results QR or JSON file for the buddy to import on their phone. Do this before closing the app or starting another session. This transfer carries separately logged exercise results. The host retains the pair’s attendance. In **Preferences → Feedback and bug reports**, review the optional name, category, section and description before saving. Feedback remains pending locally.
+
+## Maintaining the PT release
+
+| Change | Where to work | Check before releasing |
+| --- | --- | --- |
+| Exercise or variation | In the app HTML, edit the stable movement ID in `progressions` / `movementBank`, plus `movementInstructions`, `movementMuscles`, gear and injury rules as applicable. Preserve historical IDs. | Check all difficulty levels, injury filters, substitutions, timer behavior and the movement bank. |
+| Station or rotation | Edit the ordered `ptStations.SFH` or `ptStations.RB` array. SFH assignment choices are Annex North, Annex South, Pull Up Bars, and Basketball Court; RB choices are basketball-court lanes. Each row names a target muscle and allowed movement IDs. The array supplies both assignment menus and the rotation. | Walk the lanes with the PFO. Start every pair at a different offset. Verify actual floor space, bar capacity, running route, track access and regroup signs. |
+| Runs and intensity | Edit `availableRuns` and `assignRun` for routes, `durationFor`, `levelFor` and `transitionDuration` for dose. The weight room has its own `weightWods`. | Compare two clean profiles and two start offsets. Test Home and an in-progress older session. |
+| Reporting | Attendance review and feedback have separate queue functions. The local persistence boundary is `persistPending`. | Obtain workbook columns, field approval, authorized endpoint and receipt contract. Keep credentials on the approved server. Accept replays by record ID and reconcile both IDs in a pair before confirming receipt. Never send the entire browser store. Test a lost response, offline retry and partial pair acceptance before enabling delivery. |
+| Winter Challenge | `winterChallenge` defines the dated objectives; `state.winter.tracker` stores cardio days, previous/new PFRA attempts, social photo references, repetition days, Murph proof, book reflection, and cooking records. Completed active workouts append their start timestamps to `winter.sessions`. Image blobs live in same-origin IndexedDB and are omitted from JSON backups. | Check date uniqueness for cardio and repetition benchmarks, PFRA improvement rules, local photo storage/download, backup merge, and automatic workout logging. The stated January 12, 2026 deadline is past. |
+
+### Hosting, recovery and administrative access
+
+The repository maintainer needs write access and the configured local Git credentials. A Pages administrator needs access to the repository’s Pages publishing settings. Cadets need only a supported browser. Excel administration and credentials are separate from Pages access. For release, follow the approval and remote verification procedure in AGENTS.md. Deploy the HTML, entry point and manifest as one revision on the existing Pages origin.
+
+If a user sees old screens, confirm the app version in the footer and complete or pause work before refreshing. A paused session still blocks in-app updates. If a save fails, keep the tab open and follow the storage status message. A second tab can own a newer revision. Back up before deleting browser data. A pending attendance report indicates local storage only. A missing eligible movement requires a PFO-approved alternative station or an early end. Reimport a temporary partner profile after a reload if the app requests it.
+
+For a rollback, retain the affected device data and export a backup first. Prepare a reviewed Git revert on a branch using the last approved stable revision and test it on a copy of the newer store. An older release can reject a newer schema and protect it from writes. A fix-forward build that reads schema 13 may be needed to restore operation. Never clear a cadet's store to make an older release start. Publish the tested recovery through the normal approval process.

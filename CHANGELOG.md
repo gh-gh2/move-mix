@@ -1,5 +1,56 @@
 # Changelog
 
+## 2.0.8 — local review candidate
+
+- Moved See PT attendance into the home tools grid and matched its fixed tile size to My Progress, Records, and the other tools.
+- Browser functional checks compare every tool tile at phone and desktop widths and confirm the attendance tile opens reports.
+
+## 2.0.7 — local review candidate
+
+- Updated the home challenge summary to derive completion from dated tracker records and automatically recorded workouts.
+- Browser functional checks cover progress summary synchronization. Physical-device checks remain pending.
+
+## 2.0.6 — local review candidate
+
+- Replaced Winter Challenge count fields with dated cardio, PFRA, social photo, hand-release push-up, sit-up, Murph, book, and cooking records. Completed Move Mix workout dates are tracked automatically.
+- Social selfies and Murph screenshots are saved in local IndexedDB and embedded in downloaded packets. Text tracker entries are included in explicit format 4 backups; picture files and packet-draft fields are excluded.
+- Browser tests cover dated entries, local image storage and packet embedding, automatic workout dates, and backup behavior. Physical-device checks remain pending.
+
+## 2.0.5 — local review candidate
+
+- Matched the PT Attendance home module’s heading, spacing, and minimum card height to the Winter Challenge module.
+- Browser functional checks compare both module dimensions at phone width. Physical-device checks remain pending.
+
+## 2.0.4 — local review candidate
+
+- Added a local Winter Challenge submission composer with fields for each benchmark, locally saved written answers, copy-ready form text, selfie and Murph screenshot selection, and a downloadable HTML packet with selected pictures embedded. No evidence is uploaded; packet answers and pictures are excluded from Move Mix backups.
+- Browser functional coverage checks answer persistence, packet text generation, selected image embedding, and backup exclusion. Physical device and final form mapping remain pending.
+
+## 2.0.3 — local review candidate
+
+- Updated the SFH assigned starting locations to Annex North, Annex South, Pull Up Bars, and Basketball Court, and reordered the assignment menu to match. Kept the existing rotation IDs and order so an active saved workout keeps its station assignment. RB starts are labeled as basketball court lanes.
+- Browser functional checks confirm the available location labels. Physical SFH/RB walk-through remains pending.
+
+## 2.0.2 — local review candidate
+
+- Added a PT attendance module to the home screen with a local report and draft count and a direct link to the existing attendance review list.
+- Browser functional checks cover opening saved attendance from home. Physical iOS and Android layout checks remain pending.
+
+## 2.0.1 — local review candidate
+
+- Added a featured Winter 2026 Fitness Challenge module to the home screen with all nine benchmarks, targets, and evidence requirements. Challenge progress remains local; evidence packet delivery is not enabled. The stated January 12, 2026 deadline is displayed as passed.
+- Browser functional checks cover opening the home module and saving benchmark progress. Physical iOS and Android layout checks remain pending.
+
+## 2.0.0 — local review candidate
+
+- Added a device-local cadet name and BC/BCL setup. Schema 13 preserves the previous storage keys, classifications’ training parameters, exercise durations, records and in-progress legacy workouts.
+- Added assigned SFH and RB station cycles, facility-compatible exercise variations, deterministic running routes, regroup directions, mid-session corrections and a queued finisher. Home, dedicated Run and weight-room modes retain their existing generation paths.
+- Added one-phone buddy attendance, including separate nullable daily scores, actual activity records, editable buddy activities and stable per-person report IDs linked to a shared session. Draft and pending records remain on the host device.
+- Added local feedback review and Winter Challenge tracking with separate four-, six- and all-objective awards. The approved Excel services and challenge catalog are pending.
+- Backup format 4 includes host daily scores and challenge progress. Formats 1–3 remain readable. Identifiable reports, buddy details and temporary transfers stay outside backups.
+- All 44 real-time headless Chrome scenarios passed, including paired attendance retries, blocked-station recovery, outdoor regrouping, backup migration and challenge award thresholds. All 102 manifest checks omitted query data, cookies and referrers. Physical iOS/Android and live PFO facility checks remain pending.
+- Added maintenance guides and an operational tabletop. The stable release remains 1.46.0 until approval.
+
 ## 1.46.0
 
 - Updated hand-release push-up instructions to include extending the arms sideways until parallel with the ground before returning the hands beneath the shoulders and pressing up.

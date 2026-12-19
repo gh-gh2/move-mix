@@ -1,16 +1,18 @@
 """Run the browser suite in an isolated headless Chromium profile."""
 
 import argparse
+import base64
+import hashlib
+import json
+import re
 from functools import partial
-from html import unescape
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import tempfile
-from threading import Thread
+from threading import Event, Thread
 from urllib.parse import urlsplit
 
 
@@ -21,11 +23,38 @@ class TestServer(SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
+    def do_POST(self):
+        if self.path != '/tests/result' or self.headers.get('Origin') != f'http://127.0.0.1:{self.server.server_port}':
+            return self.send_error(404)
+        size = int(self.headers.get('Content-Length', 0))
+        if not 0 < size <= 100000:
+            return self.send_error(400)
+        self.server.report = self.rfile.read(size).decode()
+        self.send_response(204)
+        self.end_headers()
+        self.server.finished.set()
+
     def do_GET(self):
+        if urlsplit(self.path).path == '/fixture-challenge.html':
+            # Test-only catalog. The shipped app contains no challenge objectives.
+            objectives = [dict(id='test-session', title='Fixture session', type='sessions', target=1)]
+            objectives.extend(dict(id=f'test-{i}', title=f'Fixture {i}', type='manual', target=1) for i in range(6))
+            html = (ROOT / 'move-mix-v1.25.html').read_text(encoding='utf-8')
+            html = html.replace('const winterChallenge={from:null,through:null,objectives:[]};',
+                                'const winterChallenge=' + json.dumps(dict(from_=None, through='9999-12-31', objectives=objectives)).replace('\"from_\"', '\"from\"') + ';')
+            script = html.split('<script>', 1)[1].split('</script>', 1)[0]
+            digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+            body = re.sub(r'sha256-[\w+/=]+', 'sha256-' + digest, html, count=1).encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if urlsplit(self.path).path != '/version.json':
             return super().do_GET()
         self.server.update_requests.append((self.path, self.headers.get('Cookie'), self.headers.get('Referer')))
-        body = b'{"version":"1.99.0"}'
+        body = b'{"version":"2.99.0"}'
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Length', str(len(body)))
@@ -42,6 +71,9 @@ def find_browser():
         found = shutil.which(name)
         if found:
             return found
+    mac_chrome = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+    if mac_chrome.is_file():
+        return str(mac_chrome)
     for directory in [os.environ.get('ProgramFiles(x86)'), os.environ.get('ProgramFiles')]:
         if directory:
             for suffix in ['Microsoft/Edge/Application/msedge.exe', 'Google/Chrome/Application/chrome.exe']:
@@ -58,26 +90,26 @@ def main():
     browser = args.browser or find_browser()
     with ThreadingHTTPServer(('127.0.0.1', 0), partial(TestServer, directory=ROOT)) as server:
         server.update_requests = []
+        server.finished = Event()
         Thread(target=server.serve_forever, daemon=True).start()
         with tempfile.TemporaryDirectory(prefix='move-mix-test-') as profile:
-            completed = subprocess.run([
+            with subprocess.Popen([
                 browser, '--headless', '--disable-gpu', '--disable-background-networking',
                 '--disable-component-update', '--no-first-run', '--no-default-browser-check',
-                '--virtual-time-budget=35000', f'--user-data-dir={profile}', '--dump-dom',
-                f'http://127.0.0.1:{server.server_port}/tests/browser.html',
-            ], capture_output=True, encoding='utf-8', errors='replace', timeout=55)
+                f'--user-data-dir={profile}', f'http://127.0.0.1:{server.server_port}/tests/browser.html?runner=1',
+            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as process:
+                try:
+                    if not server.finished.wait(120):
+                        raise SystemExit('Browser suite did not report completion within two minutes.')
+                finally:
+                    process.terminate()
         server.shutdown()
-    match = re.search(r'<pre\b[^>]*id="results"[^>]*data-complete="true"[^>]*>(.*?)</pre>', completed.stdout, re.S)
-    if not match:
-        print(completed.stderr[-2500:])
-        print(completed.stdout[-2500:])
-        raise SystemExit('Browser suite did not finish.')
-    report = unescape(match.group(1))
+    report = server.report
     print(report)
     if not server.update_requests or any(request != ('/version.json',None,None) for request in server.update_requests):
         raise SystemExit(f'Unexpected update request data: {server.update_requests}')
     print(f'PASS  {len(server.update_requests)} manifest requests had no query data, cookies, or referrers')
-    if 'FAIL  ' in report or completed.returncode:
+    if 'FAIL  ' in report or not report.endswith('Complete.'):
         raise SystemExit(1)
 
 
