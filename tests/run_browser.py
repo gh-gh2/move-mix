@@ -5,6 +5,7 @@ import base64
 import hashlib
 import json
 import re
+import signal
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
@@ -93,16 +94,32 @@ def main():
         server.finished = Event()
         Thread(target=server.serve_forever, daemon=True).start()
         with tempfile.TemporaryDirectory(prefix='move-mix-test-') as profile:
+            process_options = (
+                {'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP}
+                if os.name == 'nt' else {'start_new_session': True}
+            )
             with subprocess.Popen([
                 browser, '--headless', '--disable-gpu', '--disable-background-networking',
                 '--disable-component-update', '--no-first-run', '--no-default-browser-check',
                 f'--user-data-dir={profile}', f'http://127.0.0.1:{server.server_port}/tests/browser.html?runner=1',
-            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as process:
+            ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **process_options) as process:
                 try:
                     if not server.finished.wait(120):
                         raise SystemExit('Browser suite did not report completion within two minutes.')
                 finally:
-                    process.terminate()
+                    # Chrome launches helper processes that can keep writing to its profile.
+                    # Stop the whole process group before TemporaryDirectory removes it.
+                    if os.name == 'nt':
+                        subprocess.run(
+                            ['taskkill', '/T', '/F', '/PID', str(process.pid)],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+                        )
+                    else:
+                        try:
+                            os.killpg(process.pid, signal.SIGTERM)
+                        except ProcessLookupError:
+                            pass
+                    process.wait(timeout=10)
         server.shutdown()
     report = server.report
     print(report)

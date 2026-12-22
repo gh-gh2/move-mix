@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.16
+
+- Replaced the brief text-only quick guide with a ten-step walkthrough using screenshots captured from Move Mix 2.0.16. Arrows point to workout modes, setup controls, the active session, and all six home tools.
+- Added progress, Back, Next, Skip, and Finish controls. The guide can be reopened from Settings, and new profile setup continues to the update overview after the guide closes.
+- Added browser coverage for loading all ten local screenshots, guide navigation, skipping, reopening from Settings, and same-origin asset privacy. Fixed Chrome process-group cleanup in the browser runner.
+- Preserved the existing storage keys, saved guide completion behavior, and stable app URL.
+- Verification: `python3 tests/run_browser.py` passed all 55 browser scenarios; 152 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site PT checks remain pending.
+
 ## 2.0.15
 
 - Increased the final three-second ping volume and vibration duration, with a rising tone across the countdown.

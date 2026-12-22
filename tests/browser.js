@@ -59,7 +59,7 @@ async function open(state,legacyKey,setup=true,app='move-mix-v1.25.html'){
   }
   if(setup&&at('#ptStation option[value="court"]'))set('#ptStation','court');
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='2.0.15','Version meta');
+  assert(version==='2.0.16','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -123,7 +123,7 @@ async function run(){
       assert([...doc.querySelectorAll('#trainingMethod option')].some(option=>option.value==='classicMix'&&option.textContent==='Move Mix Classic'),'Original Move Mix method label missing');
     });
     await test('Home widgets save visibility and order across reloads',async()=>{
-      await open({cadetName:'Widget Cadet',profile:'BC',whatsNewSeen:'2.0.15'});
+      await open({cadetName:'Widget Cadet',profile:'BC',whatsNewSeen:'2.0.16'});
       click('#settingsBtn');
       click('[data-widget-remove="progressBtn"]');
       assert(!read().homeWidgets.includes('progressBtn')&&at('#progressBtn').hidden,'Widget removal did not save');
@@ -135,7 +135,7 @@ async function run(){
       assert(read().homeWidgets.indexOf('progressBtn')===oldIndex-1&&!at('#progressBtn').hidden,'Widget customization did not survive reload');
     });
     await test('Adaptive run pace requires three comparable timed runs and keeps plan types separate',async()=>{
-      const base={cadetName:'Run Cadet',profile:'BC',whatsNewSeen:'2.0.15',mode:'run',runPlan:{kind:'easy',miles:1,movementMinutes:0},pfraRecords:[pfraRecord({date:now-86400000})]};
+      const base={cadetName:'Run Cadet',profile:'BC',whatsNewSeen:'2.0.16',mode:'run',runPlan:{kind:'easy',miles:1,movementMinutes:0},pfraRecords:[pfraRecord({date:now-86400000})]};
       const row=(kind,daysAgo)=>({id:`run-${kind}-${daysAgo}`,date:now-daysAgo*86400000,session:now-daysAgo*86400000,miles:1,seconds:600,kind});
       await open({...base,runLog:[row('easy',1),row('easy',2),row('long',3)]});
       const before=at('#runPlanPace').textContent;
@@ -152,7 +152,7 @@ async function run(){
     });
     await test('Winter challenge uses the 2027 deadline for session filtering and expiration',async()=>{
       const inRange=new Date(2027,0,11,12).getTime(),expired=new Date(2027,0,13,12).getTime();
-      await open({cadetName:'Challenge Cadet',profile:'BC',whatsNewSeen:'2.0.15',winter:{sessions:[inRange,expired],manual:{},tracker:{}}});
+      await open({cadetName:'Challenge Cadet',profile:'BC',whatsNewSeen:'2.0.16',winter:{sessions:[inRange,expired],manual:{},tracker:{}}});
       assert(at('#winterHomeTitle').textContent.includes('2027')&&at('#winterHomeDeadline').textContent.includes('January 12, 2027'),'Home countdown still uses the old year');
       win.advance(new Date(2027,0,13,12).getTime()-win.Date.now());
       click('#winterHomeOpen');
@@ -194,13 +194,20 @@ async function run(){
       set('#cadetName','Cadet');set('#identityGroup','BCL');click('#identityForm button');
       assert(at('#ptDialog').open&&!read().cadetName,'Accepted a single name');
       set('#cadetName','Cadet Example');click('#identityForm button');
-      assert(at('#guideStart')&&!read().guideSeen,'Did not show guide after first profile');click('#guideSkip');assert(read().guideSeen,'Skip did not save guide state');
+      assert(at('#guideNext')&&!read().guideSeen&&at('#ptBody').textContent.includes('Step 1 of 10'),'Did not show the first walkthrough screen');
+      await eventually(()=>at('#ptBody .guide-shot img')?.complete&&at('#ptBody .guide-shot img').naturalWidth>0,'Home screenshot was blocked or missing');
+      click('#guideNext');assert(at('#ptBody').textContent.includes('Choose a workout mode')&&at('#ptBody').textContent.includes('Step 2 of 10'),'Next did not advance to workout modes');
+      click('#guideBack');assert(at('#ptBody').textContent.includes('Your home screen')&&at('#ptBody').textContent.includes('Step 1 of 10'),'Back did not return to the home screen');
+      for(let step=2;step<=10;step++){click('#guideNext');assert(at('#ptBody').textContent.includes(`Step ${step} of 10`),`Guide did not advance to step ${step}`);await eventually(()=>at('#ptBody .guide-shot img')?.complete&&at('#ptBody .guide-shot img').naturalWidth>0,`Screenshot for guide step ${step} was blocked or missing`)}
+      assert(at('#guideNext').textContent.includes('Finish'),'Last guide step did not offer Finish');
+      click('#guideBack');assert(at('#ptBody').textContent.includes('Nutrition & Hydration'),'Back from the last step did not return to the prior module');
+      click('#guideSkip');assert(read().guideSeen,'Skip did not save guide state');
       assert(at('#closeWhatsNew'),'New profile did not get the update overview');
-      assert(at('#ptBody').textContent.includes('screen wake lock')&&at('#ptBody').textContent.includes('2.0.15'),'Update overview omitted the new screen support or version history');
+      assert(at('#ptBody').textContent.includes('screenshots from Move Mix')&&at('#ptBody').textContent.includes('2.0.16'),'Update overview omitted the new screenshots or version history');
       click('#closeWhatsNew');
       await open(undefined,undefined,false);
       assert(!at('#ptDialog').open&&read().profile==='BCL','Lost identity');
-      click('#settingsBtn');click('#openWhatsNew');assert(at('#closeWhatsNew'),'Settings could not reopen the update history');click('#closeWhatsNew');click('#closePreferences');
+      click('#settingsBtn');click('#openWhatsNew');assert(at('#closeWhatsNew'),'Settings could not reopen the update history');click('#closeWhatsNew');click('#openGuide');assert(at('#guideNext')&&at('#ptBody').textContent.includes('Step 1 of 10'),'Settings could not reopen the guide');click('#guideSkip');click('#closePreferences');
       click('#preferencesBtn');click('#editIdentity');set('#cadetName','Example Cadet');click('#identityForm button');click('#closePreferences');
       click('#startBtn');assert(read().stage==='setup','Started without assignment');
       set('#teamSize',4);set('#buddyName','Example Buddy');set('#buddyClass','BC');
@@ -881,7 +888,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v2.0.15','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v2.0.16','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
@@ -1160,7 +1167,7 @@ async function run(){
       await open(runningStage('RB'));
       await eventually(()=>win.performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/version.json')),'Version manifest was not requested');
       const requests=win.performance.getEntriesByType('resource');
-      assert(requests.length===1&&requests.every(entry=>new URL(entry.name).origin===location.origin&&!new URL(entry.name).search),'Unexpected app request or private URL');
+      assert(requests.some(entry=>new URL(entry.name).pathname.endsWith('/version.json'))&&requests.every(entry=>{const url=new URL(entry.name);return url.origin===location.origin&&!url.search&&(/\/version\.json$/.test(url.pathname)||/\/assets\/guide-[a-z]+\.png$/.test(url.pathname));}),'Unexpected app request or private URL');
       assert(at('#updateBanner').hidden,'Update offered during an active workout');
       const href=win.location.href;click('#updateNow');
       assert(win.location.href===href&&read().stage==='move','Update interrupted active workout');
