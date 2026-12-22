@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.17
+
+- Removed the arrow overlays from the screenshot-based User guide while retaining all ten screenshots and the Back, Next, Skip, and Finish navigation.
+- Updated the app version, update overview, and same-origin version manifest.
+- Verification: `python3 tests/run_browser.py` passed all 55 browser scenarios; 152 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site PT checks remain pending.
+
 ## 2.0.16
 
 - Replaced the brief text-only quick guide with a ten-step walkthrough using screenshots captured from Move Mix 2.0.16. Arrows point to workout modes, setup controls, the active session, and all six home tools.
