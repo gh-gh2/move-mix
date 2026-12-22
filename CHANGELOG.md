@@ -1,5 +1,50 @@
 # Changelog
 
+## 2.0.15
+
+- Increased the final three-second ping volume and vibration duration, with a rising tone across the countdown.
+- Added a Screen Wake Lock request while the active workout screen is visible. The app releases the lock when a workout is paused or the user returns home, and retries after the page becomes visible again. Unsupported or denied requests fall back to the device's normal screen timeout.
+- Added browser coverage for longer vibration pulses and wake lock acquire/release behavior.
+- Verification: `python3 tests/run_browser.py` passed all 55 browser scenarios. The runner confirmed 152 same-origin manifest requests had no query data, cookies, or referrers. iOS Safari, Android Chrome, and on-site PT checks remain pending.
+
+## 2.0.14 · Development candidate
+
+- Fixed Winter Fitness Challenge Move Mix-use tracking when a workout is ended during an active movement. Meaningful elapsed movement now counts even if the regular movement-feedback step was not reached; an immediately ended session remains uncredited.
+- Added deterministic browser coverage for both the active-movement completion and no-activity cases, plus the displayed 1 / 5 counter.
+- Preserved the challenge session storage format and all existing challenge progress.
+- Verification: `python3 tests/run_browser.py` passed all 53 browser scenarios. The runner confirmed 150 same-origin manifest requests had no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and organizer floor checks remain pending.
+
+## 2.0.13 · Development candidate
+
+- Expanded the documented training-engine foundation to include ACSM, NSCA, ACE, HPRC/CHAMP military human-performance material, and peer-reviewed exercise science.
+- Mapped source themes to Move Mix design choices, including functional movement coverage, movement quality in group PT, individual progression, recovery, and conservative explosive-work programming.
+- Clarified that references inform original Move Mix heuristics and do not validate a specific Move Mix prescription or imply endorsement.
+- Verification: `python3 tests/run_browser.py` passed all 52 browser scenarios. Physical-device and organizer floor checks remain pending.
+
+## 2.0.12 · Development candidate
+
+- Replaced the third-party routine reference in PT cooldown with an independently ordered Move Mix mobility sequence.
+- Added `CONTENT_AND_LICENSES.md` to document original workout content, exercise-science references, and the bundled QR-code generator’s MIT license.
+- Added a browser check that app UI does not expose third-party commercial program names.
+- Verification: `python3 tests/run_browser.py` passed all 52 browser scenarios. Physical-device and organizer floor checks remain pending.
+
+## 2.0.11 · Development candidate
+
+- Added structured Home plans with training objectives, compatible methods, experience-aware exercise selection, sets and doses, rest, variations, recovery handling and optional run intervals. Move Mix Classic remains available.
+- Added 186 candidate exercise definitions and expanded Movement Bank filters, instructions and alternatives while preserving stable exercise IDs. Equipment-free plans exclude equipment-dependent exercises; equipment plans require selected gear.
+- Added progression prompts based on at least three directly recorded results for the same exercise and metric.
+- Updated SFH to Court, Pull-up bars, Annex North and Annex South while preserving station IDs. Court and bars switch halfway; bar-dependent exercises are available only at the bars.
+- Kept Home planning settings in schema 14 and preserved existing storage keys and Run mode.
+- Verification: `python3 tests/run_browser.py` passed all 51 browser scenarios. Physical-device and organizer floor checks remain pending.
+
+## 2.0.10 — local review candidate
+
+- Added per-run-plan adaptive pace estimates. Three timed, similar-distance runs of the same type in the previous 14 days are required; the median-based change is capped at five percent.
+- Removed weight inputs from bodyweight-only movement and circuit records while preserving historical weight values.
+- Added saved home tile visibility and ordering controls, a post-profile quick guide with a Settings shortcut, and a once-per-version What's New overview with recent update history.
+- Corrected Winter Fitness Challenge headings, deadline countdown, expiration checks, and packet labels to January 12, 2027. Existing challenge sessions and records remain in place.
+- Updated the local app version and browser coverage for adaptation thresholds, widget persistence, onboarding, update overview, bodyweight logs, and challenge date behavior.
+
 ## 2.0.9 — local review candidate
 
 - Removed the separate large PT attendance card from the home screen. The equal-sized See PT attendance tool tile remains the entry point to saved reports.
