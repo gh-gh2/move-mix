@@ -59,7 +59,7 @@ async function open(state,legacyKey,setup=true,app='move-mix-v1.25.html'){
   }
   if(setup&&at('#ptStation option[value="court"]'))set('#ptStation','court');
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='2.0.23','Version meta');
+  assert(version==='2.0.27','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -91,6 +91,7 @@ async function exportBackup(){
 }
 const profile={type:'profile',pushups:23,situps:31,injuries:[{area:'leg',part:'knee'}]};
 async function finishHomeWarmup(){assert(at('#warmupDone')?.disabled,'Warm-up did not start disabled');win.advance(read().homeWarmup*60000);await wait(300);click('#warmupDone');}
+function stabilizeLocalNoon(){const noon=new win.Date(win.Date.now());noon.setHours(12,0,0,0);win.advance(noon.getTime()-win.Date.now());}
 async function importPartner(data=profile){
   click('#scanQR');
   upload('.modal.open input[type="file"]',data);
@@ -123,7 +124,7 @@ async function run(){
       assert([...doc.querySelectorAll('#trainingMethod option')].some(option=>option.value==='classicMix'&&option.textContent==='Move Mix Classic'),'Original Move Mix method label missing');
     });
     await test('Home widgets save visibility and order across reloads',async()=>{
-      await open({cadetName:'Widget Cadet',profile:'BC',whatsNewSeen:'2.0.23'});
+      await open({cadetName:'Widget Cadet',profile:'BC',whatsNewSeen:'2.0.24'});
       click('#settingsBtn');
       click('[data-widget-remove="progressBtn"]');
       assert(!read().homeWidgets.includes('progressBtn')&&at('#progressBtn').hidden,'Widget removal did not save');
@@ -135,7 +136,7 @@ async function run(){
       assert(read().homeWidgets.indexOf('progressBtn')===oldIndex-1&&!at('#progressBtn').hidden,'Widget customization did not survive reload');
     });
     await test('Adaptive run pace requires three comparable timed runs and keeps plan types separate',async()=>{
-      const base={cadetName:'Run Cadet',profile:'BC',whatsNewSeen:'2.0.23',mode:'run',runPlan:{kind:'easy',miles:1,movementMinutes:0},pfraRecords:[pfraRecord({date:now-86400000})]};
+      const base={cadetName:'Run Cadet',profile:'BC',whatsNewSeen:'2.0.24',mode:'run',runPlan:{kind:'easy',miles:1,movementMinutes:0},pfraRecords:[pfraRecord({date:now-86400000})]};
       const row=(kind,daysAgo)=>({id:`run-${kind}-${daysAgo}`,date:now-daysAgo*86400000,session:now-daysAgo*86400000,miles:1,seconds:600,kind});
       await open({...base,runLog:[row('easy',1),row('easy',2),row('long',3)]});
       const before=at('#runPlanPace').textContent;
@@ -152,7 +153,7 @@ async function run(){
     });
     await test('Winter challenge uses the 2027 deadline for session filtering and expiration',async()=>{
       const inRange=new Date(2027,0,11,12).getTime(),expired=new Date(2027,0,13,12).getTime();
-      await open({cadetName:'Challenge Cadet',profile:'BC',whatsNewSeen:'2.0.23',winter:{sessions:[inRange,expired],manual:{},tracker:{}}});
+      await open({cadetName:'Challenge Cadet',profile:'BC',whatsNewSeen:'2.0.24',winter:{sessions:[inRange,expired],manual:{},tracker:{}}});
       assert(at('#winterHomeTitle').textContent.includes('2027')&&at('#winterHomeDeadline').textContent.includes('January 12, 2027'),'Home countdown still uses the old year');
       win.advance(new Date(2027,0,13,12).getTime()-win.Date.now());
       click('#winterHomeOpen');
@@ -203,18 +204,19 @@ async function run(){
       click('#guideBack');assert(at('#ptBody').textContent.includes('Nutrition & Hydration'),'Back from the last step did not return to the prior module');
       click('#guideSkip');assert(read().guideSeen,'Skip did not save guide state');
       assert(at('#closeWhatsNew'),'New profile did not get the update overview');
-      assert(at('#ptBody').textContent.includes('shorter list of training methods')&&at('#ptBody').textContent.includes('2.0.23'),'Update overview omitted the new screenshots or version history');
+      assert(at('#ptBody').textContent.includes('PFRA tune-up')&&at('#ptBody').textContent.includes('2.0.27'),'Update overview omitted the new plan or version history');
       click('#closeWhatsNew');
       await open(undefined,undefined,false);
       assert(!at('#ptDialog').open&&read().profile==='BCL','Lost identity');
       click('#settingsBtn');click('#openWhatsNew');assert(at('#closeWhatsNew'),'Settings could not reopen the update history');click('#closeWhatsNew');click('#openGuide');assert(at('#guideNext')&&at('#ptBody').textContent.includes('Step 1 of 10'),'Settings could not reopen the guide');click('#guideSkip');click('#closePreferences');
       click('#preferencesBtn');click('#editIdentity');set('#cadetName','Example Cadet');click('#identityForm button');click('#closePreferences');
       click('#startBtn');assert(read().stage==='setup','Started without assignment');
+      stabilizeLocalNoon();
       set('#teamSize',4);set('#buddyName','Example Buddy');set('#buddyClass','BC');
-      click('#assessmentBtn');set('#buddyScore-hrpu',12);set('#buddyScore-situps',22);set('#score-hrpu',0);click('#saveScores');
-      await open();click('#assessmentBtn');
+      click('#assessmentBtn');assert(at('#buddyScore-situps'),'Buddy scores missing from assessment: '+at('#ptBody').textContent);set('#buddyScore-hrpu',12);set('#buddyScore-situps',22);set('#score-hrpu',0);click('#saveScores');
+      await open();stabilizeLocalNoon();click('#assessmentBtn');
       assert(at('#score-hrpu').value==='0'&&at('#score-situps').value==='','Missing score became zero');
-      click('#dismissPt');set('#ptStation','court');click('#startBtn');click('#warmupDone');
+      click('#dismissPt');stabilizeLocalNoon();set('#ptStation','court');click('#startBtn');click('#warmupDone');
       const mountainParts=new win.Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new win.Date(read().ptSession.started));const mountain=Object.fromEntries(mountainParts.map(part=>[part.type,part.value]));assert(read().ptSession.date===`${mountain.year}-${mountain.month}-${mountain.day}`,'PT session date was not captured in Mountain Time');
       click('#correctStation');set('#correctStart','bars');set('#correctRound',1);click('#applyStation');click('#startNow');
       assert(read().round===0&&at('#stationNotice').textContent.includes('Pull-up bars'),'Late rejoin landed at wrong station');
@@ -224,7 +226,7 @@ async function run(){
       win.fetch=()=>{throw Error('Unexpected network request');};
       Object.defineProperty(win.navigator,'onLine',{configurable:true,value:false});
       assert(at('#reportName').value==='Example Cadet','Report name');
-      set('#score-hrpu',19);set('#buddyScore-situps',23);set('[data-buddy-event="0"]',false);
+      assert(at('#buddyScore-situps'),'Buddy scores missing from attendance review: '+at('#ptBody').textContent);set('#score-hrpu',19);set('#buddyScore-situps',23);set('[data-buddy-event="0"]',false);
       const storageSet=win.Storage.prototype.setItem;
       win.Storage.prototype.setItem=()=>{throw new win.DOMException('Test storage limit','QuotaExceededError');};
       try{click('#queueAttendance');assert(at('#reportStatus').textContent.includes('Could not save')&&read().attendanceReports.every(x=>x.status==='draft'),'Failed queue acknowledged');}
@@ -321,29 +323,45 @@ async function run(){
       assert(earned()===3,'Lost manual challenge progress');
     });
     await test('SFH uses Court, Pull-up bars, Annex North and South; bar exercises are location restricted',async()=>{
-      await open({place:'SFH'});const labels=[...at('#ptStation').options].map(option=>option.textContent);assert(['Court','Pull-up bars','Annex · North','Annex · South'].every(name=>labels.some(label=>label.startsWith(name))),'SFH areas missing or mislabeled');
+      await open({place:'SFH'});stabilizeLocalNoon();const labels=[...at('#ptStation').options].map(option=>option.textContent);assert(['Court','Pull-up bars','Annex · North','Annex · South'].every(name=>labels.some(label=>label.startsWith(name))),'SFH areas missing or mislabeled');
       set('#ptStation','court');click('#startBtn');click('#warmupDone');click('#bankBtn');
       assert(![...doc.querySelectorAll('.exercise b')].some(node=>node.textContent.toLowerCase().includes('pull-up')),'Bar exercise appeared for the court assignment');click('#closeModal');click('#endWorkout');
-      await open({place:'SFH'});set('#ptStation','bars');click('#startBtn');click('#warmupDone');click('#bankBtn');
+      await open({place:'SFH'});stabilizeLocalNoon();set('#ptStation','bars');click('#startBtn');click('#warmupDone');click('#bankBtn');
       assert([...doc.querySelectorAll('.exercise b')].some(node=>node.textContent.toLowerCase().includes('pull-up')),'Bar exercises were unavailable to the bars assignment');
       click('#closeModal');click('#endWorkout');
       await open({place:'SFH',ptStart:'court',round:3,mode:'pt',stage:'stationHold'});
       assert(read().ptStart==='court','Court assignment did not persist for midpoint scheduling');
     });
-    await test('SFH midpoint switches Court and bars while keeping injury-safe movements available',async()=>{
-      await open(runningStage('SFH',{ptStart:'court',round:2}));
-      assert(at('#stationNotice').textContent.includes('Court'),'Court moved before the midpoint');
-      await open(runningStage('SFH',{ptStart:'court',round:3}));
-      assert(at('#stationNotice').textContent.includes('Pull-up bars'),'Court group did not switch to the bars at midpoint');
-      await open(runningStage('SFH',{ptStart:'bars',round:3}));
-      assert(at('#stationNotice').textContent.includes('Court'),'Bars group did not switch to Court at midpoint');
-      await open(runningStage('SFH',{ptStart:'annex',round:3}));
+    await test('SFH Court and Pull-up Bars switch at 06:32 while Annex stays assigned',async()=>{
+      const checkAt=async({startMinute,nowMinute,assigned,expected,round=0})=>{
+        const started=new Date(now);started.setHours(6,startMinute,0,0);
+        await open(runningStage('SFH',{ptStart:assigned,round,sessionStarted:started.getTime(),stage:'transition',transitionTo:'move',transitionEnd:now+60000,transitionLength:15}));
+        win.Date.prototype.getHours=()=>6;win.Date.prototype.getMinutes=()=>nowMinute;click('#startNow');
+        assert(at('#stationNotice').textContent.includes(expected),`${assigned} assignment at 06:${String(nowMinute).padStart(2,'0')} did not show ${expected}`);
+      };
+      await checkAt({startMinute:0,nowMinute:31,assigned:'court',expected:'Court',round:5});
+      await checkAt({startMinute:0,nowMinute:32,assigned:'court',expected:'Pull-up bars'});
+      await checkAt({startMinute:0,nowMinute:32,assigned:'bars',expected:'Court'});
+      await checkAt({startMinute:33,nowMinute:40,assigned:'court',expected:'Court'});
+      await open(runningStage('SFH',{ptStart:'annex',round:5}));
       assert(at('#stationNotice').textContent.includes('Annex · North'),'Saved Annex North ID was not preserved');
-      await open(runningStage('SFH',{ptStart:'core',round:3}));
+      await open(runningStage('SFH',{ptStart:'core',round:5}));
       assert(at('#stationNotice').textContent.includes('Annex · South'),'Saved Annex South ID was not preserved');
       await open({place:'SFH',injured:true,injuries:[{area:'arm',part:'wrist'}]});set('#ptStation','annex');click('#startBtn');click('#warmupDone');
       assert(read().stage==='move'&&read().current&&!['upper'].includes(read().current.group),'Injury filtering left the Annex without safe substitutions');
       click('#endWorkout');
+    });
+    await test('PT Recovery / PFRA prep builds a 30-minute mobility-first workout with its jog and strides',async()=>{
+      await open({mode:'pt',place:'SFH',ptWorkoutFormat:'pfraRecovery',homeRun:'no'});
+      assert(at('#ptStationLabel').hidden&&at('#ptWorkoutFormatNote').textContent.includes('two days before a test')&&at('#assessmentSetup').hidden,'Recovery / PFRA prep setup was not available in PT mode');
+      click('#startBtn');
+      let state=read();
+      assert(state.homePlan?.objective==='pfraRecovery'&&state.homePlan.items.length===15&&state.sessionEnd-state.sessionStarted===30*60000,'PT recovery plan did not create its 30-minute session');
+      assert(state.homePlan.items.every(item=>!item.equipment&&item.seconds===60)&&state.sessionEnd-state.warmupEnd>0,'PT recovery plan lost its light equipment-free intervals or warm-up');
+      win.advance(10*60000);await wait(300);click('#warmupDone');if(at('#startNow'))click('#startNow');
+      for(let i=0;i<4;i++){assert(read().stage==='move','PT PFRA prep left its movement sequence early');click('#moveDone');if(i<3&&at('#startNow'))click('#startNow');}
+      assert(read().stage==='transition'&&read().transitionTo==='run'&&at('#stage').textContent.includes('Easy jog · 60 seconds'),'PT PFRA prep did not schedule its easy jog after the opening mobility round');click('#startNow');assert(read().stage==='run'&&at('#stage h2').textContent==='Easy jog · 60 seconds','PT PFRA prep did not start its easy jog');
+      for(const [completed,id,label,detail] of [[4,'homeRecoveryJog','Easy jog · 60 seconds','conversational'],[10,'homeRecoveryStrides','Two relaxed strides · 10 seconds each','70–80% effort']]){state=read();state.stage='run';state.homePlan.completed=completed;state.homePlan.index=completed;state.homePlan.sinceRun=0;state.current={id:state.homePlan.items[completed].id};state.run=id;await open(state);assert(at('#stage h2').textContent===label&&at('#stage .desc').textContent.includes(detail),'PT PFRA prep run step was missing or out of order: '+id);}
     });
     await test('SFH outdoor route and regroup stay visible before and during the run',async()=>{
       await open({place:'SFH',outdoor:true});set('#ptStation','core');click('#startBtn');click('#warmupDone');
@@ -785,12 +803,14 @@ async function run(){
       await open({mode:'home',homeRun:'no',trainingObjective:'strength',trainingMethod:'classic'});click('#startBtn');await finishHomeWarmup();click('#startNow');const neverId=read().current.id;click('#neverAgain');assert(read().homeNeverAgain.includes(neverId)&&at('#neverAgain').disabled,'Never again did not save a local home exclusion');click('#endWorkout');await open();click('#startBtn');assert(read().homePlan&&!read().homePlan.items.some(item=>item.id===neverId),'Never again movement returned to a later home plan');
     });
     await test('Home generator covers every objective and compatible training method',async()=>{
-      const objectives=['balanced','strength','endurance','cardio','mobility'];
+      const objectives=['balanced','strength','endurance','cardio','mobility','pfraRecovery'];
       for(const objective of objectives){
         await open({mode:'home',homeRun:'no',trainingObjective:objective,trainingMethod:'auto'});
         click('#startBtn');
-        assert(read().homePlan?.objective===objective&&read().homePlan.items.length>0,'Objective generated no plan: '+objective);if(objective==='mobility')assert(read().homePlan.items.every(item=>item.pattern==='mobility'||item.pattern==='balance'),'Mobility plan included a non-mobility movement');if(objective==='cardio')assert(read().homePlan.items.every(item=>item.group==='cardio'||item.pattern==='locomotion'||item.pattern==='plyometrics'||item.cardioDemand==='high'),'Cardio plan included an unrelated movement');
+        assert(read().homePlan?.objective===objective&&read().homePlan.items.length>0,'Objective generated no plan: '+objective);if(objective==='mobility')assert(read().homePlan.items.every(item=>item.pattern==='mobility'||item.pattern==='balance'),'Mobility plan included a non-mobility movement');if(objective==='cardio')assert(read().homePlan.items.every(item=>item.group==='cardio'||item.pattern==='locomotion'||item.pattern==='plyometrics'||item.cardioDemand==='high'),'Cardio plan included an unrelated movement');if(objective==='pfraRecovery'){const plan=read().homePlan,ids=plan.items.map(item=>item.id);assert(plan.method==='classic'&&plan.runPreference==='yes'&&plan.runEvery===3&&plan.note.includes('60-second easy jog')&&plan.note.includes('two smooth 10-second strides')&&plan.note.includes('fresh'),'PFRA tune-up run config mismatch: '+JSON.stringify({method:plan.method,runPreference:plan.runPreference,runEvery:plan.runEvery,note:plan.note}));assert(['shoulder-circle','wall-slides','dynamic-leg-swing','ankle-rock','handrelease','situps','highknees'].every(id=>ids.includes(id)),'PFRA tune-up omitted a movement rehearsal');assert(plan.items.every(item=>!item.equipment)&&plan.items.find(item=>item.id==='handrelease').reps<=3&&plan.items.find(item=>item.id==='situps').reps<=3,'PFRA tune-up was not equipment-free or light');}
       }
+      await open({mode:'home',homeRun:'no',trainingObjective:'pfraRecovery',trainingMethod:'auto',homeEquipmentMode:'equipment',gear:['Dumbbells']});click('#startBtn');assert(read().homePlan?.items.every(item=>!item.equipment)&&read().homePlan.runPreference==='yes','PFRA tune-up did not keep its bodyweight exercises and running with equipment or no-run preferences selected');
+      for(const [completed,id,label,detail] of [[3,'homeRecoveryJog','Easy jog · 60 seconds','conversational'],[6,'homeRecoveryStrides','Two relaxed strides · 10 seconds each','70–80% effort']]){const state=read();state.stage='run';state.mode='home';state.sessionStarted=now-60000;state.homePlan.completed=completed;state.homePlan.index=completed;state.homePlan.sinceRun=0;state.current={id:state.homePlan.items[completed].id};state.run=id;await open(state);assert(at('#stage h2').textContent===label&&at('#stage .desc').textContent.includes(detail),'PFRA run sequence was missing or out of order: '+id);}
       const methods=[['balanced','auto'],['balanced','classic'],['balanced','circuit'],['balanced','tempo'],['balanced','isometric'],['balanced','emom'],['endurance','amrap'],['balanced','interval'],['balanced','ladder'],['balanced','classicMix']];
       for(const [objective,method] of methods){
         await open({mode:'home',homeRun:'no',trainingObjective:objective,trainingMethod:method,trainingExperience:'intermediate'});
@@ -931,7 +951,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v2.0.23','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v2.0.27','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
@@ -996,6 +1016,7 @@ async function run(){
       await open({pfraRecords:[pfraRecord()],goals:{runSeconds:920},runLog:[
         {id:'synthetic-last-week',date:+monday-1,session:+monday-1,miles:7,kind:'easy'}
       ]});
+      const noon=new win.Date(win.Date.now());noon.setHours(12,0,0,0);win.advance(noon.getTime()-win.Date.now());
       click('#preferencesBtn');
       set('#weeklyMilesGoal',3);click('#saveWeeklyMiles');
       assert(at('#weeklyMilesProgress').textContent.includes('0 mi of 3 mi'),'Prior week miles counted toward this week');
@@ -1005,6 +1026,7 @@ async function run(){
       click('#startBtn');click('#runWarmupDone');
       assert(read().stage==='plannedRun','Run plan did not open');
       await open();
+      const resumedNoon=new win.Date(win.Date.now());resumedNoon.setHours(12,0,0,0);win.advance(resumedNoon.getTime()-win.Date.now());
       assert(at('#stage h2').textContent==='Long run','Refresh lost the active run plan');
       set('#actualRunMiles',2.25);set('#actualRunMinutes',23);set('#actualRunSeconds',10);click('#plannedRunDone');
       assert(read().stage==='move'&&Math.abs(read().sessionEnd-win.Date.now()-300000)<1000,'Movement timer did not start after the run');
@@ -1013,7 +1035,7 @@ async function run(){
       win.advance(300000);
       await eventually(()=>at('#moveDone').textContent==='Finish movement block','A finished set must offer to end the movement block at the goal');
       click('#moveDone');
-      assert(read().stage==='done'&&at('#sessionRunMiles').textContent.includes('2.25 mi of 3 mi'),'Weekly total did not include the run');
+      assert(read().stage==='done'&&at('#sessionRunMiles').textContent.includes('2.25 mi of 3 mi'),'Weekly total did not include the run: '+JSON.stringify({summary:at('#sessionRunMiles')?.textContent,runLog:read().runLog,goal:read().weeklyMilesGoal,now:win.Date.now()}));
       assert(at('#cooldownStretches li:first-child').textContent.includes('Calves')&&at('#cooldownStretches li:first-child').textContent.includes('30 sec'),'Cooldown did not prioritize the most used muscle');
       const pulses=[];
       win.fetch=()=>{throw Error('Unexpected network request');};

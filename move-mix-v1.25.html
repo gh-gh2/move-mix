@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="2.0.23">
+<meta name="move-mix-version" content="2.0.27">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6jZs4coiJPkr1KSWSIMrrzV3JD9zzMdqIhRnFvLiLqs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OE7F8L52NjiJD4Ym0YqeUKzzfH4LNs2+1LKMUlSHiU8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -122,7 +122,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   <section class="setup" id="weightSetup" hidden><div class="row-title"><h3>Choose weight-room workouts</h3><span>Select one or more</span></div><p class="note">Equipment and space must be available. Use appropriate loads and follow your medical restrictions. No prescribed maximum lifts.</p><div id="weightChoices" class="exercise-list"></div></section>
   <section class="setup" id="outdoorSetup"><div class="toggle-row"><div><h3 style="font-size:14px;margin:0">Outdoor routes available today?</h3><p>Turn on the loop, straightaway, and hill options when weather permits.</p></div><label class="switch" aria-label="Outdoor routes available"><input id="outdoorToggle" type="checkbox"><span class="slider"></span></label></div></section>
 <section class="setup" id="extraHome" hidden><h3>Home options</h3>
-    <label>Workout plan <select id="trainingObjective"><option value="balanced">Balanced full-body</option><option value="strength">Strength</option><option value="endurance">Muscular endurance</option><option value="cardio">Cardio</option><option value="mobility">Mobility and recovery</option></select></label>
+    <label>Workout plan <select id="trainingObjective"><option value="balanced">Balanced full-body</option><option value="strength">Strength</option><option value="endurance">Muscular endurance</option><option value="cardio">Cardio</option><option value="mobility">Mobility and recovery</option><option value="pfraRecovery">PFRA tune-up · two days before test</option></select></label>
     <label>Training method <select id="trainingMethod"><option value="auto">Automatic / Recommended</option><option value="classic">Classic sets</option><option value="circuit">Circuit training</option><option value="tempo">Tempo training</option><option value="isometric">Isometric training</option><option value="emom">EMOM</option><option value="amrap">AMRAP</option><option value="interval">Interval training</option><option value="ladder">Ladder training</option><option value="classicMix">Move Mix Classic</option></select> <button class="ghost" id="trainingMethodInfo" type="button" aria-label="Training method descriptions">ⓘ</button></label>
     <p class="note" id="trainingCompatibility" role="status"></p>
     <label>Experience <select id="trainingExperience"><option value="beginner">New or returning</option><option value="intermediate">Some experience</option><option value="advanced">Experienced</option></select></label>
@@ -136,7 +136,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
       <p class="note">Every run starts with a five-minute warm-up. Enter 0 movement minutes for a run only.</p>
       <div id="runPlanPace" class="runmeta" aria-live="polite"></div>
     </div>
-    <div class="run-row" id="homeWarmupRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Warm-up</h3><p>Follow the PT warm-up, then warm up on your own if time remains.</p></div><select id="warmupSelect" aria-label="Warm-up duration"><option value="5">5 minutes</option><option value="10">10 minutes</option></select></div><div class="run-row" id="homeLengthRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Session length</h3><p>At-home workouts use a timed session.</p></div><select id="lengthSelect" aria-label="Workout session length"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="run-row" id="homeSpaceRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Running space</h3></div><select id="spaceSelect" aria-label="Running space"><option value="open">Open space</option><option value="track">Track available</option></select></div><div class="run-row" id="startAreaRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Where do you want to begin?</h3><p>Choose your first movement category.</p></div><select id="startCategory" aria-label="Starting workout category"><option value="all">Surprise me</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="core">Core</option><option value="full">Full body</option><option value="cardio">Plyometrics / cardio</option></select></div><div id="ptSetup"><label>Assigned starting location <select id="ptStation"></select></label></div><div id="assessmentSetup"><h3>Beginning-of-PT assessment</h3><p>Buddy A performs one minute of hand-release push-ups and one minute of sit-ups while Buddy B counts. Switch roles. Two buddy pairs can share a station. If someone is absent, check in with your assigned backup pair.</p><button type="button" class="action" id="assessmentBtn">Record today’s scores</button></div><button class="start" id="startBtn" type="button">Build my first station →</button></section>
+    <div class="run-row" id="homeWarmupRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Warm-up</h3><p>Follow the PT warm-up, then warm up on your own if time remains.</p></div><select id="warmupSelect" aria-label="Warm-up duration"><option value="5">5 minutes</option><option value="10">10 minutes</option></select></div><div class="run-row" id="homeLengthRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Session length</h3><p>At-home workouts use a timed session.</p></div><select id="lengthSelect" aria-label="Workout session length"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="run-row" id="homeSpaceRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Running space</h3></div><select id="spaceSelect" aria-label="Running space"><option value="open">Open space</option><option value="track">Track available</option></select></div><div class="run-row" id="startAreaRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Where do you want to begin?</h3><p>Choose your first movement category.</p></div><select id="startCategory" aria-label="Starting workout category"><option value="all">Surprise me</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="core">Core</option><option value="full">Full body</option><option value="cardio">Plyometrics / cardio</option></select></div><div id="ptSetup"><label>PT workout <select id="ptWorkoutFormat"><option value="stations">Assigned stations</option><option value="pfraRecovery">Recovery / PFRA prep · 25–30 minutes</option></select></label><p class="note" id="ptWorkoutFormatNote" hidden>Mobility first, a few easy PFRA movement rehearsals, one relaxed jog, and two brief controlled strides. Designed for the PT block two days before a test.</p><label id="ptStationLabel">Assigned starting location <select id="ptStation"></select></label></div><div id="assessmentSetup"><h3>Beginning-of-PT assessment</h3><p>Buddy A performs one minute of hand-release push-ups and one minute of sit-ups while Buddy B counts. Switch roles. Two buddy pairs can share a station. If someone is absent, check in with your assigned backup pair.</p><button type="button" class="action" id="assessmentBtn">Record today’s scores</button></div><button class="start" id="startBtn" type="button">Build my first station →</button></section>
   <section class="session" id="session" hidden><div class="progressline"><span id="roundLabel">ROUND 1 OF 6</span><span id="levelLabel">CHALLENGE 2 / 3</span></div><div class="progress"><span id="bar"></span></div><p class="runmeta" id="stationNotice" hidden></p><div id="stage"></div><div class="history" id="history"></div><div class="actions" id="activeWorkoutActions"><button class="action" id="correctStation" hidden>Change station / exercise number</button><button class="action" id="forceFinisher" hidden>Make next exercise the finisher</button><button class="action" id="pauseWorkout" type="button">Pause workout</button><button class="action" id="endWorkout" type="button">End workout</button></div></section>
   <p class="bottom">Workouts, assessments, attendance, feedback and PFRA records stay on this device. Partner transfers contain only the information you choose to share. Exports and backups are saved only when you choose to download them.<br>Scale or stop any movement if you feel pain, dizziness, or unusual shortness of breath.<br><span id="appVersion"></span></p>
 </div>
@@ -171,7 +171,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '2.0.23';
+  const APP_VERSION = '2.0.27';
   const DATA_SCHEMA = 14;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -460,7 +460,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   const holdMovements=new Set(movementBank.filter(m=>m.variants.some(holdVariant)).map(m=>m.id));
   const isExplosive=m=>/Plyometrics/.test(m.kind);
   const initialFeedback=()=>({effort:'good',balance:'good',power:'good'});
-  const defaultState = {winter:{sessions:[],manual:{},tracker:{cardio:[],pfra:null,social:[],hrpu:[],situps:[],murph:null,book:null,cookingMeals:[],cookingLearned:''}},winterPacketDraft:{},attendancePrefillEnabled:true,dailyAssessments:{},attendanceReports:[],feedbackReports:[],ptSession:null,weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,weeklySchedule:Array.from({length:7},()=>({focus:'all',runKind:''})),homeWidgets:['progressBtn','recordsBtn','preferencesBtn','splitOpen','nutritionBtn','attendanceHomeOpen','exerciseLibraryBtn'],whatsNewSeen:'',guideSeen:false,trainingObjective:'balanced',trainingMethod:'auto',trainingExperience:'beginner',homeEquipmentMode:'bodyweight',homePlan:null,muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'BC',durations:{},rotationExclusions:[],homeNeverAgain:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'SFH',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,activityCount:0};
+  const defaultState = {winter:{sessions:[],manual:{},tracker:{cardio:[],pfra:null,social:[],hrpu:[],situps:[],murph:null,book:null,cookingMeals:[],cookingLearned:''}},winterPacketDraft:{},attendancePrefillEnabled:true,dailyAssessments:{},attendanceReports:[],feedbackReports:[],ptSession:null,weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,weeklySchedule:Array.from({length:7},()=>({focus:'all',runKind:''})),homeWidgets:['progressBtn','recordsBtn','preferencesBtn','splitOpen','nutritionBtn','attendanceHomeOpen','exerciseLibraryBtn'],whatsNewSeen:'',guideSeen:false,trainingObjective:'balanced',trainingMethod:'auto',trainingExperience:'beginner',homeEquipmentMode:'bodyweight',homePlan:null,muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'BC',durations:{},rotationExclusions:[],homeNeverAgain:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'SFH',ptWorkoutFormat:'stations',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,activityCount:0};
 
   const winterPacketFields=[
     {key:'cadetName',label:'Cadet name',single:true},
@@ -504,7 +504,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   const MAX_IMPORT_BYTES = 5_000_000;
   const MAX_RECORDS = 50_000;
   const recordCollections = ['history','performanceLog','measurements','pfraRecords','calendar','calendarGoals','runLog'];
-  const settingKeys = ['profile','mode','place','outdoor','homeMinutes','homeWarmup','homeSpace','startCategory','homeRun','quiet','recovery','gear','weightSelected','rotationExclusions','homeNeverAgain','hrAge','weeklyMilesGoal','weeklySchedule','homeWidgets','trainingObjective','trainingMethod','trainingExperience','homeEquipmentMode','attendancePrefillEnabled'];
+  const settingKeys = ['profile','mode','place','ptWorkoutFormat','outdoor','homeMinutes','homeWarmup','homeSpace','startCategory','homeRun','quiet','recovery','gear','weightSelected','rotationExclusions','homeNeverAgain','hrAge','weeklyMilesGoal','weeklySchedule','homeWidgets','trainingObjective','trainingMethod','trainingExperience','homeEquipmentMode','attendancePrefillEnabled'];
   const homeWidgetIds=['progressBtn','recordsBtn','preferencesBtn','splitOpen','nutritionBtn','attendanceHomeOpen','exerciseLibraryBtn'];
   const homeWidgetLabels={progressBtn:'My Progress',recordsBtn:'Records',preferencesBtn:'Preferences',splitOpen:'Running the PFRA?',nutritionBtn:'Nutrition & Hydration',attendanceHomeOpen:'See PT attendance',exerciseLibraryBtn:'Exercise Library'};
   const trainingObjectives={
@@ -512,7 +512,8 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     strength:{label:'Strength',patterns:['push','pull','knee','hip'],compound:true},
     endurance:{label:'Muscular endurance',patterns:['push','pull','knee','hip','core','locomotion']},
     cardio:{label:'Cardiovascular conditioning',patterns:['locomotion','plyometric','full']},
-    mobility:{label:'Mobility and recovery',patterns:['mobility','balance','hip','core']}
+    mobility:{label:'Mobility and recovery',patterns:['mobility','balance','hip','core']},
+    pfraRecovery:{label:'PFRA tune-up · two days before test',patterns:['mobility','push','core','locomotion']}
   };
   const trainingMethods={
     auto:['Automatic / Recommended','Chooses a compatible method from your objective, equipment, experience, and session length.'],
@@ -545,7 +546,8 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     cardio:['auto','circuit','noncompete','emom','amrap','interval','density','plyometric','classicMix'],
     pfra:['auto','classic','circuit','antagonist','noncompete','tempo','emom','amrap','interval','ladder','density','classicMix'],
     core:['auto','classic','circuit','noncompete','tempo','isometric','emom','amrap','interval','ladder','unilateral','density'],
-    mobility:['auto','classic','circuit','tempo','isometric','unilateral','density']
+    mobility:['auto','classic','circuit','tempo','isometric','unilateral','density'],
+    pfraRecovery:['auto','classic']
   };
   for(const d of exerciseDatabase.values()){const patterns=d.pattern?[d.pattern]:[d.group];d.objectives=d.objectives||Object.keys(trainingObjectives).filter(id=>id==='balanced'||trainingObjectives[id].patterns.some(pattern=>patterns.some(value=>value.includes(pattern)||pattern.includes(value))));d.compatibleMethods=d.compatibleMethods||Object.keys(trainingMethods).filter(method=>d.objectives.some(objective=>methodCompatibility[objective]?.includes(method)));}
   const defaultHomeWidgets=['progressBtn','recordsBtn','preferencesBtn','splitOpen','nutritionBtn','attendanceHomeOpen','exerciseLibraryBtn'];
@@ -592,7 +594,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     return value;
   }
   function settingValid(key,value){
-    const choices = {profile:['BC','BCL'],mode:['pt','home','run'],place:['RB','SFH','WR'],homeMinutes:[10,15,20,30,45,60],homeWarmup:[5,10],homeSpace:['open','track'],startCategory:categories.map(c=>c[0]),homeRun:['yes','optional','no'],trainingObjective:Object.keys(trainingObjectives),trainingMethod:Object.keys(trainingMethods),trainingExperience:['beginner','intermediate','advanced'],homeEquipmentMode:['bodyweight','equipment']};
+    const choices = {profile:['BC','BCL'],mode:['pt','home','run'],place:['RB','SFH','WR'],ptWorkoutFormat:['stations','pfraRecovery'],homeMinutes:[10,15,20,30,45,60],homeWarmup:[5,10],homeSpace:['open','track'],startCategory:categories.map(c=>c[0]),homeRun:['yes','optional','no'],trainingObjective:Object.keys(trainingObjectives),trainingMethod:Object.keys(trainingMethods),trainingExperience:['beginner','intermediate','advanced'],homeEquipmentMode:['bodyweight','equipment']};
     if(owns(choices,key))return choices[key].includes(value);
     if(['outdoor','quiet','recovery','attendancePrefillEnabled'].includes(key))return typeof value === 'boolean';
     if(key === 'hrAge')return value === null || integerIn(value,18,100);
@@ -757,14 +759,22 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     ]
   };
   function stationList(){return ptStations[state.place]||[];}
-  function stationMode(){return state.mode==='pt'&&stationList().length>0;}
-  function focusGroupsAllowed(){return state.mode==='pt'&&state.place==='SFH'&&!['court','bars'].includes(state.ptStart);}
+  function isPfraPrep(){return state.mode==='pt'&&state.ptWorkoutFormat==='pfraRecovery';}
+  function stationMode(){return state.mode==='pt'&&state.ptWorkoutFormat!=='pfraRecovery'&&stationList().length>0;}
+  function focusGroupsAllowed(){return state.mode==='pt'&&state.ptWorkoutFormat!=='pfraRecovery'&&state.place==='SFH'&&!['court','bars'].includes(state.ptStart);}
+  const SFH_COURT_BARS_SWITCH=6*60+32;
+  function courtBarsSwitched(){
+    if(!state.sessionStarted)return false;
+    const now=new Date(),started=new Date(state.sessionStarted),switchAt=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,32,0,0);
+    const sameDay=started.getFullYear()===now.getFullYear()&&started.getMonth()===now.getMonth()&&started.getDate()===now.getDate();
+    return sameDay&&state.sessionStarted<switchAt.getTime()&&clockMinutes()>=SFH_COURT_BARS_SWITCH;
+  }
   function currentStation(round=state.round){
     if(!stationMode()||!state.ptStart)return null;
     const list=stationList(),start=list.findIndex(s=>s.id===state.ptStart);
     if(start<0)return null;
     if(state.place==='SFH'&&['annex','core'].includes(state.ptStart))return list[start];
-    if(state.place==='SFH'&&['court','bars'].includes(state.ptStart)){const midpoint=Math.max(1,Math.ceil((state.goal||6)/2)),switched=round>=midpoint;const id=switched?(state.ptStart==='court'?'bars':'court'):state.ptStart;return list.find(s=>s.id===id)||null;}
+    if(state.place==='SFH'&&['court','bars'].includes(state.ptStart)){const id=courtBarsSwitched()?(state.ptStart==='court'?'bars':'court'):state.ptStart;return list.find(s=>s.id===id)||null;}
     return list[(start+round)%list.length];
   }
   function stationOptions(){
@@ -776,8 +786,9 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     const select=$('#ptStation'),old=select.dataset.place===state.place?select.value:'';
     select.innerHTML='<option value="">Select assignment</option>'+stationOptions();
     select.value=old;select.dataset.place=state.place;
-    $('#ptSetup').hidden=!stationMode();$('#assessmentSetup').hidden=state.mode!=='pt';
+    $('#ptSetup').hidden=state.mode!=='pt';$('#ptStationLabel').hidden=!stationMode();$('#ptWorkoutFormatNote').hidden=!isPfraPrep();$('#assessmentSetup').hidden=state.mode!=='pt'||isPfraPrep();
     $('#ptStation').disabled=activeWorkout();
+    $('#ptWorkoutFormat').disabled=activeWorkout();
   }
   function renderStationNotice(){
     const s=currentStation(),running=state.stage==='run'||state.stage==='transition'&&state.transitionTo==='run';
@@ -835,7 +846,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   function showWhatsNew(force=false){
     if(!force&&state.whatsNewSeen===APP_VERSION)return;
     state.whatsNewSeen=APP_VERSION;save();
-    dialog(`What's New in ${APP_VERSION}`,`<p>Home setup has five focused plans and a shorter list of training methods, alongside faster warm-up controls and clearer movement guidance.</p><ul><li>Bar and court PT assignments use two-lap runs without focus laps or focus groups.</li><li>Skip warm-up is available in Home, PT, and Run workouts.</li><li>Never again removes a movement from future at-home plans on this device.</li></ul><h3>Recent update history</h3><ul><li><strong>2.0.23</strong> — PT finisher starts at 6:48 a.m.</li><li><strong>2.0.22</strong> — Added the full, read-only Exercise Library overview to the home tools.</li><li><strong>2.0.21</strong> — Simplified Home training methods while preserving support for active legacy plans.</li><li><strong>2.0.20</strong> — Two-lap bar and court runs, warm-up skip controls, five focused workout plans, home movement exclusions, and clearer instructions for newer movements.</li><li><strong>2.0.19</strong> — Enabled Microsoft Forms attendance prefill by default for users without a saved choice. Preferences keeps a saved opt-out.</li><li><strong>2.0.18</strong> — Added reviewable PT attendance handoff to Microsoft Forms, with local drafts and a manual fallback.</li><li><strong>2.0.17</strong> — Removed screenshot arrows from the User guide.</li><li><strong>2.0.16</strong> — Added screenshots and a guided tour of workout screens and home tools.</li><li><strong>2.0.15</strong> — Stronger countdown cues and screen wake lock during active workouts.</li><li><strong>2.0.14</strong> — Fixed Winter Challenge use counting when ending during active movement.</li><li><strong>2.0.13</strong> — Expanded the documented evidence base, including HPRC military human-performance guidance.</li><li><strong>2.0.12</strong> — Independent mobility sequence and documented content and asset provenance.</li><li><strong>2.0.11</strong> — Structured Home training and exercise library, midpoint SFH Court/bar switch, and logged-performance progression guidance.</li></ul><p class="note">Your workout records and challenge progress stay saved on this device.</p><button class="action primary" id="closeWhatsNew" type="button">Continue</button>`,true);
+    dialog(`What's New in ${APP_VERSION}`,`<p>PT mode now includes a 25–30 minute Recovery / PFRA prep workout, with mobility first, a relaxed jog, and two controlled short strides.</p><ul><li>Bar and court PT assignments use two-lap runs without focus laps or focus groups.</li><li>Skip warm-up is available in Home, PT, and Run workouts.</li><li>Never again removes a movement from future at-home plans on this device.</li></ul><h3>Recent update history</h3><ul><li><strong>2.0.27</strong> — Added a 25–30 minute Recovery / PFRA prep workout to PT mode with mobility rounds, a relaxed jog, two controlled strides, and light push-up and sit-up practice.</li><li><strong>2.0.26</strong> — Added one easy jog and two controlled short strides to the PFRA tune-up while keeping the workout brief and mobility focused.</li><li><strong>2.0.25</strong> — Added a short, equipment-free PFRA movement rehearsal for two days before a test, with mobility first and no running.</li><li><strong>2.0.24</strong> — Court and Pull-up Bars groups switch locations at 6:32 a.m.</li><li><strong>2.0.23</strong> — PT finisher starts at 6:48 a.m.</li><li><strong>2.0.22</strong> — Added the full, read-only Exercise Library overview to the home tools.</li><li><strong>2.0.21</strong> — Simplified Home training methods while preserving support for active legacy plans.</li><li><strong>2.0.20</strong> — Two-lap bar and court runs, warm-up skip controls, five focused workout plans, home movement exclusions, and clearer instructions for newer movements.</li><li><strong>2.0.19</strong> — Enabled Microsoft Forms attendance prefill by default for users without a saved choice. Preferences keeps a saved opt-out.</li><li><strong>2.0.18</strong> — Added reviewable PT attendance handoff to Microsoft Forms, with local drafts and a manual fallback.</li><li><strong>2.0.17</strong> — Removed screenshot arrows from the User guide.</li><li><strong>2.0.16</strong> — Added screenshots and a guided tour of workout screens and home tools.</li><li><strong>2.0.15</strong> — Stronger countdown cues and screen wake lock during active workouts.</li><li><strong>2.0.14</strong> — Fixed Winter Challenge use counting when ending during active movement.</li><li><strong>2.0.13</strong> — Expanded the documented evidence base, including HPRC military human-performance guidance.</li><li><strong>2.0.12</strong> — Independent mobility sequence and documented content and asset provenance.</li><li><strong>2.0.11</strong> — Structured Home training and exercise library, midpoint SFH Court/bar switch, and logged-performance progression guidance.</li></ul><p class="note">Your workout records and challenge progress stay saved on this device.</p><button class="action primary" id="closeWhatsNew" type="button">Continue</button>`,true);
     $('#closeWhatsNew').onclick=()=>$('#ptDialog').close();
   }
   function showWhatsNewIfNeeded(){if(state.whatsNewSeen!==APP_VERSION&&!activeWorkout()&&validName(state.cadetName))showWhatsNew()}
@@ -1268,7 +1279,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
       .map(({area,part})=>({area,part:injuryParts[area].some(([id])=>id===part)?part:'all'}));
     result.feedback={...initialFeedback(),...(saved.feedback||{})};
     result.measurements=Array.isArray(saved.measurements)?saved.measurements:[];result.pfraRecords=Array.isArray(saved.pfraRecords)?saved.pfraRecords:[];result.history=Array.isArray(saved.history)?saved.history:[];result.performanceLog=Array.isArray(saved.performanceLog)?saved.performanceLog:[];result.sessionLog=Array.isArray(saved.sessionLog)?saved.sessionLog:[];result.sessionStarted=Number(saved.sessionStarted)||0;result.weightSelected=Array.isArray(saved.weightSelected)?saved.weightSelected.filter(x=>typeof x==='string'):[];result.weightIndex=integerIn(saved.weightIndex,0,weightWods.length)?saved.weightIndex:0;
-    result.goal=Number(result.goal)||6;result.mode=['pt','home','run'].includes(result.mode)?result.mode:'pt';result.homeMinutes=[10,15,20,30,45,60].includes(Number(result.homeMinutes))?Number(result.homeMinutes):20;result.homeWarmup=[5,10].includes(Number(saved.homeWarmup))?Number(saved.homeWarmup):5;result.warmupEnd=Number(saved.warmupEnd)||0;result.ptPeriod=result.ptPeriod==='PM'?'PM':'AM';
+    result.goal=Number(result.goal)||6;result.mode=['pt','home','run'].includes(result.mode)?result.mode:'pt';result.ptWorkoutFormat=saved.ptWorkoutFormat==='pfraRecovery'?'pfraRecovery':'stations';result.homeMinutes=[10,15,20,30,45,60].includes(Number(result.homeMinutes))?Number(result.homeMinutes):20;result.homeWarmup=[5,10].includes(Number(saved.homeWarmup))?Number(saved.homeWarmup):5;result.warmupEnd=Number(saved.warmupEnd)||0;result.ptPeriod=result.ptPeriod==='PM'?'PM':'AM';
     result.round=integerIn(result.round,0,MAX_RECORDS)?result.round:0;
     result.level=integerIn(result.level,1,4)?result.level:2;
     result.moveSwitchSeconds=[3,4].includes(saved.moveSwitchSeconds)?saved.moveSwitchSeconds:0;
@@ -1278,7 +1289,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     result.ptCooldownEnd=timestamp(saved.ptCooldownEnd)?saved.ptCooldownEnd:0;
     result.runLog=Array.isArray(saved.runLog)?saved.runLog:[];
     const migratedHomePlan=isObject(saved.homePlan)?{...saved.homePlan,objective:legacyObjectives[saved.homePlan.objective]||saved.homePlan.objective}:saved.homePlan;
-    result.homePlan=validHomePlan(migratedHomePlan)&&saved.mode==='home'?migratedHomePlan:null;
+    result.homePlan=validHomePlan(migratedHomePlan)&&(saved.mode==='home'||saved.mode==='pt'&&result.ptWorkoutFormat==='pfraRecovery')?migratedHomePlan:null;
     result.muscleWork=Object.fromEntries(Object.keys(stretches).filter(key=>inRange(saved.muscleWork?.[key],1,1e9)).map(key=>[key,saved.muscleWork[key]]));
     const plan=saved.runPlan;
     result.runPlan=isObject(plan)&&owns(runPlans,plan.kind)&&inRange(plan.miles,.01,300)&&integerIn(plan.movementMinutes,0,120)?plan:null;
@@ -1796,7 +1807,8 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
      {id:'trackSprintJog4',label:'Indoor Track · 4 Laps · Sprint–Jog–Sprint',detail:'Lap 1: Focus lap — follow the focus announced in person. Lap 2: Fast controlled effort. Lap 3: Recovery jog. Lap 4: Fast controlled effort. Do not sprint all-out for an entire lap.'}
    ];
    function availableRuns(){
-     if(state.mode==='home'&&(state.homeRun==='no'||state.recovery))return [{id:'homeRest',label:state.homeRun==='no'?'Rest interval':'Recovery interval',detail:state.homeRun==='no'?'Rest or move gently, then continue to your next exercise.':'Rest or move gently for 60 seconds; no running required.'}];if(state.mode==='home')return state.homeSpace==='track'?[{id:'homeTrack',label:'Track · 1 lap',detail:'Run a comfortable lap on your available track.'}]:[{id:'homeOpen',label:'Open space · 60 sec',detail:'Jog or shuttle across a safe, clear area for 60 seconds.'}];
+    if((state.mode==='home'||isPfraPrep())&&state.homePlan?.objective==='pfraRecovery')return state.homePlan.completed<5?[{id:'homeRecoveryJog',label:'Easy jog · 60 seconds',detail:'Jog easily for 60 seconds on a clear, level route. Keep the effort relaxed and conversational; walk instead if needed.'}]:[{id:'homeRecoveryStrides',label:'Two relaxed strides · 10 seconds each',detail:'On a clear, level straightaway, do 2 × 10-second smooth, quick strides at about 70–80% effort. Walk easily for at least 60 seconds between them. Build speed gradually, slow down smoothly, and do not sprint all-out. Skip them if anything hurts or your legs feel heavy.'}];
+    if(state.mode==='home'&&(state.homeRun==='no'||state.recovery))return [{id:'homeRest',label:state.homeRun==='no'?'Rest interval':'Recovery interval',detail:state.homeRun==='no'?'Rest or move gently, then continue to your next exercise.':'Rest or move gently for 60 seconds; no running required.'}];if(state.mode==='home')return state.homeSpace==='track'?[{id:'homeTrack',label:'Track · 1 lap',detail:'Run a comfortable lap on your available track.'}]:[{id:'homeOpen',label:'Open space · 60 sec',detail:'Jog or shuttle across a safe, clear area for 60 seconds.'}];
      const runs=state.place==='SFH'?(state.mode==='pt'&&['court','bars'].includes(state.ptStart)?trackRuns:trackFocusRuns):rbPerimeter.concat(rbSprints);
      return state.outdoor?runs.concat(outdoorRuns):runs;
    }
@@ -2231,7 +2243,7 @@ function setSetup(){
     $('#completedWorkoutHome').hidden=state.stage!=='done'||workoutSavePending;
     for(const control of document.querySelectorAll('#plannedRunSetup input,#injurySetup button,#injurySetup select,#modeSetup button,#setup button,#outdoorSetup input,#weightSetup input,#extraHome input,#extraHome select,#runSetup select'))control.disabled=active;
   }
-  function renderMode(){renderBuddy();renderStations();if($('#extraHome'))$('#extraHome').hidden=state.mode!=='home';if($('#partnerSetup'))$('#partnerSetup').hidden=state.mode!=='pt';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode)});$('#plannedRunSetup').hidden=state.mode!=='run';if(state.mode==='run')renderRunPlanPace();$('#homeWarmupRow').hidden=state.mode!=='home';$('#homeLengthRow').hidden=state.mode!=='home';$('#homeSpaceRow').hidden=state.mode!=='home';$('#outdoorSetup').hidden=state.mode!=='pt'||state.place==='WR';$('#setup').hidden=state.mode!=='pt';$('#weightSetup').hidden=state.mode!=='pt'||state.place!=='WR';$('#startAreaRow').hidden=state.mode!=='home'||hasHomeFocus();$('#runSetup').hidden=false;$('#trainingObjective').value=state.trainingObjective;$('#trainingMethod').value=state.trainingMethod;$('#trainingExperience').value=state.trainingExperience;$('#homeEquipmentMode').value=state.homeEquipmentMode;updateTrainingCompatibility(false);renderRunOptions();renderWeightChoices()}
+  function renderMode(){renderBuddy();renderStations();if($('#extraHome'))$('#extraHome').hidden=state.mode!=='home';if($('#partnerSetup'))$('#partnerSetup').hidden=state.mode!=='pt';document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('selected',b.dataset.mode===state.mode)});$('#plannedRunSetup').hidden=state.mode!=='run';if(state.mode==='run')renderRunPlanPace();$('#homeWarmupRow').hidden=state.mode!=='home';$('#homeLengthRow').hidden=state.mode!=='home';$('#homeSpaceRow').hidden=state.mode!=='home';$('#outdoorSetup').hidden=state.mode!=='pt'||state.place==='WR';$('#setup').hidden=state.mode!=='pt';$('#weightSetup').hidden=state.mode!=='pt'||state.place!=='WR'||isPfraPrep();$('#startAreaRow').hidden=state.mode!=='home'||hasHomeFocus();$('#runSetup').hidden=false;$('#trainingObjective').value=state.trainingObjective;$('#trainingMethod').value=state.trainingMethod;$('#trainingExperience').value=state.trainingExperience;$('#homeEquipmentMode').value=state.homeEquipmentMode;$('#ptWorkoutFormat').value=state.ptWorkoutFormat||'stations';$('#startBtn').textContent=state.mode==='pt'&&state.ptWorkoutFormat==='pfraRecovery'?'Start Recovery / PFRA prep →':'Build my first station →';updateTrainingCompatibility(false);renderRunOptions();renderWeightChoices()}
   const weightWods=[
     {id:'circuit',name:'Foundations Circuit',format:'3 rounds · quality over speed',moves:'10 air squats · 8 incline push-ups · 12 sit-ups · 30-sec easy bike/row',areas:['leg','arm','back','neck']},
     {id:'rowcore',name:'Row + Core',format:'12-minute alternating intervals',moves:'1 min easy/moderate rowing · 1 min dead bugs or controlled plank; repeat',areas:['arm','back','leg','neck']},
@@ -2451,9 +2463,9 @@ function setSetup(){
   function clockMinutes(){const d=new Date();return d.getHours()*60+d.getMinutes()}
   const PT_FINISHER_START=6*60+48;
   function ptFinisherDue(){const now=clockMinutes();return state.mode==='pt'&&now>=PT_FINISHER_START&&now<420}
-  function sessionDue(){return state.mode!=='pt'&&state.stage!=='warmup'&&!state.finisher&&state.sessionEnd>0&&Date.now()>=state.sessionEnd}
+  function sessionDue(){return (state.mode!=='pt'||isPfraPrep())&&state.stage!=='warmup'&&!state.finisher&&state.sessionEnd>0&&Date.now()>=state.sessionEnd}
   function finishTimedSession(){
-    if(state.mode==='run')completeWorkout();
+    if(state.mode==='run'||isPfraPrep())completeWorkout();
     else reachHomeGoal();
   }
   function shouldFinish(){return !state.finisher&&(state.forceFinisher||ptFinisherDue())}
@@ -2488,7 +2500,7 @@ function setSetup(){
   }
   function selectFirst(){
     if(currentStation())return synchronizedPtPick(rotationPool(eligible()),state.round);
-    if(state.mode==='home'&&state.homePlan&&state.homePlan.method!=='classicMix')return movementBank.find(m=>m.id===homePlanItem()?.id)||null;
+    if((state.mode==='home'||isPfraPrep())&&state.homePlan&&state.homePlan.method!=='classicMix')return movementBank.find(m=>m.id===homePlanItem()?.id)||null;
     const options=eligible();
     if(hasHomeFocus()){
       const rotation=rotationPool(options);
@@ -2697,22 +2709,24 @@ function setSetup(){
       if(station&&!station.moves.includes(m.id))return false;
       if(unavailable.has(m.id)||injuryExcluded(m))return false;
       if(state.mode==='home'){
-        if(state.homeEquipmentMode==='bodyweight'&&m.gear)return false;
-        if(state.homeEquipmentMode==='equipment'&&(!m.gear||!state.gear?.includes(m.gear)))return false;
+        if(state.trainingObjective!=='pfraRecovery'&&state.homeEquipmentMode==='bodyweight'&&m.gear)return false;
+        if(state.trainingObjective!=='pfraRecovery'&&state.homeEquipmentMode==='equipment'&&(!m.gear||!state.gear?.includes(m.gear)))return false;
         if(m.space==='track'&&state.homeSpace!=='track'||m.space==='open'&&state.homeSpace!=='open')return false;
         if(data.technical==='advanced'&&state.trainingExperience!=='advanced')return false;
         if(state.quiet&&data.noise==='high')return false;
         if(state.recovery&&(data.impact==='high'||data.fatigue==='high'))return false;
       }else if(state.mode==='pt'){
-        if(!m.where.includes(state.place)||barOnly&&(!station||station.id!=='bars'))return false;
-        if(m.gear&&!barOnly)return false;
+        if(isPfraPrep()){if(m.gear)return false;}
+        else if(!m.where.includes(state.place)||barOnly&&(!station||station.id!=='bars'))return false;
+        if(!isPfraPrep()&&m.gear&&!barOnly)return false;
       }else if(m.gear||['Bar station','Stair station','Wall station'].includes(m.kind))return false;
+      if(state.mode==='home'&&state.homePlan?.objective==='pfraRecovery'&&m.gear)return false;
       return true;
     });
   }
   function resolvedTrainingMethod(){
     if(state.trainingMethod!=='auto')return state.trainingMethod;
-    return ({balanced:'circuit',strength:state.homeEquipmentMode==='equipment'?'classic':'tempo',endurance:'circuit',growth:state.homeEquipmentMode==='equipment'?'antagonist':'tempo',athletic:'noncompete',power:'interval',cardio:'interval',pfra:'circuit',core:'density',mobility:'circuit'})[state.trainingObjective]||'circuit';
+    return ({balanced:'circuit',strength:state.homeEquipmentMode==='equipment'?'classic':'tempo',endurance:'circuit',growth:state.homeEquipmentMode==='equipment'?'antagonist':'tempo',athletic:'noncompete',power:'interval',cardio:'interval',pfra:'circuit',core:'density',mobility:'circuit',pfraRecovery:'classic'})[state.trainingObjective]||'circuit';
   }
   function updateTrainingCompatibility(resetInvalid=false){
     const objective=trainingObjectives[state.trainingObjective]||trainingObjectives.balanced,methods=methodCompatibility[state.trainingObjective]||methodCompatibility.balanced;
@@ -2720,7 +2734,7 @@ function setSetup(){
     const incompatible=!methods.includes(state.trainingMethod)||['prepost','plyometric'].includes(state.trainingMethod)&&state.trainingExperience==='beginner';
     if(incompatible&&resetInvalid){state.trainingMethod='auto';$('#trainingMethod').value='auto';saveSetting('trainingMethod');}
     const gearNote=state.trainingObjective==='growth'&&state.homeEquipmentMode==='bodyweight'?'Equipment-free sessions can build skill and endurance, but do not promise muscle growth without sufficient resistance. ':'';
-    $('#trainingCompatibility').textContent=gearNote+`Recommended method: ${trainingMethods[resolvedTrainingMethod()][0]}. ${incompatible?'The selected method does not fit this objective or experience; Automatic / Recommended is selected.':''}`;
+    $('#trainingCompatibility').textContent=state.trainingObjective==='pfraRecovery'?'A short, equipment-free rehearsal: gentle mobility, a few easy PFRA repetitions, an easy jog, and two brief controlled strides. Keep the running relaxed and finish fresh.':gearNote+`Recommended method: ${trainingMethods[resolvedTrainingMethod()][0]}. ${incompatible?'The selected method does not fit this objective or experience; Automatic / Recommended is selected.':''}`;
   }
   function homePatterns(){
     const patterns=trainingObjectives[state.trainingObjective]?.patterns||trainingObjectives.balanced.patterns;
@@ -2729,6 +2743,23 @@ function setSetup(){
   function buildHomePlan(){
     const method=resolvedTrainingMethod(),objective=state.trainingObjective,excluded=new Set(state.homeNeverAgain||[]),all=eligible().filter(m=>!excluded.has(m.id)),wanted=homePatterns();
     if(!all.length)return null;
+    if(objective==='pfraRecovery'){
+      const available=new Map(all.filter(m=>!m.gear).map(m=>[m.id,m]));
+      const mobilitySteps=[
+        ['shoulder-circle',1,5,60,20,'Easy shoulder circles; keep the range comfortable.'],
+        ['wall-slides',1,5,60,20,'Slow wall slides with relaxed shoulders; do not force overhead range.'],
+        ['dynamic-leg-swing',1,5,60,20,'Small controlled swings; change legs halfway through.'],
+        ['ankle-rock',1,5,60,20,'Gently move each knee forward over the toes; keep heels down and switch halfway.']
+      ];
+      const recoverySteps=[...mobilitySteps,...mobilitySteps,...mobilitySteps,
+        ['handrelease',2,3,60,30,'Practice only 3 easy hand-release push-ups during this interval. Rest before and after; stop far before fatigue.'],
+        ['situps',2,3,60,30,'Practice only 3 relaxed sit-ups with the usual test setup during this interval; stop far before fatigue.'],
+        ['highknees',1,10,60,20,'March easily for 60 seconds with upright posture and relaxed opposite arm and leg swing.']
+      ];
+      const items=recoverySteps.filter(([id])=>available.has(id)).map(([id,level,reps,seconds,rest,variation],index)=>({id,level,reps,seconds,rest,equipment:'',group:available.get(id).group,pattern:exerciseDatabase.get(id)?.pattern||available.get(id).group,variation,set:1,round:index+1}));
+      if(!items.length)return null;
+      return {version:1,objective,method:'classic',equipmentMode:'bodyweight',runPreference:'yes',items,index:0,completed:0,sinceRun:0,runEvery:3,createdAt:Date.now(),note:'Recovery block · about 25–30 minutes including warm-up: three gentle mobility rounds, a 60-second easy jog, two smooth 10-second strides with walking recovery, then a few relaxed push-up and sit-up rehearsals and marching. No added load. Skip strides if anything hurts or your legs feel heavy; finish feeling fresh.'};
+    }
     const matches=(m)=>{const d=exerciseDatabase.get(m.id)||m,p=d.pattern||m.group;if(objective==='balanced')return true;if(objective==='mobility')return p==='mobility'||p==='balance';if(objective==='cardio')return m.group==='cardio'||p==='locomotion'||p==='plyometrics'||d.cardioDemand==='high';if(objective==='strength')return ['upper','lower','full'].includes(m.group)||wanted.some(w=>p.includes(w));if(objective==='endurance')return ['upper','lower','core','cardio'].includes(m.group)||p==='locomotion';return wanted.some(w=>p.includes(w)||m.group===w)};
     let pool=all.filter(matches);
     if(state.homeFocus==='all'&&state.startCategory!=='all'){const category=pool.filter(m=>m.group===state.startCategory);if(category.length)pool=category;}
@@ -2801,7 +2832,7 @@ function setSetup(){
   function levelFor(m){return Math.max(1,Math.min(4,state.preferences[m.id]||state.level||2))}
   function nextMove(){
     if(currentStation())return synchronizedPtPick(rotationPool(eligible()),state.round);
-    if(state.mode==='home'&&state.homePlan&&state.homePlan.method!=='classicMix')return movementBank.find(m=>m.id===homePlanItem()?.id)||null;
+    if((state.mode==='home'||isPfraPrep())&&state.homePlan&&state.homePlan.method!=='classicMix')return movementBank.find(m=>m.id===homePlanItem()?.id)||null;
     let rotation=rotationPool(eligible());
     const focused=homeFocusCandidates(rotation).filter(movement=>movement.id!==state.current?.id);
     if(focused.length){
@@ -2820,6 +2851,8 @@ function setSetup(){
   }
   function start(){
     if(!validName(state.cadetName)){identityDialog();return;}
+    const ptRecovery=isPfraPrep();
+    if(ptRecovery){state.trainingObjective='pfraRecovery';state.trainingMethod='classic';state.homeEquipmentMode='bodyweight';state.homeRun='yes';state.homePlan=buildHomePlan();if(!state.homePlan){alert('No safe PFRA prep movements are available with these injury restrictions. Ask PT staff for an approved alternative.');return;}}
     const buddy=state.mode==='pt'?setupBuddy():null;
     if(buddy&&(!validName(buddy.name)||!['BC','BCL'].includes(buddy.classification))){
       alert('Enter your buddy’s first and last name and classification, or select Individual.');return;
@@ -2843,7 +2876,7 @@ function setSetup(){
       alert('Running is excluded for this injury selection.');
       return;
     }
-    const weightRoom=state.mode==='pt'&&state.place==='WR';
+    const weightRoom=state.mode==='pt'&&state.place==='WR'&&!ptRecovery;
     if(weightRoom){
       if(!allowedWods().some(w=>state.weightSelected.includes(w.id))){
         alert('Select at least one available weight-room workout.');
@@ -2880,11 +2913,11 @@ function setSetup(){
     state.homeSpace=$('#spaceSelect').value;
     state.startCategory=$('#startCategory').value;
     const home=state.mode==='home';
-    if(home){state.homeFocus=$('#homeFocus').value;state.trainingObjective=$('#trainingObjective').value;state.trainingMethod=$('#trainingMethod').value;state.trainingExperience=$('#trainingExperience').value;state.homeEquipmentMode=$('#homeEquipmentMode').value;state.homePlan=state.trainingMethod==='classicMix'?null:buildHomePlan();if(state.trainingMethod!=='classicMix'&&!state.homePlan){alert(state.homeEquipmentMode==='equipment'?'Select compatible equipment and try again.':'No exercises match these settings. Adjust space, focus, or injury restrictions.');return;}}else state.homePlan=null;
+    if(home){state.homeFocus=$('#homeFocus').value;state.trainingObjective=$('#trainingObjective').value;state.trainingMethod=$('#trainingMethod').value;state.trainingExperience=$('#trainingExperience').value;state.homeEquipmentMode=$('#homeEquipmentMode').value;state.homePlan=state.trainingMethod==='classicMix'?null:buildHomePlan();if(state.trainingMethod!=='classicMix'&&!state.homePlan){alert(state.homeEquipmentMode==='equipment'?'Select compatible equipment and try again.':'No exercises match these settings. Adjust space, focus, or injury restrictions.');return;}}else if(!ptRecovery)state.homePlan=null;
     state.homePeakLevel=0;
     const warmupSeconds=planningRun?runWarmupSeconds:home?state.homeWarmup*60:ptWarmupSeconds;
     state.warmupEnd=state.sessionStarted+warmupSeconds*1000;
-    state.sessionEnd=home?state.warmupEnd+state.homeMinutes*60000:0;
+    state.sessionEnd=home?state.warmupEnd+(state.trainingObjective==='pfraRecovery'?30:state.homeMinutes)*60000:ptRecovery?state.sessionStarted+30*60000:0;
     state.timedFinisher=false;
     state.finisher=false;
     state.finisherDone=false;
@@ -3085,7 +3118,7 @@ function setSetup(){
     tone.stop(start+.21);
   }
   function movementTimer(m,lv,fin){
-    const planned=state.mode==='home'&&!fin?homePlanItem():null;
+    const planned=(state.mode==='home'||isPfraPrep())&&!fin?homePlanItem():null;
     const switchSeconds=switchCue(m,lv)?4:0;
     const timed=state.mode!=='pt';
     const base=Math.min(60,planned?planned.seconds:state.mode==='pt'?35:durationFor(m)+(fin&&!timed?5:0));
@@ -3093,9 +3126,13 @@ function setSetup(){
     return {length:active-(fin&&timed?10:0)+switchSeconds,switchSeconds};
   }
   function prepareTimedMovement(m){
-    if(state.mode==='pt'||state.stage==='finisher'||!state.sessionEnd)return true;
+    if(state.mode==='pt'&&!isPfraPrep()||state.stage==='finisher'||!state.sessionEnd)return true;
     const remaining=(state.sessionEnd-Date.now())/1000;
     const length=movementTimer(m,levelFor(m),false).length;
+    if(isPfraPrep()){
+      if(remaining<length/2){completeWorkout();return false;}
+      return true;
+    }
     if(remaining<length/2){finishTimedSession();return false;}
     // Reserve the current set if a next set could not reliably start after the usual transitions.
     const nextLength=Math.max(length,...rotationPool(eligible()).map(move=>movementTimer(move,levelFor(move),false).length));
@@ -3143,7 +3180,7 @@ function setSetup(){
       <p class="note">Change only feedback that needs adjustment.</p><div id="feedback"></div><div class="record" id="moveRecords"><strong>Record performance (optional)</strong>
         ${metric==='drops'?`<p class="note" id="moveDropHint">Count each time you come down to rest. Aim for 0 drops over the full set.${sideSwitch?' Skip the scheduled side switch when counting.':''}</p>`:''}
         ${entryFields(m.id,moveName(m,lv),metric,'move')}</div>
-      <div class="actions" id="moveActions"><button class="action primary" id="moveDone">${fin?'Finisher complete':runMovement?'Next exercise →':(state.mode==='home'&&selectedRun().id==='homeRest'?'Rest, then next exercise →':'Next → transition to run')}</button>${fin?'<button class="action" id="finisherScale">Use normal difficulty</button>':''}</div>
+      <div class="actions" id="moveActions"><button class="action primary" id="moveDone">${fin?'Finisher complete':runMovement?'Next exercise →':((state.mode==='home'||isPfraPrep())&&selectedRun().id==='homeRest'?'Rest, then next exercise →':'Next → transition')}</button>${fin?'<button class="action" id="finisherScale">Use normal difficulty</button>':''}</div>
       </article>`;
     renderFeedback();
     addExtras();
@@ -3162,6 +3199,7 @@ function setSetup(){
       return true;
     }
     function update(){
+      if(isPfraPrep()&&sessionDue()){clearInterval(tick);completeWorkout();return false;}
       if(runMovement)$('#runMovementRemaining').textContent=fin?'Final movement':splitClock(Math.max(0,Math.ceil((state.sessionEnd-Date.now())/1000)))+' left in movement block';
       const left=Math.max(0,(state.moveEnd-Date.now())/1000);
       const secondHalf=(state.moveLength-state.moveSwitchSeconds)/2;
@@ -3197,13 +3235,14 @@ function setSetup(){
         if(!state.current){completeWorkout();return;}
         state.feedback=initialFeedback();
         beginTransition('move');
-      }else if(state.mode==='home'&&state.homePlan&&state.homePlan.method!=='classicMix'){
+      }else if((state.mode==='home'||isPfraPrep())&&state.homePlan&&state.homePlan.method!=='classicMix'){
         state.homePlan.index++;state.homePlan.completed++;state.homePlan.sinceRun++;save();
-        if(sessionDue()){reachHomeGoal();return;}
+        if(sessionDue()){isPfraPrep()?completeWorkout():reachHomeGoal();return;}
         if(state.homePlan.index>=state.homePlan.items.length){completeWorkout();return;}
         state.activityCount++;state.round++;state.current=nextMove();state.feedback=initialFeedback();
         if(!state.current){completeWorkout();return;}
-        if(state.homeRun!=='no'&&!state.recovery&&state.homePlan.sinceRun>=state.homePlan.runEvery){state.homePlan.sinceRun=0;save();beginTransition('run');}
+        const pfraRunDue=isPfraPrep()&&[4,10].includes(state.homePlan.completed);
+        if(isPfraPrep()?pfraRunDue:state.homePlan.runPreference!=='no'&&!state.recovery&&state.homePlan.sinceRun>=state.homePlan.runEvery){state.homePlan.sinceRun=0;save();beginTransition('run');}
         else beginTransition('move',homePlanItem().rest);
       }else if(sessionDue())reachHomeGoal();
       else if(shouldFinish())enterFinisher();
@@ -3231,7 +3270,7 @@ function setSetup(){
     state.stage=state.transitionTo;if(state.stage==='run')state.intervalStart=Date.now();if(state.stage==='focus'&&!state.focusEnd)state.focusEnd=Date.now()+120000;save();showSession()}
   function movementDestination(m){
     if(currentStation())return currentStation().name;
-    if(!m||state.mode==='home')return 'Clear workout space';
+    if(!m||state.mode==='home'||isPfraPrep())return 'Clear workout space';
     const name=(m.id+' '+m.kind+' '+m.variants.join(' ')).toLowerCase();
     if(name.includes('pull-up')||name.includes('hang'))return 'SFH hallway pull-up bars';
     if(name.includes('stair')||name.includes('step-up'))return 'SFH stairs';
@@ -3239,6 +3278,7 @@ function setSetup(){
     return state.place==='RB'?'RB basketball court':'SFH basketball court / open floor';
   }
   function runDestination(run){
+    if(run.id.startsWith('homeRecovery'))return 'Clear, level running space';
     if(run.id==='homeTrack')return 'Your available track';if(run.id==='homeOpen')return 'Clear open space';if(run.id.startsWith('track'))return 'SFH indoor track / annex';
     if(run.id.startsWith('rb'))return 'RB basketball court · designated running lanes';
     if(run.id==='outdoorLoop')return 'Outdoor small loop';
@@ -3295,7 +3335,7 @@ function setSetup(){
        state.round++;
        state.activityCount++;
        state.feedback=initialFeedback();
-       if(sessionDue())reachHomeGoal();
+       if(sessionDue()){isPfraPrep()?completeWorkout():reachHomeGoal();}
        else if(shouldFinish())enterFinisher();
        else{
          state.current=nextMove();
@@ -3310,13 +3350,13 @@ function setSetup(){
      $('#runDone').onclick=()=>finishInterval(true);
      if(optional)$('#skipHomeRun').onclick=()=>finishInterval(false);
      $('#backMove').onclick=()=>{clearInterval(tick);state.runEnd=0;state.stage='move';save();showSession()};
-     if(state.mode==='home'&&!state.finisher){
+     if((state.mode==='home'||isPfraPrep())&&!state.finisher){
        const checkGoal=()=>{
          if(!sessionDue())return;
          clearInterval(tick);
          if(!restricted&&!recordRunDistance())return;
          if(!restricted)saveRunFeedback(run,$('#runFeedback')?.value);
-         reachHomeGoal();
+         isPfraPrep()?completeWorkout():reachHomeGoal();
        };
        checkGoal();
        if(state.stage==='run')tick=setInterval(checkGoal,200);
@@ -4938,6 +4978,7 @@ for(const input of document.querySelectorAll('[data-gear]')){
   };
 }
 $('#trainingObjective').onchange=()=>{state.trainingObjective=$('#trainingObjective').value;saveSetting('trainingObjective');updateTrainingCompatibility(true)};
+$('#ptWorkoutFormat').onchange=()=>{state.ptWorkoutFormat=$('#ptWorkoutFormat').value;saveSetting('ptWorkoutFormat');renderStations();renderRunOptions();$('#startBtn').textContent=state.ptWorkoutFormat==='pfraRecovery'?'Start Recovery / PFRA prep →':'Build my first station →'};
 $('#trainingMethod').onchange=()=>{state.trainingMethod=$('#trainingMethod').value;updateTrainingCompatibility(true);saveSetting('trainingMethod')};
 $('#trainingExperience').onchange=()=>{state.trainingExperience=$('#trainingExperience').value;updateTrainingCompatibility(true);saveSetting('trainingExperience')};
 $('#homeEquipmentMode').onchange=()=>{state.homeEquipmentMode=$('#homeEquipmentMode').value;saveSetting('homeEquipmentMode');updateTrainingCompatibility(false)};

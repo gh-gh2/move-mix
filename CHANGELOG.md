@@ -1,3 +1,26 @@
+## 2.0.27 · Development candidate
+
+- Added **Recovery / PFRA prep** to PT mode as a separate 25–30 minute workout. It uses a 30-minute cap including PT warm-up and about 26 minutes of planned activity: three gentle mobility rounds, an easy 60-second jog, two controlled 10-second strides with walking recovery, and a few light push-up and sit-up rehearsals.
+- The recovery format skips station assignment and the beginning-of-PT effort assessment, keeps PT attendance reporting, uses bodyweight movements, and applies injury filters.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 59 browser scenarios; 165 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
+## 2.0.26 · Development candidate
+
+- Added one easy 60-second jog and two smooth 10-second strides with walking recovery to the two-days-before-PFRA tune-up. The stride instructions keep effort controlled and say to skip them if the user has pain or heavy legs.
+- Preserved the mobility-first order, small push-up and sit-up rehearsals, and device-local injury and Never again filters.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 58 browser scenarios; 162 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
+## 2.0.25 · Development candidate
+
+- Added a dedicated Home PFRA tune-up for two days before a test: gentle shoulder, hip, and ankle mobility, a few easy push-up and sit-up rehearsals, and a brief relaxed march. It uses no equipment or running, and the instructions tell users to finish fresh.
+- The plan respects injury, equipment, and Home Never again filters; other workout plans and saved data remain intact.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 58 browser scenarios; 160 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
+## 2.0.24 · Development candidate
+
+- SFH Court and Pull-up Bars groups now exchange locations at 6:32 a.m. local time instead of at the workout midpoint. Sessions begun after 6:32 stay with their assigned location; Annex assignments are unchanged.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 58 browser scenarios; 158 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site PT checks remain pending.
+
 ## 2.0.23 · Development candidate
 
 - Changed the scheduled PT finisher start to 6:48 a.m. and retained the 7:00 a.m. cutoff and manual queue control.
