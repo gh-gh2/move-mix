@@ -59,7 +59,7 @@ async function open(state,legacyKey,setup=true,app='move-mix-v1.25.html'){
   }
   if(setup&&at('#ptStation option[value="court"]'))set('#ptStation','court');
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='2.0.27','Version meta');
+  assert(version==='2.0.28','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -204,7 +204,7 @@ async function run(){
       click('#guideBack');assert(at('#ptBody').textContent.includes('Nutrition & Hydration'),'Back from the last step did not return to the prior module');
       click('#guideSkip');assert(read().guideSeen,'Skip did not save guide state');
       assert(at('#closeWhatsNew'),'New profile did not get the update overview');
-      assert(at('#ptBody').textContent.includes('PFRA tune-up')&&at('#ptBody').textContent.includes('2.0.27'),'Update overview omitted the new plan or version history');
+      assert(at('#ptBody').textContent.includes('PFRA tune-up')&&at('#ptBody').textContent.includes('2.0.28'),'Update overview omitted the new plan or version history');
       click('#closeWhatsNew');
       await open(undefined,undefined,false);
       assert(!at('#ptDialog').open&&read().profile==='BCL','Lost identity');
@@ -665,6 +665,14 @@ async function run(){
       assert(at('#stage h2').textContent.includes('2 Laps')&&!at('#stage').textContent.includes('Focus lap'),'Court run should use two laps without focus directions');
       await open(runningStage('SFH',{ptStart:'bars',stage:'run',run:'trackProgressive2',focusSlot:0}));
       assert(at('#stage h2').textContent.includes('2 Laps')&&!at('#stage').textContent.includes('Focus lap'),'Bar run should use two laps without focus directions');
+      const started=new Date(now);started.setHours(13,0,0,0);
+      for(const station of ['court','bars']){
+        await open(runningStage('SFH',{ptStart:station,sessionStarted:started.getTime(),stationMovementsSinceRun:0,round:0,activityCount:0}));
+        for(let cycle=0;cycle<2;cycle++){
+          click('#moveDone');assert(read().stage==='transition'&&read().transitionTo==='move'&&read().stationMovementsSinceRun===1,'First movement should lead to another movement at '+station);click('#startNow');
+          click('#moveDone');assert(read().stage==='transition'&&read().transitionTo==='run'&&read().stationMovementsSinceRun===0&&at('#stage').textContent.includes('2 Laps'),'Second movement should lead to a two-lap run at '+station);click('#startNow');assert(read().stage==='run'&&!at('#stage').textContent.includes('Focus lap'),'Court/bar run cadence or focus settings');click('#runDone');assert(read().stage==='transition'&&read().transitionTo==='move','Run did not return to movement');click('#startNow');
+        }
+      }
       await open(runningStage('SFH',{ptStart:'annex',finisher:false,focusSlot:1}));pressNext('#moveDone');
       assert(at('#focusStatus').textContent.includes('2-minute')&&at('#ringNumber').textContent==='120','Other SFH stations should retain the focus meeting');pressNext('#focusDone');await open(runningStage('SFH',{ptStart:'annex',stage:'run',run:'trackTempo4'}));assert(at('#stage h2').textContent.includes('4 Laps')&&at('#stage').textContent.includes('Focus lap'),'Annex should retain its existing four-lap focus run');
     });
@@ -951,7 +959,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v2.0.27','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v2.0.28','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));

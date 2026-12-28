@@ -1,3 +1,9 @@
+## 2.0.28 · Development candidate
+
+- SFH Court and Pull-up Bars groups now complete two movement blocks before each two-lap run, then repeat that cadence. Their runs still have no focus lap or focus meeting, and the 6:32 a.m. location exchange remains in place.
+- Saved the movement count with the active session so pause and reload preserve the cadence.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 59 browser scenarios; 167 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
 ## 2.0.27 · Development candidate
 
 - Added **Recovery / PFRA prep** to PT mode as a separate 25–30 minute workout. It uses a 30-minute cap including PT warm-up and about 26 minutes of planned activity: three gentle mobility rounds, an easy 60-second jog, two controlled 10-second strides with walking recovery, and a few light push-up and sit-up rehearsals.

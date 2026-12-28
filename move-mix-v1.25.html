@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="2.0.27">
+<meta name="move-mix-version" content="2.0.28">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OE7F8L52NjiJD4Ym0YqeUKzzfH4LNs2+1LKMUlSHiU8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-24TjqhvzzE+vDdifiIQrtGM0LoUsSDGho8RmZqfvHd0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -171,7 +171,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '2.0.27';
+  const APP_VERSION = '2.0.28';
   const DATA_SCHEMA = 14;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -460,7 +460,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   const holdMovements=new Set(movementBank.filter(m=>m.variants.some(holdVariant)).map(m=>m.id));
   const isExplosive=m=>/Plyometrics/.test(m.kind);
   const initialFeedback=()=>({effort:'good',balance:'good',power:'good'});
-  const defaultState = {winter:{sessions:[],manual:{},tracker:{cardio:[],pfra:null,social:[],hrpu:[],situps:[],murph:null,book:null,cookingMeals:[],cookingLearned:''}},winterPacketDraft:{},attendancePrefillEnabled:true,dailyAssessments:{},attendanceReports:[],feedbackReports:[],ptSession:null,weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,weeklySchedule:Array.from({length:7},()=>({focus:'all',runKind:''})),homeWidgets:['progressBtn','recordsBtn','preferencesBtn','splitOpen','nutritionBtn','attendanceHomeOpen','exerciseLibraryBtn'],whatsNewSeen:'',guideSeen:false,trainingObjective:'balanced',trainingMethod:'auto',trainingExperience:'beginner',homeEquipmentMode:'bodyweight',homePlan:null,muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'BC',durations:{},rotationExclusions:[],homeNeverAgain:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'SFH',ptWorkoutFormat:'stations',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,activityCount:0};
+  const defaultState = {winter:{sessions:[],manual:{},tracker:{cardio:[],pfra:null,social:[],hrpu:[],situps:[],murph:null,book:null,cookingMeals:[],cookingLearned:''}},winterPacketDraft:{},attendancePrefillEnabled:true,dailyAssessments:{},attendanceReports:[],feedbackReports:[],ptSession:null,weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,weeklySchedule:Array.from({length:7},()=>({focus:'all',runKind:''})),homeWidgets:['progressBtn','recordsBtn','preferencesBtn','splitOpen','nutritionBtn','attendanceHomeOpen','exerciseLibraryBtn'],whatsNewSeen:'',guideSeen:false,trainingObjective:'balanced',trainingMethod:'auto',trainingExperience:'beginner',homeEquipmentMode:'bodyweight',homePlan:null,muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'BC',durations:{},rotationExclusions:[],homeNeverAgain:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'SFH',ptWorkoutFormat:'stations',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,stationMovementsSinceRun:0,activityCount:0};
 
   const winterPacketFields=[
     {key:'cadetName',label:'Cadet name',single:true},
@@ -760,6 +760,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   };
   function stationList(){return ptStations[state.place]||[];}
   function isPfraPrep(){return state.mode==='pt'&&state.ptWorkoutFormat==='pfraRecovery';}
+  function isCourtBarsRotation(){return state.mode==='pt'&&state.place==='SFH'&&['court','bars'].includes(state.ptStart);}
   function stationMode(){return state.mode==='pt'&&state.ptWorkoutFormat!=='pfraRecovery'&&stationList().length>0;}
   function focusGroupsAllowed(){return state.mode==='pt'&&state.ptWorkoutFormat!=='pfraRecovery'&&state.place==='SFH'&&!['court','bars'].includes(state.ptStart);}
   const SFH_COURT_BARS_SWITCH=6*60+32;
@@ -846,7 +847,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   function showWhatsNew(force=false){
     if(!force&&state.whatsNewSeen===APP_VERSION)return;
     state.whatsNewSeen=APP_VERSION;save();
-    dialog(`What's New in ${APP_VERSION}`,`<p>PT mode now includes a 25–30 minute Recovery / PFRA prep workout, with mobility first, a relaxed jog, and two controlled short strides.</p><ul><li>Bar and court PT assignments use two-lap runs without focus laps or focus groups.</li><li>Skip warm-up is available in Home, PT, and Run workouts.</li><li>Never again removes a movement from future at-home plans on this device.</li></ul><h3>Recent update history</h3><ul><li><strong>2.0.27</strong> — Added a 25–30 minute Recovery / PFRA prep workout to PT mode with mobility rounds, a relaxed jog, two controlled strides, and light push-up and sit-up practice.</li><li><strong>2.0.26</strong> — Added one easy jog and two controlled short strides to the PFRA tune-up while keeping the workout brief and mobility focused.</li><li><strong>2.0.25</strong> — Added a short, equipment-free PFRA movement rehearsal for two days before a test, with mobility first and no running.</li><li><strong>2.0.24</strong> — Court and Pull-up Bars groups switch locations at 6:32 a.m.</li><li><strong>2.0.23</strong> — PT finisher starts at 6:48 a.m.</li><li><strong>2.0.22</strong> — Added the full, read-only Exercise Library overview to the home tools.</li><li><strong>2.0.21</strong> — Simplified Home training methods while preserving support for active legacy plans.</li><li><strong>2.0.20</strong> — Two-lap bar and court runs, warm-up skip controls, five focused workout plans, home movement exclusions, and clearer instructions for newer movements.</li><li><strong>2.0.19</strong> — Enabled Microsoft Forms attendance prefill by default for users without a saved choice. Preferences keeps a saved opt-out.</li><li><strong>2.0.18</strong> — Added reviewable PT attendance handoff to Microsoft Forms, with local drafts and a manual fallback.</li><li><strong>2.0.17</strong> — Removed screenshot arrows from the User guide.</li><li><strong>2.0.16</strong> — Added screenshots and a guided tour of workout screens and home tools.</li><li><strong>2.0.15</strong> — Stronger countdown cues and screen wake lock during active workouts.</li><li><strong>2.0.14</strong> — Fixed Winter Challenge use counting when ending during active movement.</li><li><strong>2.0.13</strong> — Expanded the documented evidence base, including HPRC military human-performance guidance.</li><li><strong>2.0.12</strong> — Independent mobility sequence and documented content and asset provenance.</li><li><strong>2.0.11</strong> — Structured Home training and exercise library, midpoint SFH Court/bar switch, and logged-performance progression guidance.</li></ul><p class="note">Your workout records and challenge progress stay saved on this device.</p><button class="action primary" id="closeWhatsNew" type="button">Continue</button>`,true);
+    dialog(`What's New in ${APP_VERSION}`,`<p>Court and Pull-up Bars groups now do two movement blocks, then a two-lap run, repeating without focus laps or meetings.</p><ul><li>Bar and court PT assignments use two-lap runs without focus laps or focus groups.</li><li>Skip warm-up is available in Home, PT, and Run workouts.</li><li>Never again removes a movement from future at-home plans on this device.</li></ul><h3>Recent update history</h3><ul><li><strong>2.0.28</strong> — Court and Pull-up Bars groups do two movements, then a two-lap run, repeating without focus laps or meetings.</li><li><strong>2.0.27</strong> — Added a 25–30 minute Recovery / PFRA prep workout to PT mode with mobility rounds, a relaxed jog, two controlled strides, and light push-up and sit-up practice.</li><li><strong>2.0.26</strong> — Added one easy jog and two controlled short strides to the PFRA tune-up while keeping the workout brief and mobility focused.</li><li><strong>2.0.25</strong> — Added a short, equipment-free PFRA movement rehearsal for two days before a test, with mobility first and no running.</li><li><strong>2.0.24</strong> — Court and Pull-up Bars groups switch locations at 6:32 a.m.</li><li><strong>2.0.23</strong> — PT finisher starts at 6:48 a.m.</li><li><strong>2.0.22</strong> — Added the full, read-only Exercise Library overview to the home tools.</li><li><strong>2.0.21</strong> — Simplified Home training methods while preserving support for active legacy plans.</li><li><strong>2.0.20</strong> — Two-lap bar and court runs, warm-up skip controls, five focused workout plans, home movement exclusions, and clearer instructions for newer movements.</li><li><strong>2.0.19</strong> — Enabled Microsoft Forms attendance prefill by default for users without a saved choice. Preferences keeps a saved opt-out.</li><li><strong>2.0.18</strong> — Added reviewable PT attendance handoff to Microsoft Forms, with local drafts and a manual fallback.</li><li><strong>2.0.17</strong> — Removed screenshot arrows from the User guide.</li><li><strong>2.0.16</strong> — Added screenshots and a guided tour of workout screens and home tools.</li><li><strong>2.0.15</strong> — Stronger countdown cues and screen wake lock during active workouts.</li><li><strong>2.0.14</strong> — Fixed Winter Challenge use counting when ending during active movement.</li><li><strong>2.0.13</strong> — Expanded the documented evidence base, including HPRC military human-performance guidance.</li><li><strong>2.0.12</strong> — Independent mobility sequence and documented content and asset provenance.</li><li><strong>2.0.11</strong> — Structured Home training and exercise library, midpoint SFH Court/bar switch, and logged-performance progression guidance.</li></ul><p class="note">Your workout records and challenge progress stay saved on this device.</p><button class="action primary" id="closeWhatsNew" type="button">Continue</button>`,true);
     $('#closeWhatsNew').onclick=()=>$('#ptDialog').close();
   }
   function showWhatsNewIfNeeded(){if(state.whatsNewSeen!==APP_VERSION&&!activeWorkout()&&validName(state.cadetName))showWhatsNew()}
@@ -1281,6 +1282,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     result.measurements=Array.isArray(saved.measurements)?saved.measurements:[];result.pfraRecords=Array.isArray(saved.pfraRecords)?saved.pfraRecords:[];result.history=Array.isArray(saved.history)?saved.history:[];result.performanceLog=Array.isArray(saved.performanceLog)?saved.performanceLog:[];result.sessionLog=Array.isArray(saved.sessionLog)?saved.sessionLog:[];result.sessionStarted=Number(saved.sessionStarted)||0;result.weightSelected=Array.isArray(saved.weightSelected)?saved.weightSelected.filter(x=>typeof x==='string'):[];result.weightIndex=integerIn(saved.weightIndex,0,weightWods.length)?saved.weightIndex:0;
     result.goal=Number(result.goal)||6;result.mode=['pt','home','run'].includes(result.mode)?result.mode:'pt';result.ptWorkoutFormat=saved.ptWorkoutFormat==='pfraRecovery'?'pfraRecovery':'stations';result.homeMinutes=[10,15,20,30,45,60].includes(Number(result.homeMinutes))?Number(result.homeMinutes):20;result.homeWarmup=[5,10].includes(Number(saved.homeWarmup))?Number(saved.homeWarmup):5;result.warmupEnd=Number(saved.warmupEnd)||0;result.ptPeriod=result.ptPeriod==='PM'?'PM':'AM';
     result.round=integerIn(result.round,0,MAX_RECORDS)?result.round:0;
+    result.stationMovementsSinceRun=integerIn(saved.stationMovementsSinceRun,0,1)?saved.stationMovementsSinceRun:0;
     result.level=integerIn(result.level,1,4)?result.level:2;
     result.moveSwitchSeconds=[3,4].includes(saved.moveSwitchSeconds)?saved.moveSwitchSeconds:0;
     result.timedFinisher=saved.timedFinisher===true&&result.mode!=='pt';
@@ -2924,6 +2926,7 @@ function setSetup(){
     state.finisherRun=false;
     state.round=0;
     state.activityCount=0;
+    state.stationMovementsSinceRun=0;
     state.focusSlot=focusGroupsAllowed()?1+stationList().findIndex(s=>s.id===state.ptStart)%3:0;
     state.focusDone=false;
     state.focusEnd=0;
@@ -3248,7 +3251,11 @@ function setSetup(){
       else if(shouldFinish())enterFinisher();
       else{
         state.activityCount++;
-        if(state.mode==='home'&&state.homeRun==='no'){
+        if(isCourtBarsRotation()){
+          state.stationMovementsSinceRun++;
+          if(state.stationMovementsSinceRun>=2){state.stationMovementsSinceRun=0;beginTransition('run');}
+          else{state.current=nextMove();if(!state.current){completeWorkout();return;}beginTransition('move');}
+        }else if(state.mode==='home'&&state.homeRun==='no'){
           state.round++;
           const restTransition=transitionDuration();
           state.feedback=initialFeedback();
