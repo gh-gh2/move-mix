@@ -1,4 +1,43 @@
+## 2.0.23 · Development candidate
+
+- Changed the scheduled PT finisher start to 6:48 a.m. and retained the 7:00 a.m. cutoff and manual queue control.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 58 browser scenarios; 157 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site PT checks remain pending.
+
+## 2.0.22 · Development candidate
+
+- Added an Exercise Library home tool that opens a read-only, filterable overview of all movements across modes, locations, and equipment. The existing in-workout Movement Bank remains limited to movements eligible for that workout.
+- Added the new tile to existing saved home layouts while retaining the other saved tile order and settings.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 57 browser scenarios; 153 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site PT checks remain pending.
+
+## 2.0.21 · Development candidate
+
+- Shortened the Home training method picker to Automatic / Recommended, Classic sets, Circuit training, Tempo training, Isometric training, EMOM, AMRAP, Interval training, Ladder training, and Move Mix Classic.
+- Retired overlapping or less common choices from setup and map old saved preferences to a retained method. Existing active plans retain their original method behavior.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 57 browser scenarios; 153 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site PT checks remain pending.
+
+## 2.0.20 · Development candidate
+
+- SFH Court and Pull-up Bar PT assignments now use two-lap runs without focus laps or focus group meetings. Annex assignments retain their four-lap focus runs.
+- Added a working Skip warm-up control to Home, PT, and dedicated Run warm-ups.
+- Reduced Home workout plans to balanced full-body, strength, muscular endurance, cardio, and mobility and recovery. Plan movement pools now stay within the selected objective, and old saved objectives map to a supported plan.
+- Added a device-local Never again control for excluding a movement from future Home plans. It is separate from PT rotation exclusions.
+- Added clearer setup, movement, form, and scaling instructions for the newer exercise library.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 56 browser scenarios; 157 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site PT checks remain pending.
+
 # Changelog
+
+## 2.0.19 · Development candidate
+
+- Enabled Microsoft Forms attendance prefill by default for users without a saved choice. A saved opt-out is retained, and cadets can turn it off in Preferences; opening the form still leaves attendance pending until submission is confirmed externally.
+- Verification: `python3 tests/run_browser.py` passed. Physical iOS Safari, Android Chrome, and on-site PT checks remain pending.
+
+## 2.0.18 · Development candidate
+
+- Added an opt-in Microsoft Forms attendance handoff. One reviewed submission covers a workout pair; individual reports leave buddy fields blank.
+- Attendance review now uses the session date captured in America/Denver, saved profile names, and assessment score snapshots. Zero reps and missing scores remain distinct.
+- Added a local manual reporting fallback and kept reports pending after opening Forms because the app cannot verify submission. Prefill is off by default and no form URL is logged or automatically submitted.
+- Added browser coverage for all seven field mappings, quoted date formatting, special characters, paired and individual forms, zero and missing scores, persistence after refresh, and no false receipt status.
+- Verification: `python3 tests/run_browser.py` passed. Mobile browser and on-site checks remain pending.
 
 ## 2.0.17
 
