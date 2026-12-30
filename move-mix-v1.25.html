@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="2.0.33">
+<meta name="move-mix-version" content="2.0.34">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JQ9XB6ATy6uL6E1S0qVZdbIj/4s+bzcsXKcArABNk+8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K0A7eX3Pfm0olnK1j4+XMCNbHwwxNRRCHBlwfmFQoYk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -81,6 +81,7 @@
 .stretch-clock{flex-shrink:0;min-height:44px;white-space:nowrap}
 .weekly-schedule{display:grid;gap:8px;margin:12px 0}.weekly-day{display:grid;grid-template-columns:minmax(66px,.65fr) 1fr 1fr;gap:7px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px}.weekly-day strong{font-size:12px}.weekly-day label{display:grid;gap:4px;color:var(--muted);font-size:10px}.weekly-day select{min-width:0;width:100%;color:var(--ink);background:#202c23;border:1px solid var(--line);border-radius:9px;padding:8px 5px;font-size:11px}.today-plan .actions{margin-top:10px}.today-plan p{margin:8px 0;color:var(--muted);font-size:13px;line-height:1.4}
 dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid var(--line);border-radius:14px;width:min(92vw,32rem);max-height:86vh;padding:20px;overflow:auto}dialog::backdrop{background:#000b}.pt-dialog label,.pt-fields label{display:grid;gap:4px;margin:10px 0}.pt-dialog input,.pt-dialog textarea,.pt-dialog select,.pt-fields input{width:100%;box-sizing:border-box;font:inherit;padding:8px}.pt-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere}.pt-dialog a{color:var(--lime);overflow-wrap:anywhere}.pt-dialog button{margin:4px 4px 4px 0}
+.version-check{border:0;background:transparent;color:inherit;padding:0;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font:inherit;font-size:inherit}
 </style>
 <style>
 .guide-progress{height:5px;background:#2c392e;border-radius:99px;overflow:hidden;margin:0 0 14px}.guide-progress span{display:block;height:100%;background:var(--lime);transition:width .2s}.guide-count{color:var(--muted);font-size:11px;font-weight:750;margin:0 0 8px}.guide-copy{color:var(--muted);font-size:13px;line-height:1.5;margin:12px 0 0}.guide-shot{position:relative;overflow:hidden;border:1px solid #53644c;border-radius:16px;background:#101913;height:min(38vh,330px);min-height:220px}.guide-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}.guide-actions{display:flex;gap:8px;margin-top:16px}.guide-actions button{flex:1;min-width:0}.guide-actions .guide-next{background:var(--lime);color:#172219;border:0}.guide-actions .guide-back{background:#202f25}.guide-dots{display:flex;justify-content:center;gap:5px;margin:12px 0 0}.guide-dots span{width:6px;height:6px;border-radius:50%;background:#52604f}.guide-dots span.active{width:17px;background:var(--lime)}
@@ -138,7 +139,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     </div>
     <div class="run-row" id="homeWarmupRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Warm-up</h3><p>Follow the PT warm-up, then warm up on your own if time remains.</p></div><select id="warmupSelect" aria-label="Warm-up duration"><option value="5">5 minutes</option><option value="10">10 minutes</option></select></div><div class="run-row" id="homeLengthRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Session length</h3><p>At-home workouts use a timed session.</p></div><select id="lengthSelect" aria-label="Workout session length"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></div><div class="run-row" id="homeSpaceRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Running space</h3></div><select id="spaceSelect" aria-label="Running space"><option value="open">Open space</option><option value="track">Track available</option></select></div><div class="run-row" id="startAreaRow" style="margin-top:13px"><div><h3 style="font-size:14px;margin:0 0 4px">Where do you want to begin?</h3><p>Choose your first movement category.</p></div><select id="startCategory" aria-label="Starting workout category"><option value="all">Surprise me</option><option value="upper">Upper body</option><option value="lower">Lower body</option><option value="core">Core</option><option value="full">Full body</option><option value="cardio">Plyometrics / cardio</option></select></div><div id="ptSetup"><label>PT workout <select id="ptWorkoutFormat"><option value="stations">Assigned stations</option><option value="pfraRecovery">Recovery / PFRA prep · 25–30 minutes</option></select></label><p class="note" id="ptWorkoutFormatNote" hidden>Mobility first, a few easy PFRA movement rehearsals, one relaxed jog, and two brief controlled strides. Designed for the PT block two days before a test.</p><label id="ptStationLabel">Assigned starting location <select id="ptStation"></select></label></div><div id="assessmentSetup"><h3>Beginning-of-PT assessment</h3><p>Buddy A performs one minute of hand-release push-ups and one minute of sit-ups while Buddy B counts. Switch roles. Two buddy pairs can share a station. If someone is absent, check in with your assigned backup pair.</p><button type="button" class="action" id="assessmentBtn">Record today’s scores</button></div><button class="start" id="startBtn" type="button">Build my first station →</button></section>
   <section class="session" id="session" hidden><div class="progressline"><span id="roundLabel">ROUND 1 OF 6</span><span id="levelLabel">CHALLENGE 2 / 3</span></div><div class="progress"><span id="bar"></span></div><p class="runmeta" id="stationNotice" hidden></p><div id="stage"></div><div class="history" id="history"></div><div class="actions" id="activeWorkoutActions"><button class="action" id="correctStation" hidden>Change station / exercise number</button><button class="action" id="forceFinisher" hidden>Make next exercise the finisher</button><button class="action" id="pauseWorkout" type="button">Pause workout</button><button class="action" id="endWorkout" type="button">End workout</button></div></section>
-  <p class="bottom">Workouts, assessments, attendance, feedback and PFRA records stay on this device. Partner transfers contain only the information you choose to share. Exports and backups are saved only when you choose to download them.<br>Scale or stop any movement if you feel pain, dizziness, or unusual shortness of breath.<br><span id="appVersion"></span></p>
+  <p class="bottom">Workouts, assessments, attendance, feedback and PFRA records stay on this device. Partner transfers contain only the information you choose to share. Exports and backups are saved only when you choose to download them.<br>Scale or stop any movement if you feel pain, dizziness, or unusual shortness of breath.<br><button id="appVersion" type="button" class="version-check" aria-label="Check for Move Mix updates" title="Check for updates"></button> <span id="updateCheckStatus" role="status" aria-live="polite"></span></p>
 </div>
 <dialog class="pt-dialog" id="ptDialog" aria-labelledby="ptTitle"><h2 id="ptTitle"></h2><div id="ptBody"></div></dialog>
 <div class="modal" id="nutritionModal" role="dialog" aria-modal="true" aria-labelledby="nutritionTitle"><div class="sheet"><div class="sheethead"><h2 id="nutritionTitle">Nutrition &amp; Hydration</h2><button class="close" id="closeNutrition" type="button">Close</button></div><div id="nutritionContent"></div></div></div>
@@ -171,7 +172,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '2.0.33';
+  const APP_VERSION = '2.0.34';
   const DATA_SCHEMA = 14;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -847,7 +848,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   function showWhatsNew(force=false){
     if(!force&&state.whatsNewSeen===APP_VERSION)return;
     state.whatsNewSeen=APP_VERSION;save();
-    dialog(`What's New in ${APP_VERSION}`,`<p>This release shortens the update overview to the newest release and the two releases immediately before it.</p><h3>Recent updates</h3><ul id="recentUpdateList"><li><strong>2.0.33</strong> — What's New shows only this release and the two preceding releases.</li><li><strong>2.0.32</strong> — Winter Challenge benchmarks expand from a compact title list.</li><li><strong>2.0.31</strong> — Focused workout view with the home screen available after pausing.</li></ul><p class="note">Your workout records and challenge progress stay saved on this device.</p><button class="action primary" id="closeWhatsNew" type="button">Continue</button>`,true);
+    dialog(`What's New in ${APP_VERSION}`,`<p>This release shortens the update overview to the newest release and the two releases immediately before it.</p><h3>Recent updates</h3><ul id="recentUpdateList"><li><strong>2.0.34</strong> — Tap the footer version to check for updates immediately.</li><li><strong>2.0.33</strong> — What's New shows only this release and the two preceding releases.</li><li><strong>2.0.32</strong> — Winter Challenge benchmarks expand from a compact title list.</li></ul><p class="note">Your workout records and challenge progress stay saved on this device.</p><button class="action primary" id="closeWhatsNew" type="button">Continue</button>`,true);
     $('#closeWhatsNew').onclick=()=>$('#ptDialog').close();
   }
   function showWhatsNewIfNeeded(){if(state.whatsNewSeen!==APP_VERSION&&!activeWorkout()&&validName(state.cadetName))showWhatsNew()}
@@ -3548,23 +3549,27 @@ function setSetup(){
   }
   let updateCheckPending = false;
   let lastUpdateCheck = 0;
-  async function checkForUpdates(){
-    if(!['http:','https:'].includes(location.protocol)||updateCheckPending||Date.now()-lastUpdateCheck<60_000)return;
+  async function checkForUpdates(manual=false){
+    if(!['http:','https:'].includes(location.protocol))return {ok:false,reason:'unsupported'};
+    if(updateCheckPending)return {ok:false,reason:'pending'};
+    if(!manual&&Date.now()-lastUpdateCheck<60_000)return {ok:false,reason:'recent'};
     updateCheckPending=true;
     lastUpdateCheck=Date.now();
     try{
       const url=new URL('version.json',location.href);
       const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'same-origin'});
-      if(!response.ok)return;
+      if(!response.ok)return {ok:false,reason:'http'};
       const content=await response.text();
-      if(content.length>512)return;
+      if(content.length>512)return {ok:false,reason:'invalid'};
       const data=JSON.parse(content);
       checkFields(data,['version'],'version manifest');
       if(typeof data.version==='string'&&/^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(data.version)){
         availableVersion=compareVersions(data.version,APP_VERSION)>0?data.version:null;
         showUpdateBanner();
+        return {ok:true,version:data.version,available:!!availableVersion};
       }
-    }catch(e){/* Offline or invalid manifest. Keep the current workout running. */}
+      return {ok:false,reason:'invalid'};
+    }catch(e){return {ok:false,reason:'offline'};}
     finally{updateCheckPending=false;}
   }
 const QR=(function(){const mods={'./QR8bitByte':function(module,exports,require){
@@ -5160,6 +5165,15 @@ $('#hrAge').onchange=()=>{const v=Number($('#hrAge').value);state.hrAge=integerI
   $('#progressModal').onclick=e=>{if(e.target.id==='progressModal')$('#progressModal').classList.remove('open')};
   $('#updateNow').onclick=()=>{if(!safeToUpdate()||!save())return;clearPartner(true);location.reload()};
   $('#updateLater').onclick=()=>{dismissedVersion=availableVersion;showUpdateBanner()};
+  $('#appVersion').onclick=async()=>{
+    const button=$('#appVersion'),status=$('#updateCheckStatus');
+    if(button.disabled)return;
+    button.disabled=true;status.textContent='Checking for updates…';
+    const result=await checkForUpdates(true);
+    if(result.ok)status.textContent=result.available?`Version ${result.version} is available. ${safeToUpdate()?'Use Update now to refresh.':'Finish or pause your workout before updating.'}`:`You’re up to date · v${result.version}`;
+    else status.textContent=result.reason==='pending'?'An update check is already running.':result.reason==='unsupported'?'Update checks need the hosted app and an internet connection.':'Could not check for updates. Check your connection and try again.';
+    button.disabled=false;
+  };
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkForUpdates();updateWorkoutWakeLock()});
   window.addEventListener('pageshow',()=>checkForUpdates());
   save();

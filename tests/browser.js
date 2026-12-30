@@ -59,7 +59,7 @@ async function open(state,legacyKey,setup=true,app='move-mix-v1.25.html'){
   }
   if(setup&&at('#ptStation option[value="court"]'))set('#ptStation','court');
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='2.0.33','Version meta');
+  assert(version==='2.0.34','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -210,7 +210,7 @@ async function run(){
       click('#guideBack');assert(at('#ptBody').textContent.includes('Nutrition & Hydration'),'Back from the last step did not return to the prior module');
       click('#guideSkip');assert(read().guideSeen,'Skip did not save guide state');
       assert(at('#closeWhatsNew'),'New profile did not get the update overview');
-      assert(at('#ptBody').textContent.includes('2.0.33')&&at('#ptBody').textContent.includes('2.0.32')&&at('#ptBody').textContent.includes('2.0.31')&&!at('#ptBody').textContent.includes('2.0.30')&&doc.querySelectorAll('#recentUpdateList li').length===3,'Update overview must show this release and exactly the two preceding releases');
+      assert(at('#ptBody').textContent.includes('2.0.34')&&at('#ptBody').textContent.includes('2.0.33')&&at('#ptBody').textContent.includes('2.0.32')&&!at('#ptBody').textContent.includes('2.0.31')&&doc.querySelectorAll('#recentUpdateList li').length===3,'Update overview must show this release and exactly the two preceding releases');
       click('#closeWhatsNew');
       await open(undefined,undefined,false);
       assert(!at('#ptDialog').open&&read().profile==='BCL','Lost identity');
@@ -994,7 +994,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v2.0.33','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v2.0.34','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));
@@ -1274,6 +1274,11 @@ async function run(){
     await test('Version manifest requests and active workout update protection',async()=>{
       await open(runningStage('RB'));
       await eventually(()=>win.performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/version.json')),'Version manifest was not requested');
+      await eventually(()=>win.performance.getEntriesByType('resource').filter(entry=>entry.name.endsWith('/version.json')).some(entry=>entry.responseEnd>0),'Automatic update check did not finish');
+      const priorChecks=win.performance.getEntriesByType('resource').filter(entry=>entry.name.endsWith('/version.json')).length;
+      click('#appVersion');
+      await eventually(()=>at('#updateCheckStatus').textContent.includes('2.99.0 is available'),'Manual version check did not report the newer version');
+      assert(win.performance.getEntriesByType('resource').filter(entry=>entry.name.endsWith('/version.json')).length>priorChecks,'Manual update check was blocked by the automatic check cooldown');
       const requests=win.performance.getEntriesByType('resource');
       assert(requests.some(entry=>new URL(entry.name).pathname.endsWith('/version.json'))&&requests.every(entry=>{const url=new URL(entry.name);return url.origin===location.origin&&!url.search&&(/\/version\.json$/.test(url.pathname)||/\/assets\/guide-[a-z]+\.png$/.test(url.pathname));}),'Unexpected app request or private URL');
       assert(at('#updateBanner').hidden,'Update offered during an active workout');

@@ -1,3 +1,9 @@
+## 2.0.34 · Development candidate
+
+- Made the footer version a manual update check that bypasses the automatic check cooldown and reports whether an update is available or the app is current.
+- Kept checks same-origin and added browser coverage for a manual check immediately after an automatic check.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 61 browser scenarios; 171 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
 ## 2.0.33 · Development candidate
 
 - Shortened the What's New dialog to the newest release and the two releases immediately before it.
