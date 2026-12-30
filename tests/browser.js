@@ -59,7 +59,7 @@ async function open(state,legacyKey,setup=true,app='move-mix-v1.25.html'){
   }
   if(setup&&at('#ptStation option[value="court"]'))set('#ptStation','court');
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='2.0.28','Version meta');
+  assert(version==='2.0.33','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -157,7 +157,13 @@ async function run(){
       assert(at('#winterHomeTitle').textContent.includes('2027')&&at('#winterHomeDeadline').textContent.includes('January 12, 2027'),'Home countdown still uses the old year');
       win.advance(new Date(2027,0,13,12).getTime()-win.Date.now());
       click('#winterHomeOpen');
-      assert(at('#ptBody').textContent.includes('Submission deadline passed · EOD January 12, 2027.')&&at('#ptBody').textContent.includes('Move Mix · 1 / 5 uses'),'Expiration or challenge session date filter is incorrect');
+      assert(at('#ptBody').textContent.includes('Submission deadline passed · EOD January 12, 2027.'),'Challenge deadline did not expire on the specified date');
+      const objectives=doc.querySelectorAll('#ptBody details[data-winter-objective]');
+      assert(objectives.length===9&&[...objectives].every(item=>!item.open),'Winter Challenge did not open as a compact list of closed objective titles');
+      objectives[0].querySelector('summary').click();
+      assert(objectives[0].open&&objectives[0].querySelector('.winter-objective-content').textContent.includes('Save cardio day'),'Challenge title did not expand its editable details');
+      const moveMix=at('[data-winter-objective="move-mix-uses"]');moveMix.querySelector('summary').click();
+      assert(moveMix.open&&moveMix.textContent.includes('1 / 5 uses'),'Challenge session date filter is incorrect');
     });
     await test('Winter Move Mix use counts active movement when a workout is ended early',async()=>{
       await open(runningStage('RB',{moveLength:35,moveEnd:now+35000,muscleWork:{}}));
@@ -204,7 +210,7 @@ async function run(){
       click('#guideBack');assert(at('#ptBody').textContent.includes('Nutrition & Hydration'),'Back from the last step did not return to the prior module');
       click('#guideSkip');assert(read().guideSeen,'Skip did not save guide state');
       assert(at('#closeWhatsNew'),'New profile did not get the update overview');
-      assert(at('#ptBody').textContent.includes('PFRA tune-up')&&at('#ptBody').textContent.includes('2.0.28'),'Update overview omitted the new plan or version history');
+      assert(at('#ptBody').textContent.includes('2.0.33')&&at('#ptBody').textContent.includes('2.0.32')&&at('#ptBody').textContent.includes('2.0.31')&&!at('#ptBody').textContent.includes('2.0.30')&&doc.querySelectorAll('#recentUpdateList li').length===3,'Update overview must show this release and exactly the two preceding releases');
       click('#closeWhatsNew');
       await open(undefined,undefined,false);
       assert(!at('#ptDialog').open&&read().profile==='BCL','Lost identity');
@@ -738,10 +744,12 @@ async function run(){
         mode:'home',homeRun:'no',moveEnd:0,sessionEnd:now+1200000,
         performanceLog:[performance()]
       }));
+      assert(at('#appTopbar').hidden&&at('#homeHero').hidden&&at('#winterHome').hidden&&at('#homeTools').hidden,'Home header, challenge, or menu remained visible during the workout');
       set('[data-log-id="pushups"]',27);
       click('#pauseWorkout');
       const paused=read();
       assert(paused.pausedAt>0&&at('#session').hidden&&!at('#pausedWorkout').hidden,'Pause did not return to the home screen');
+      assert(!at('#appTopbar').hidden&&!at('#homeHero').hidden&&!at('#winterHome').hidden&&!at('#homeTools').hidden,'Home screen did not return after pausing');
       assert(paused.performanceLog.length===1,'Pause logged the unfinished set');
       await open();
       assert(at('#session').hidden&&!at('#resumePaused').disabled&&!at('#newAfterPause').hidden,'The two paused workout choices disappeared after refresh');
@@ -809,6 +817,33 @@ async function run(){
       click('#endWorkout');
       const oldPlan={version:1,objective:'growth',method:'classic',equipmentMode:'bodyweight',items:[{id:'pushups',level:1,reps:8,seconds:35,rest:60,set:1,variation:'Classic sets'}],index:0,completed:0,sinceRun:0,runEvery:99};await open({mode:'home',stage:'move',current:{id:'pushups'},homePlan:oldPlan,sessionStarted:now-1000,moveEnd:now+35000});assert(read().homePlan?.objective==='strength'&&read().stage==='move','Update did not preserve and map an active legacy Home plan');
       await open({mode:'home',homeRun:'no',trainingObjective:'strength',trainingMethod:'classic'});click('#startBtn');await finishHomeWarmup();click('#startNow');const neverId=read().current.id;click('#neverAgain');assert(read().homeNeverAgain.includes(neverId)&&at('#neverAgain').disabled,'Never again did not save a local home exclusion');click('#endWorkout');await open();click('#startBtn');assert(read().homePlan&&!read().homePlan.items.some(item=>item.id===neverId),'Never again movement returned to a later home plan');
+    });
+    await test('Home equipment selector is conditional and required in equipment mode',async()=>{
+      await open({mode:'home',homeRun:'no',trainingObjective:'strength',trainingMethod:'classic',homeEquipmentMode:'bodyweight',gear:[]});
+      assert(at('#gearChoices').hidden,'Equipment list appeared for an equipment-free Home workout');
+      set('#homeEquipmentMode','equipment');
+      assert(!at('#gearChoices').hidden,'Equipment list stayed hidden after selecting equipment mode');
+      click('#startBtn');
+      assert(alerts.at(-1)==='Choose at least one available equipment item, or switch to Equipment-free workout.','Missing gear did not get a specific selection prompt');
+      assert(!alerts.at(-1).includes('injury selection'),'Missing gear was reported as an injury restriction');
+      set('#homeEquipmentMode','bodyweight');
+      assert(at('#gearChoices').hidden,'Equipment list stayed visible after switching to equipment-free');
+      click('[data-mode="pt"]');
+      assert(at('#gearChoices').hidden,'Equipment list appeared outside Home mode');
+    });
+    await test('Personal rest preference and Shorten rest save shorter local timing',async()=>{
+      await open({mode:'home',restPreference:'standard'});
+      click('#settingsBtn');
+      assert(at('#restPreference').value==='standard','Preferences did not show the saved rest timing');
+      set('#restPreference','longer');
+      assert(read().restPreference==='longer','Rest preference did not save locally');
+      click('#closePreferences');
+      await open(runningStage('RB',{mode:'home',stage:'transition',transitionTo:'move',transitionLength:120,transitionEnd:win.Date.now()+120000,restPreference:'standard'}));
+      const previousEnd=read().transitionEnd;
+      click('#shortenRest');
+      assert(read().restPreference==='shorter','Shorten rest did not save the shorter preference');
+      assert(read().transitionEnd<previousEnd&&read().transitionEnd>Date.now(),'Shorten rest did not reduce the current rest deadline');
+      assert(at('#shortenRest').textContent==='Shorter rests saved','Workout did not confirm shorter rests were saved');
     });
     await test('Home generator covers every objective and compatible training method',async()=>{
       const objectives=['balanced','strength','endurance','cardio','mobility','pfraRecovery'];
@@ -959,7 +994,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v2.0.28','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v2.0.33','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));

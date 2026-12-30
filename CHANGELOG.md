@@ -1,3 +1,32 @@
+## 2.0.33 · Development candidate
+
+- Shortened the What's New dialog to the newest release and the two releases immediately before it.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 61 browser scenarios; 170 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
+## 2.0.32 · Development candidate
+
+- Winter Challenge now opens with only the benchmark titles visible; choosing a title expands its progress, instructions, and edit controls.
+- Re-rendering after edits keeps the edited benchmark open while preserving all locally saved challenge data.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 61 browser scenarios; 170 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
+## 2.0.31 · Development candidate
+
+- Active workout screens now hide the app title and controls, home introduction, featured challenge, and home menu so the workout stays in focus.
+- Pausing returns to the full home screen with the existing Continue paused workout control.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 61 browser scenarios; 170 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
+## 2.0.30 · Development candidate
+
+- Added a device-local Shorter / Standard / Longer rest preference that changes movement rest intervals by about 25 percent.
+- Added an in-workout Shorten rest button that cuts the current movement rest by five seconds and saves Shorter for future rest intervals.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 61 browser scenarios; 170 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
+## 2.0.29 · Development candidate
+
+- Home equipment choices appear only when At home mode uses “Workout using selected equipment”; users must select at least one item before starting.
+- Missing equipment now gets a clear prompt, and empty Home movement pools describe equipment, space, and injury filters instead of blaming injury selection alone.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 60 browser scenarios; 168 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
 ## 2.0.28 · Development candidate
 
 - SFH Court and Pull-up Bars groups now complete two movement blocks before each two-lap run, then repeat that cadence. Their runs still have no focus lap or focus meeting, and the 6:32 a.m. location exchange remains in place.
