@@ -1,0 +1,312 @@
+# Exercise instruction audit · 2.0.38
+
+This inventory was generated from the stable app source. “Dedicated instructions” means the exercise has its own setup, movement sequence, form check, and easier option. “Shared/legacy” means the app still uses a movement-family instruction or broad variation paragraph. The second status is not a completed movement-specific rewrite.
+
+- PT movement-bank items: 26
+- Four-level progression families: 31 (124 level entries)
+- Expanded exercise-library additions: 186
+- Added dedicated instruction entries in this update: 31
+- Legacy movement instruction entries: 41
+
+## Dedicated instructions added or rewritten
+
+- `adductor-rockback`
+- `ankle-rock`
+- `band-chest-fly`
+- `band-chest-press`
+- `band-external-rotation`
+- `band-pull-apart`
+- `bandrow`
+- `cat-cow`
+- `child-pose`
+- `copenhagen-plank`
+- `crazy-7s`
+- `deep-squat-hold`
+- `downward-dog`
+- `dynamic-leg-swing`
+- `dynamic-lunge-rotation`
+- `hamstring-sweep`
+- `hanging-knee-raise`
+- `hanging-leg-raise`
+- `hip-90-90`
+- `hip-flexor-mobility`
+- `negative-pullups`
+- `open-book`
+- `pallof-press`
+- `scapular-circle`
+- `scapular-pushups`
+- `shoulder-circle`
+- `single-band-row`
+- `thoracic-rotation`
+- `wall-angel`
+- `world-greatest-stretch`
+- `wrist-mobility`
+
+## PT movement bank
+
+- **Push-ups** (`pushups`) — existing movement-specific entry
+- **Shoulder taps** (`shouldertaps`) — existing movement-specific entry
+- **Pike push-ups** (`pikepush`) — existing movement-specific entry
+- **Arm circles** (`armcircles`) — shared/generated wording
+- **Pull-up bar: pull-ups or hang** (`pullupbar`) — existing movement-specific entry
+- **Forearm plank** (`plank`) — shared/generated wording
+- **Dead bug** (`deadbug`) — existing movement-specific entry
+- **Bird dog** (`bird_dog`) — shared/generated wording
+- **Side plank** (`sideplank`) — existing movement-specific entry
+- **Bicycle crunch** (`bicycle`) — existing movement-specific entry
+- **Bodyweight squats** (`squat`) — existing movement-specific entry
+- **Reverse lunges** (`reverse_lunge`) — shared/generated wording
+- **Walking lunges** (`walking_lunge`) — shared/generated wording
+- **Wall sit** (`wall_sit`) — existing movement-specific entry
+- **Stair step-ups** (`stepups`) — existing movement-specific entry
+- **Glute bridges** (`bridge`) — existing movement-specific entry
+- **Calf raises** (`calfraise`) — existing movement-specific entry
+- **Single-leg hinge reach** (`hinge`) — existing movement-specific entry
+- **Standing knee drives** (`march`) — shared/generated wording
+- **Mountain climbers** (`mountain`) — existing movement-specific entry
+- **Inchworm walkouts** (`inchworm`) — existing movement-specific entry
+- **Step-back squat thrust** (`squatthrust`) — shared/generated wording
+- **Bear hold** (`bear`) — shared/generated wording
+- **Bear crawl** (`bearcrawl`) — existing movement-specific entry
+- **Lateral step and reach** (`skater`) — shared/generated wording
+- **Lateral shuffle** (`lateralshuffle`) — shared/generated wording
+
+## Four-level progressions
+
+- **squat** — Partial squats; Bodyweight squats; Jump squats; Pistol squats — existing family instruction; variation paragraph remains shared
+- **lunge** — Assisted reverse lunges; Reverse lunges; Jump lunges; Explosive switch lunges — existing family instruction; variation paragraph remains shared
+- **split** — Shallow split squats; Split squats; Split squat pulses; Jump split squats — existing family instruction; variation paragraph remains shared
+- **skaterjump** — Lateral steps; Lateral lunges; Skater hops; Skater bounds — existing family instruction; variation paragraph remains shared
+- **bridge** — Glute bridges; Bridge marches; Single-leg bridges; Single-leg bridge holds — existing family instruction; variation paragraph remains shared
+- **hinge** — Good mornings; Single-leg hinges; Single-leg hinge knee drives; Single-leg hinge hops — existing family instruction; variation paragraph remains shared
+- **hamwalk** — Bridge holds; Short hamstring walkouts; Full hamstring walkouts; Slow eccentric hamstring walkouts — existing family instruction; variation paragraph remains shared
+- **calfraise** — Two-leg calf raises; Single-leg calf raises; Slow single-leg calf raises; Explosive single-leg calf raises — existing family instruction; variation paragraph remains shared
+- **pogo** — Small ankle bounces; Pogo jumps; Forward-backward pogo jumps; Single-leg pogo jumps — existing family instruction; variation paragraph remains shared
+- **pushups** — Knee push-ups; Push-ups; Diamond push-ups; Archer push-ups — existing family instruction; variation paragraph remains shared
+- **handrelease** — Knee hand-release push-ups; Hand-release push-ups; Tempo hand-release push-ups; Explosive hand-release push-ups — existing family instruction; variation paragraph remains shared
+- **widepush** — Knee wide push-ups; Wide push-ups; Slow wide push-ups; Explosive wide push-ups — existing family instruction; variation paragraph remains shared
+- **plyopush** — Fast knee push-ups; Fast push-ups; Plyometric push-ups; Clap push-ups — existing family instruction; variation paragraph remains shared
+- **pikepush** — Downward-dog holds; Pike push-ups; Deep pike push-ups; Slow eccentric pike push-ups — existing family instruction; variation paragraph remains shared
+- **shouldertaps** — Kneeling shoulder taps; Plank shoulder taps; Narrow-stance shoulder taps; Single-leg shoulder taps — existing family instruction; variation paragraph remains shared
+- **snowangel** — Partial reverse snow angels; Reverse snow angels; Slow reverse snow angels; Reverse snow angel holds — existing family instruction; variation paragraph remains shared
+- **superman** — Prone chest lifts; Superman holds; Superman pulses; Alternating Superman holds — existing family instruction; variation paragraph remains shared
+- **situps** — Partial curl-ups; Sit-ups; Butterfly sit-ups; V-ups — existing family instruction; variation paragraph remains shared
+- **legraise** — Bent-knee raises; Leg raises; Slow eccentric leg raises; Hollow-body leg raises — existing family instruction; variation paragraph remains shared
+- **deadbug** — Dead bug holds; Dead bugs; Extended-leg dead bugs; Slow dead bugs with holds — existing family instruction; variation paragraph remains shared
+- **hollow** — Dead bug holds; Tuck hollow holds; Hollow-body holds; Hollow-body rocks — existing family instruction; variation paragraph remains shared
+- **sideplank** — Knee side planks; Side planks; Side plank hip dips; Star side planks — existing family instruction; variation paragraph remains shared
+- **bicycle** — Slow bicycle crunches; Bicycle crunches; Extended bicycle crunches; V-sit rotations — existing family instruction; variation paragraph remains shared
+- **burpee** — Step-back squat thrusts; Burpees; Burpees with push-up; Burpees with tuck jump — existing family instruction; variation paragraph remains shared
+- **mountain** — Slow mountain climbers; Mountain climbers; Fast mountain climbers; Cross-body climbers with push-up — existing family instruction; variation paragraph remains shared
+- **bearcrawl** — Bear holds; Bear crawls; Forward-backward bear crawls; Fast multidirectional bear crawls — existing family instruction; variation paragraph remains shared
+- **inchworm** — Short inchworms; Inchworms; Inchworms with push-up; Inchworms with push-up and jump — existing family instruction; variation paragraph remains shared
+- **jumpjack** — Step jacks; Jumping jacks; Power jacks; Squat jacks — existing family instruction; variation paragraph remains shared
+- **highknees** — Marching high knees; High-knee running; Fast high knees; High knees with acceleration — existing family instruction; variation paragraph remains shared
+- **broadjump** — Long steps; Broad jumps with landing pause; Repeated broad jumps; Broad jump to vertical jump — existing family instruction; variation paragraph remains shared
+- **tuckjump** — Squat knee drives; Jump squats; Tuck jumps; Repeated tuck jumps — existing family instruction; variation paragraph remains shared
+
+## Expanded exercise library
+
+- **Close-grip push-ups** (`close-grip-pushups`) — shared/generated wording
+- **Staggered push-ups** (`staggered-pushups`) — shared/generated wording
+- **Decline push-ups** (`decline-pushups`) · equipment: Bench — shared/generated wording
+- **Shoulder-tap push-ups** (`shoulder-tap-pushups`) — shared/generated wording
+- **Spiderman push-ups** (`spiderman-pushups`) — shared/generated wording
+- **Pause push-ups** (`pause-pushups`) — shared/generated wording
+- **Hindu push-ups** (`hindu-pushups`) — shared/generated wording
+- **Push-up to T-rotation** (`pushup-t-rotation`) — shared/generated wording
+- **Push-up to downward dog** (`pushup-down-dog`) — shared/generated wording
+- **Pseudo-planche push-ups** (`pseudo-planche-pushups`) — shared/generated wording
+- **Assisted one-arm push-ups** (`assisted-one-arm-pushups`) · equipment: Bench — shared/generated wording
+- **Resistance-band chest press** (`band-chest-press`) · equipment: Resistance bands — dedicated rewrite
+- **Resistance-band chest fly** (`band-chest-fly`) · equipment: Resistance bands — dedicated rewrite
+- **Elevated pike push-ups** (`elevated-pike-pushups`) · equipment: Bench — shared/generated wording
+- **Plank up-downs** (`plank-up-downs`) — shared/generated wording
+- **Lateral bear crawls** (`lateral-bear-crawl`) — shared/generated wording
+- **Wall handstand holds** (`wall-handstand-hold`) · equipment: Wall — shared/generated wording
+- **Bodyweight Y raises** (`bodyweight-y-raise`) — shared/generated wording
+- **Bodyweight T raises** (`bodyweight-t-raise`) — shared/generated wording
+- **Bodyweight W raises** (`bodyweight-w-raise`) — shared/generated wording
+- **Prone overhead raises** (`prone-overhead-raise`) — shared/generated wording
+- **Plank to pike** (`plank-to-pike`) — shared/generated wording
+- **Scapular push-ups** (`scapular-pushups`) — dedicated rewrite
+- **Wall slides** (`wall-slides`) · equipment: Wall — shared/generated wording
+- **Resistance-band shoulder press** (`band-shoulder-press`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band lateral raises** (`band-lateral-raise`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band front raises** (`band-front-raise`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band external rotations** (`band-external-rotation`) · equipment: Resistance bands — dedicated rewrite
+- **Resistance-band pull-aparts** (`band-pull-apart`) · equipment: Resistance bands — dedicated rewrite
+- **Chin-ups** (`chinups`) · equipment: Pull-up bar — shared/generated wording
+- **Wide-grip pull-ups** (`wide-pullups`) · equipment: Pull-up bar — shared/generated wording
+- **Close-grip pull-ups** (`close-pullups`) · equipment: Pull-up bar — shared/generated wording
+- **Neutral-grip pull-ups** (`neutral-pullups`) · equipment: Pull-up bar — shared/generated wording
+- **Negative pull-ups** (`negative-pullups`) · equipment: Pull-up bar — dedicated rewrite
+- **Assisted pull-ups** (`assisted-pullups`) · equipment: Pull-up bar — shared/generated wording
+- **Dead hangs** (`dead-hangs`) · equipment: Pull-up bar — shared/generated wording
+- **Flexed-arm hangs** (`flexed-arm-hangs`) · equipment: Pull-up bar — shared/generated wording
+- **Inverted rows** (`inverted-rows`) · equipment: Pull-up bar — shared/generated wording
+- **Single-arm resistance-band rows** (`single-band-row`) · equipment: Resistance bands — dedicated rewrite
+- **Resistance-band pulldowns** (`band-pulldown`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band straight-arm pulldowns** (`band-straight-pulldown`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band face pulls** (`band-face-pull`) · equipment: Resistance bands — shared/generated wording
+- **Prone swimmers** (`prone-swimmers`) — shared/generated wording
+- **Prone W-pulls** (`prone-w-pulls`) — shared/generated wording
+- **Superman pulls** (`superman-pulls`) — shared/generated wording
+- **Resistance-band biceps curls** (`band-biceps-curl`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band hammer curls** (`band-hammer-curl`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band reverse curls** (`band-reverse-curl`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band triceps extensions** (`band-triceps-extension`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band overhead triceps extensions** (`band-overhead-triceps`) · equipment: Resistance bands — shared/generated wording
+- **Bodyweight triceps extensions** (`bodyweight-triceps-extension`) · equipment: Bench — shared/generated wording
+- **Chin-up holds** (`chinup-holds`) · equipment: Pull-up bar — shared/generated wording
+- **Narrow-stance squats** (`narrow-squat`) — shared/generated wording
+- **Sumo squats** (`sumo-squat`) — shared/generated wording
+- **Tempo squats** (`tempo-squat`) — shared/generated wording
+- **Pause squats** (`pause-squat`) — shared/generated wording
+- **Squat pulses** (`squat-pulses`) — shared/generated wording
+- **Jump squats** (`jump-squat`) — shared/generated wording
+- **180-degree jump squats** (`180-jump-squat`) — shared/generated wording
+- **Forward lunges** (`forward-lunge`) — shared/generated wording
+- **Walking lunges** (`walking-lunge`) — shared/generated wording
+- **Lateral lunges** (`lateral-lunge`) — shared/generated wording
+- **Curtsy lunges** (`curtsy-lunge`) — shared/generated wording
+- **Jumping lunges** (`jumping-lunge`) — shared/generated wording
+- **Bulgarian split squats** (`bulgarian-split-squat`) · equipment: Bench — shared/generated wording
+- **Assisted single-leg squats** (`assisted-single-squat`) · equipment: Wall — existing family wording
+- **Skater squats** (`skater-squat`) — shared/generated wording
+- **Cossack squats** (`cossack-squat`) — existing family wording
+- **Single-leg wall sits** (`single-wall-sit`) · equipment: Wall — shared/generated wording
+- **Lateral step-ups** (`lateral-stepup`) · equipment: Step — shared/generated wording
+- **Step-downs** (`step-down`) · equipment: Step — shared/generated wording
+- **Reverse lunge with knee drive** (`reverse-lunge-kneedrive`) — shared/generated wording
+- **Squat to calf raise** (`squat-calf-raise`) — shared/generated wording
+- **Resistance-band squats** (`band-squat`) · equipment: Resistance bands — shared/generated wording
+- **Single-leg glute bridges** (`single-bridge`) — shared/generated wording
+- **Glute bridge marches** (`bridge-march`) — shared/generated wording
+- **Long-lever glute bridges** (`long-lever-bridge`) — shared/generated wording
+- **Hamstring walkouts** (`hamstring-walkout`) — shared/generated wording
+- **Single-leg Romanian deadlift** (`single-rdl`) — shared/generated wording
+- **Frog pumps** (`frog-pump`) — shared/generated wording
+- **Donkey kicks** (`donkey-kick`) — shared/generated wording
+- **Fire hydrants** (`fire-hydrant`) — shared/generated wording
+- **Standing hip extensions** (`standing-hip-extension`) — shared/generated wording
+- **Reverse plank holds** (`reverse-plank`) — shared/generated wording
+- **Sliding hamstring curls** (`sliding-ham-curl`) · equipment: Floor sliders — shared/generated wording
+- **Resistance-band lateral walks** (`band-lateral-walk`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band monster walks** (`band-monster-walk`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band deadlifts** (`band-deadlift`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band Romanian deadlifts** (`band-rdl`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band hamstring curls** (`band-ham-curl`) · equipment: Resistance bands — shared/generated wording
+- **Single-leg hip thrusts** (`single-hip-thrust`) · equipment: Bench — shared/generated wording
+- **Side-lying hip abductions** (`side-hip-abduction`) — shared/generated wording
+- **Side-lying hip adductions** (`side-hip-adduction`) — shared/generated wording
+- **Single-leg calf raises** (`single-calf`) — shared/generated wording
+- **Bent-knee calf raises** (`bent-knee-calf`) — shared/generated wording
+- **Eccentric calf raises** (`eccentric-calf`) · equipment: Step — shared/generated wording
+- **Tibialis raises** (`tibialis-raise`) · equipment: Wall — shared/generated wording
+- **Toe walks** (`toe-walk`) — shared/generated wording
+- **Heel walks** (`heel-walk`) — shared/generated wording
+- **Single-leg pogo hops** (`single-pogo`) — shared/generated wording
+- **Ankle hops** (`ankle-hop`) — shared/generated wording
+- **Single-leg balance with reaches** (`single-balance-reach`) — shared/generated wording
+- **Crunches** (`crunch`) — shared/generated wording
+- **Reverse crunches** (`reverse-crunch`) — shared/generated wording
+- **Flutter kicks** (`flutter-kick`) — shared/generated wording
+- **Scissor kicks** (`scissor-kick`) — shared/generated wording
+- **V-ups** (`v-up`) — shared/generated wording
+- **Alternating V-ups** (`alternating-vup`) — shared/generated wording
+- **Toe touches** (`toe-touch`) — shared/generated wording
+- **Knee tucks** (`knee-tuck`) — shared/generated wording
+- **Jackknifes** (`jackknife`) — shared/generated wording
+- **Seated in-and-outs** (`seated-in-out`) — shared/generated wording
+- **Crazy 7s** (`crazy-7s`) — dedicated rewrite
+- **Hanging knee raises** (`hanging-knee-raise`) · equipment: Pull-up bar — dedicated rewrite
+- **Hanging leg raises** (`hanging-leg-raise`) · equipment: Pull-up bar — dedicated rewrite
+- **Forearm plank** (`forearm-plank`) — shared/generated wording
+- **High plank** (`high-plank`) — shared/generated wording
+- **Long-lever plank** (`long-plank`) — shared/generated wording
+- **RKC plank** (`rkc-plank`) — shared/generated wording
+- **Hollow-body rocks** (`hollow-rock`) — shared/generated wording
+- **Bird dogs** (`bird-dog`) — shared/generated wording
+- **Plank leg lifts** (`plank-leg-lift`) — shared/generated wording
+- **Plank arm reaches** (`plank-arm-reach`) — shared/generated wording
+- **Bear plank** (`bear-plank`) — shared/generated wording
+- **Bear plank shoulder taps** (`bear-plank-tap`) — shared/generated wording
+- **Slow mountain climbers** (`slow-mountain`) — shared/generated wording
+- **Body saws** (`body-saw`) · equipment: Floor sliders — shared/generated wording
+- **Alternating Superman** (`alternating-superman`) — existing family wording
+- **Dead bug heel taps** (`deadbug-heel-tap`) — shared/generated wording
+- **Side plank hip dips** (`side-dip`) — shared/generated wording
+- **Side plank reach-throughs** (`side-reach`) — shared/generated wording
+- **Side plank leg raises** (`side-legraise`) — shared/generated wording
+- **Russian twists** (`russian-twist`) — shared/generated wording
+- **Cross-body mountain climbers** (`cross-mountain`) — shared/generated wording
+- **Standing cross-body crunches** (`standing-cross-crunch`) — shared/generated wording
+- **Windshield wipers** (`windshield-wiper`) — shared/generated wording
+- **Plank hip rotations** (`plank-rotation`) — shared/generated wording
+- **Copenhagen planks** (`copenhagen-plank`) · equipment: Bench — dedicated rewrite
+- **Resistance-band Pallof presses** (`pallof-press`) · equipment: Resistance bands — dedicated rewrite
+- **Resistance-band woodchops** (`band-woodchop`) · equipment: Resistance bands — shared/generated wording
+- **Resistance-band reverse woodchops** (`band-reverse-woodchop`) · equipment: Resistance bands — shared/generated wording
+- **Burpees without push-ups** (`burpee-no-pushup`) — shared/generated wording
+- **Broad jumps** (`broad-jump`) — shared/generated wording
+- **Tuck jumps** (`tuck-jump`) — shared/generated wording
+- **Skater jumps** (`skater-jump`) — shared/generated wording
+- **Lateral bounds** (`lateral-bound`) — shared/generated wording
+- **Frog jumps** (`frog-jump`) — shared/generated wording
+- **Power skips** (`power-skip`) — shared/generated wording
+- **Split jumps** (`split-jump`) — shared/generated wording
+- **Crab walks** (`crab-walk`) — shared/generated wording
+- **Gorilla crawls** (`gorilla-crawl`) — shared/generated wording
+- **Duck walks** (`duck-walk`) — shared/generated wording
+- **Lateral shuffles** (`lateral-shuffle-drill`) — shared/generated wording
+- **Squat thrusts** (`squat-thrust`) — shared/generated wording
+- **Fast feet** (`fast-feet`) — shared/generated wording
+- **Drop squats** (`drop-squat`) — shared/generated wording
+- **Bear crawl to push-up** (`bear-pushup`) — shared/generated wording
+- **Squat to knee drive** (`squat-knee-drive`) — shared/generated wording
+- **Reverse lunge to balance** (`reverse-lunge-balance`) — shared/generated wording
+- **Steady-state laps** (`steady-laps`) · equipment: Track — shared/generated wording
+- **Fartlek run** (`fartlek`) · equipment: Track — shared/generated wording
+- **Stair runs** (`stair-run`) · equipment: Stairs — shared/generated wording
+- **Carioca** (`carioca`) · equipment: Clear space — shared/generated wording
+- **A-skips** (`a-skip`) · equipment: Clear space — shared/generated wording
+- **B-skips** (`b-skip`) · equipment: Clear space — shared/generated wording
+- **Bounding** (`bounding`) · equipment: Clear space — shared/generated wording
+- **Walk-jog intervals** (`walk-jog`) · equipment: Clear space — shared/generated wording
+- **Strides** (`strides`) · equipment: Clear space — shared/generated wording
+- **Marching drills** (`march-drill`) · equipment: Clear space — shared/generated wording
+- **Seal jacks** (`seal-jack`) — shared/generated wording
+- **Cat-cow** (`cat-cow`) — dedicated rewrite
+- **Thoracic rotations** (`thoracic-rotation`) — dedicated rewrite
+- **Open books** (`open-book`) — dedicated rewrite
+- **Hip 90/90 rotations** (`hip-90-90`) — dedicated rewrite
+- **Hip flexor stretch** (`hip-flexor-mobility`) — dedicated rewrite
+- **Ankle mobility rocks** (`ankle-rock`) — dedicated rewrite
+- **Deep squat holds** (`deep-squat-hold`) — dedicated rewrite
+- **Adductor rockbacks** (`adductor-rockback`) — dedicated rewrite
+- **Hamstring sweeps** (`hamstring-sweep`) — dedicated rewrite
+- **Shoulder circles** (`shoulder-circle`) — dedicated rewrite
+- **Wall angels** (`wall-angel`) · equipment: Wall — dedicated rewrite
+- **Scapular circles** (`scapular-circle`) — dedicated rewrite
+- **Wrist mobility** (`wrist-mobility`) — dedicated rewrite
+- **Dynamic leg swings** (`dynamic-leg-swing`) · equipment: Support — dedicated rewrite
+- **Dynamic lunges with rotation** (`dynamic-lunge-rotation`) — dedicated rewrite
+- **Downward dog** (`downward-dog`) — dedicated rewrite
+
+## PT station variations
+
+- **pullupbar** — Active hang / Scapular pull-ups / Pull-ups / Controlled pull-ups — shared family wording remains.
+- **wall_sit** — Shallow wall sit / Wall sit / Deep wall sit / Single-leg biased wall sit — shared family wording remains.
+- **stepups** — Low step-ups / Step-ups / Slow step-ups / Step-up knee drives — shared family wording remains.
+
+## Warm-up, cooldown, and mobility review
+
+- Reviewed the stretch catalog (`calves`, `quads`, `hips`, `hamstrings`, `glutes`, `chest`, `shoulders`, `upperBack`, `core`, `forearms`) and PT cooldown drill sequence. Dedicated dynamic instructions added for Cat-cow, thoracic rotations, hip 90/90 rotations, and ankle mobility rocks in the exercise library.
+- Dedicated exercise-library mobility instructions added for World’s greatest stretch, Cat-cow, thoracic rotations, open books, hip 90/90 rotations, hip-flexor stretch, ankle rocks, deep squat hold, adductor rockbacks, hamstring sweeps, shoulder circles, wall angels, scapular circles, wrist mobility, dynamic leg swings, dynamic lunge rotation, child’s pose, and downward dog.
+- The standalone warm-up and cooldown text remains a separate source from the exercise-library instruction cards; it was reviewed but not fully rewritten into Setup / Perform / Form check / Counting / Side switching / Easier variation fields.
+
+## Clarification requests
+
+- None for movement identity. The user confirmed Crazy 7s is the only custom movement; its sequence was implemented from the supplied description.
+- No other movement names were treated as custom. Entries marked shared/generated above still need dedicated, variation-specific instructions before this audit can be called complete.

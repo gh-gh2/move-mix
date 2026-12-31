@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101913">
 <title>Move Mix | Cadet PT</title>
-<meta name="move-mix-version" content="2.0.34">
+<meta name="move-mix-version" content="2.0.39">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K0A7eX3Pfm0olnK1j4+XMCNbHwwxNRRCHBlwfmFQoYk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NJX6WlL6GJKHSLGqrld5QEOp4ROKKp3QLaNHnnOwb6I='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101913;--panel:#1a261e;--panel2:#202f25;--ink:#f3f4e9;--muted:#b5c0b2;--lime:#d2f36b;--orange:#ffa35c;--line:#354438;--red:#ff927e;--radius:20px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -172,7 +172,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
 <script>
 (() => {
   const STORE = 'moveMixCadetPT_v4';
-  const APP_VERSION = '2.0.34';
+  const APP_VERSION = '2.0.39';
   const DATA_SCHEMA = 14;
   const PREVIOUS_STORES = ['moveMixCadetPT_v3','moveMixCadetPT_v2'];
 
@@ -461,7 +461,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   const holdMovements=new Set(movementBank.filter(m=>m.variants.some(holdVariant)).map(m=>m.id));
   const isExplosive=m=>/Plyometrics/.test(m.kind);
   const initialFeedback=()=>({effort:'good',balance:'good',power:'good'});
-  const defaultState = {winter:{sessions:[],manual:{},tracker:{cardio:[],pfra:null,social:[],hrpu:[],situps:[],murph:null,book:null,cookingMeals:[],cookingLearned:''}},winterPacketDraft:{},attendancePrefillEnabled:true,restPreference:'standard',dailyAssessments:{},attendanceReports:[],feedbackReports:[],ptSession:null,weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,weeklySchedule:Array.from({length:7},()=>({focus:'all',runKind:''})),homeWidgets:['progressBtn','recordsBtn','preferencesBtn','splitOpen','nutritionBtn','attendanceHomeOpen','exerciseLibraryBtn'],whatsNewSeen:'',guideSeen:false,trainingObjective:'balanced',trainingMethod:'auto',trainingExperience:'beginner',homeEquipmentMode:'bodyweight',homePlan:null,muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'BC',durations:{},rotationExclusions:[],homeNeverAgain:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'SFH',ptWorkoutFormat:'stations',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,stationMovementsSinceRun:0,activityCount:0};
+  const defaultState = {winter:{sessions:[],manual:{},tracker:{cardio:[],pfra:null,social:[],hrpu:[],situps:[],murph:null,book:null,cookingMeals:[],cookingLearned:''}},winterPacketDraft:{},attendancePrefillEnabled:true,restPreference:'standard',dailyAssessments:{},attendanceReports:[],feedbackReports:[],feedbackDraft:null,ptSession:null,weightSelected:[],weightIndex:0,measurements:[],pfraRecords:[],performanceLog:[],sessionLog:[],calendarGoals:[],workoutActivity:{runs:0,circuits:[]},pausedAt:0,pausedDuration:0,pausedDraft:null,completedHome:false,ptCooldownEnd:0,runLog:[],runPlan:null,weeklyMilesGoal:null,weeklySchedule:Array.from({length:7},()=>({focus:'all',runKind:''})),homeWidgets:['progressBtn','recordsBtn','preferencesBtn','splitOpen','nutritionBtn','attendanceHomeOpen','exerciseLibraryBtn'],whatsNewSeen:'',guideSeen:false,trainingObjective:'balanced',trainingMethod:'auto',trainingExperience:'beginner',homeEquipmentMode:'bodyweight',homePlan:null,muscleWork:{},sessionStarted:0,injured:false,injuries:[],injuryArea:'',injuryPart:'',runEnd:0,warmupEnd:0,profile:'BC',durations:{},rotationExclusions:[],homeNeverAgain:[],moveEnd:0,moveLength:0,moveSwitchSeconds:0,timedFinisher:false,place:'SFH',ptWorkoutFormat:'stations',outdoor:false,run:'court60',round:0,goal:6,mode:'pt',homeMinutes:20,homeWarmup:5,homeFocus:'all',homePeakLevel:0,homeSpace:'open',ptPeriod:'AM',startCategory:'all',sessionEnd:0,finisher:false,finisherDone:false,finisherRun:false,level:2,stage:'setup',current:null,lastGroup:null,lastLowerRound:-99,history:[],sessions:0,feedback:initialFeedback(),preferences:{},category:'all',transitionEnd:0,transitionLength:15,transitionTo:'run',lastRBRunCategory:null,focusSlot:0,focusDone:false,focusEnd:0,focusLength:120,stationMovementsSinceRun:0,activityCount:0};
 
   const winterPacketFields=[
     {key:'cadetName',label:'Cadet name',single:true},
@@ -848,7 +848,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
   function showWhatsNew(force=false){
     if(!force&&state.whatsNewSeen===APP_VERSION)return;
     state.whatsNewSeen=APP_VERSION;save();
-    dialog(`What's New in ${APP_VERSION}`,`<p>This release shortens the update overview to the newest release and the two releases immediately before it.</p><h3>Recent updates</h3><ul id="recentUpdateList"><li><strong>2.0.34</strong> — Tap the footer version to check for updates immediately.</li><li><strong>2.0.33</strong> — What's New shows only this release and the two preceding releases.</li><li><strong>2.0.32</strong> — Winter Challenge benchmarks expand from a compact title list.</li></ul><p class="note">Your workout records and challenge progress stay saved on this device.</p><button class="action primary" id="closeWhatsNew" type="button">Continue</button>`,true);
+    dialog(`What's New in ${APP_VERSION}`,`<p>Integrated locally saved feedback drafts with a prefilled Microsoft Forms handoff.</p><h3>Recent updates</h3><ul id="recentUpdateList"><li><strong>2.0.39</strong> — Added local feedback drafts and a four-field Microsoft Forms handoff; submission remains unconfirmed in Move Mix.</li><li><strong>2.0.38</strong> — Added movement-specific exercise cues and counting guidance.</li><li><strong>2.0.37</strong> — Clarified Assisted Single-Leg Squat and Cossack Squat sides.</li></ul><p class="note">Your workout records and challenge progress stay saved on this device.</p><button class="action primary" id="closeWhatsNew" type="button">Continue</button>`,true);
     $('#closeWhatsNew').onclick=()=>$('#ptDialog').close();
   }
   function showWhatsNewIfNeeded(){if(state.whatsNewSeen!==APP_VERSION&&!activeWorkout()&&validName(state.cadetName))showWhatsNew()}
@@ -1039,6 +1039,7 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     const value=Object.fromEntries(parts.map(part=>[part.type,part.value]));
     return `${value.year}-${value.month}-${value.day}`;
   }
+  function localDate(){const d=new Date(),pad=value=>String(value).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;}
   function ptElapsed(){return state.intervalStart?(Date.now()-state.intervalStart)/1000:null;}
   function logPtEvent(type,name,seconds){
     if(state.mode!=='pt'||!state.ptSession)return;
@@ -1100,7 +1101,9 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     return persistPending(state.attendanceReports,report);
   }
   function queueFeedback(report){
-    persistPending(state.feedbackReports,report);
+    const existing=state.feedbackReports.find(row=>row.id===report.id);
+    if(existing)Object.assign(existing,report);
+    return persistPending(state.feedbackReports,existing||report);
   }
   function persistPending(collection,report){
     report.status='pending';
@@ -1124,6 +1127,17 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     const url=new URL('https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=m278xvtRqEi3eZ7lZLQEE38IFtdwTfJCnhi4PtK7Lu5UNEw0MlI1SlFZRTJFVTU5REdISUtaSkowVy4u');
     const params=new URLSearchParams(url.search);
     for(const [key,id] of Object.entries(attendanceFormFields))params.set(id,key==='date'?JSON.stringify(values[key]):String(values[key]??''));
+    url.search=params.toString();
+    return url.toString();
+  }
+  const feedbackFormFields={name:'r6fb02b68f848410f95af9d72b25999dc',date:'r71bc4206f92e4e7692b9f548c8763236',version:'r286ae6b2b8c14c2091ee3012b5018953',description:'rc5314c47f2aa4d2bb917d07cd5952c21'};
+  function buildFeedbackFormUrl(values){
+    const url=new URL('https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=m278xvtRqEi3eZ7lZLQEE38IFtdwTfJCnhi4PtK7Lu5UN1M2WDFEMzNJSVo0UjFZSDNZU1FXTTRENi4u');
+    const params=new URLSearchParams(url.search);
+    params.set(feedbackFormFields.name,String(values.name??''));
+    params.set(feedbackFormFields.date,JSON.stringify(String(values.date??'')));
+    params.set(feedbackFormFields.version,String(values.version??''));
+    params.set(feedbackFormFields.description,String(values.description??''));
     url.search=params.toString();
     return url.toString();
   }
@@ -1195,19 +1209,41 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     };
   }
   function feedbackDialog(id){
-    const r=state.feedbackReports.find(row=>row.id===id)||{id:newRecordId(),name:state.cadetName,category:'General feedback',description:'',section:'',version:APP_VERSION,time:new Date().toISOString()};
-    dialog('Feedback and bug reports',`<p>${h(r.time)} · Move Mix ${h(r.version)}</p><label>Name (optional)<input id="fbName" maxlength="160" value="${h(r.name)}"></label>
-      <label>Category<select id="fbCategory">${['Bug report','Improvement suggestion','Exercise suggestion','General feedback'].map(c=>`<option>${c}</option>`).join('')}</select></label>
-      <label>Application section<input id="fbSection" maxlength="160" value="${h(r.section)}"></label><label>Description<textarea id="fbDescription" maxlength="4000" required>${h(r.description)}</textarea></label>
-      <p>Excel reporting is pending. Save feedback locally for review.</p><button id="queueFeedback" class="action primary">Save feedback for submission</button><p role="status" id="reportStatus"></p>
-      ${state.feedbackReports.map((item,i)=>`<button class="ghost" data-fb="${i}">Review ${h(item.category)} · ${h(item.time)}</button>`).join('')}`);
-    $('#fbCategory').value=r.category;
-    $('#ptBody').querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>feedbackDialog(state.feedbackReports[Number(b.dataset.fb)].id));
-    $('#queueFeedback').onclick=()=>{
-      const description=$('#fbDescription').value.trim();if(!description){alert('Enter a description.');return;}
-      Object.assign(r,{name:$('#fbName').value.trim(),category:$('#fbCategory').value,section:$('#fbSection').value.trim(),description});
-      queueFeedback(r);
+    let r=state.feedbackReports.find(row=>row.id===id)||null;
+    let activeId=r?.id||state.feedbackDraft?.reportId||newRecordId();
+    const draft=state.feedbackDraft&&(!id||state.feedbackDraft.reportId===id)?state.feedbackDraft:null;
+    let category=draft?.category||r?.category||'General feedback',section=draft?.section??r?.section??'',description=draft?.description??r?.description??'';
+    const render=()=>{
+      dialog('Feedback and bug reports',`<p>Saved name: <strong>${h(state.cadetName)}</strong><br>Local date: ${h(localDate())} · Running version: ${h(APP_VERSION)}</p>
+        <p class="note">When you choose Continue to Microsoft Forms, Move Mix sends your name, today’s date, this app version, and the feedback description in the form URL so Microsoft Forms can prefill those fields. Category and section stay only in Move Mix. No workout, injury, partner, or other personal data is included. The draft is saved on this device. Opening the form does not confirm submission; submit it in Microsoft Forms.</p>
+        <label>Category<select id="fbCategory">${['Bug report','Improvement suggestion','Exercise suggestion','General feedback'].map(c=>`<option>${c}</option>`).join('')}</select></label>
+        <label>Application section (saved only on this device)<input id="fbSection" maxlength="160" value="${h(section)}"></label><label>Feedback or bug description<textarea id="fbDescription" maxlength="4000" required>${h(description)}</textarea></label>
+        <div class="actions"><button id="continueFeedback" class="action primary" type="button">Continue to Microsoft Forms</button><button id="newFeedback" class="action" type="button">New feedback</button></div><p role="status" id="reportStatus" aria-live="polite">Draft saved on this device.</p>
+        ${state.feedbackReports.length?'<h3>Saved reports</h3>'+state.feedbackReports.slice().reverse().map(item=>`<button class="ghost" data-fb="${h(item.id)}">Review ${h(item.category)} · ${h(item.time)} · ${h(item.status==='pending'?'Not confirmed':item.status)}</button>`).join(''):''}`);
+      $('#fbCategory').value=category;
+      const persistDraft=()=>{
+        category=$('#fbCategory').value;section=$('#fbSection').value;description=$('#fbDescription').value;
+        state.feedbackDraft={reportId:activeId,category,section,description,updatedAt:Date.now()};
+        if(save())$('#reportStatus').textContent='Draft saved on this device.';
+        else $('#reportStatus').textContent='Could not save the draft. Keep this page open and retry.';
+      };
+      $('#fbCategory').onchange=persistDraft;$('#fbSection').oninput=persistDraft;$('#fbDescription').oninput=persistDraft;
+      $('#newFeedback').onclick=()=>{activeId=newRecordId();r=null;category='General feedback';section='';description='';state.feedbackDraft={reportId:activeId,category,section,description,updatedAt:Date.now()};if(save())render();else $('#reportStatus').textContent='Could not start a new draft. Keep this page open and retry.';};
+      $('#continueFeedback').onclick=()=>{
+        category=$('#fbCategory').value;section=$('#fbSection').value;description=$('#fbDescription').value.trim();
+        if(!description){$('#reportStatus').textContent='Enter a feedback description before continuing.';$('#fbDescription').focus();return;}
+        const report={id:activeId,name:state.cadetName,category,section,description,version:APP_VERSION,time:new Date().toISOString(),status:'pending'};
+        if(!queueFeedback(report))return;
+        r=state.feedbackReports.find(row=>row.id===activeId)||report;
+        state.feedbackDraft=null;
+        if(!save()){$('#reportStatus').textContent='The report is saved locally, but the draft state could not be updated. Keep this page open.';return;}
+        const formUrl=buildFeedbackFormUrl({name:state.cadetName,date:localDate(),version:APP_VERSION,description});
+        const opened=window.open(formUrl,'_blank','noopener,noreferrer');
+        $('#reportStatus').textContent=opened?'Report saved on this device. Check Microsoft Forms and submit it there; Move Mix cannot confirm submission.':'Report saved on this device. If Microsoft Forms did not open, tap Continue to Microsoft Forms again or allow this tap to open a new tab. Submission remains unconfirmed.';
+      };
+      $('#ptBody').querySelectorAll('[data-fb]').forEach(button=>button.onclick=()=>feedbackDialog(button.dataset.fb));
     };
+    render();
   }
   function correctStation(){
     dialog('Rejoin your rotation',`<label>Assigned starting location<select id="correctStart">${stationOptions()}</select></label><label>Exercise number<input id="correctRound" type="number" min="1" max="50000" value="${state.round+1}"></label><button class="action" id="applyStation">Go to exercise</button>`);
@@ -1283,6 +1319,8 @@ dialog.pt-dialog{background:var(--panel,#202923);color:inherit;border:1px solid 
     result.injuries=savedInjuries.filter(item=>isObject(item)&&typeof item.area==='string'&&owns(injuryParts,item.area))
       .map(({area,part})=>({area,part:injuryParts[area].some(([id])=>id===part)?part:'all'}));
     result.feedback={...initialFeedback(),...(saved.feedback||{})};
+    result.feedbackDraft=isObject(saved.feedbackDraft)&&typeof saved.feedbackDraft.description==='string'&&saved.feedbackDraft.description.length<=4000
+      ?{reportId:typeof saved.feedbackDraft.reportId==='string'?saved.feedbackDraft.reportId.slice(0,80):'',category:['Bug report','Improvement suggestion','Exercise suggestion','General feedback'].includes(saved.feedbackDraft.category)?saved.feedbackDraft.category:'General feedback',section:typeof saved.feedbackDraft.section==='string'?saved.feedbackDraft.section.slice(0,160):'',description:saved.feedbackDraft.description,updatedAt:Number(saved.feedbackDraft.updatedAt)||Date.now()}:null;
     result.measurements=Array.isArray(saved.measurements)?saved.measurements:[];result.pfraRecords=Array.isArray(saved.pfraRecords)?saved.pfraRecords:[];result.history=Array.isArray(saved.history)?saved.history:[];result.performanceLog=Array.isArray(saved.performanceLog)?saved.performanceLog:[];result.sessionLog=Array.isArray(saved.sessionLog)?saved.sessionLog:[];result.sessionStarted=Number(saved.sessionStarted)||0;result.weightSelected=Array.isArray(saved.weightSelected)?saved.weightSelected.filter(x=>typeof x==='string'):[];result.weightIndex=integerIn(saved.weightIndex,0,weightWods.length)?saved.weightIndex:0;
     result.goal=Number(result.goal)||6;result.mode=['pt','home','run'].includes(result.mode)?result.mode:'pt';result.ptWorkoutFormat=saved.ptWorkoutFormat==='pfraRecovery'?'pfraRecovery':'stations';result.homeMinutes=[10,15,20,30,45,60].includes(Number(result.homeMinutes))?Number(result.homeMinutes):20;result.homeWarmup=[5,10].includes(Number(saved.homeWarmup))?Number(saved.homeWarmup):5;result.warmupEnd=Number(saved.warmupEnd)||0;result.ptPeriod=result.ptPeriod==='PM'?'PM':'AM';
     result.round=integerIn(result.round,0,MAX_RECORDS)?result.round:0;
@@ -2796,7 +2834,7 @@ function setSetup(){
     const explosive=objective==='power'||method==='plyometric',hold=method==='isometric';
     const reps=objective==='strength'?equipment?6:8:objective==='growth'?equipment?8:10:objective==='power'?4:objective==='endurance'?15:objective==='core'?12:10;
     const baseSeconds=objective==='mobility'?30:objective==='power'?15:objective==='core'?30:objective==='cardio'?35:method==='tempo'?40:35;
-    const recovery=explosive?90:objective==='strength'||objective==='growth'?60:objective==='mobility'?20:method==='emom'?25:35;
+    const recovery=explosive?90:objective==='strength'||objective==='growth'?60:objective==='mobility'?20:method==='emom'?25:15;
     const order=selected.slice();
     if(method==='antagonist')order.sort((a,b)=>{const p=m=>{const x=exerciseDatabase.get(m.id)?.pattern||'';return /push/.test(x)?0:/pull/.test(x)?1:2};return p(a)-p(b)||a.id.localeCompare(b.id)});
     if(method==='compound'||method==='prepost')order.sort((a,b)=>Number((exerciseDatabase.get(b.id)?.primary||[]).length>1)-Number((exerciseDatabase.get(a.id)?.primary||[]).length>1));
@@ -4819,7 +4857,7 @@ module.exports = QRCode;
 
 }},cache={};function req(n){if(cache[n])return cache[n].exports;const m=cache[n]={exports:{}};mods[n](m,m.exports,req);return m.exports}return req("./index")})();
 function adaptivePick(pool){if(!pool.length)return null;const pf=[...state.pfraRecords].sort((a,b)=>recordDate(b)-recordDate(a))[0]||{};const push=Math.min(integerIn(pf.pushups,0,300)?pf.pushups:40,partner?.pushups??40),sit=Math.min(integerIn(pf.situps,0,200)?pf.situps:40,partner?.situps??40);const balancedHome=state.mode==='home'&&state.homeFocus==='all',loads=balancedHome?recentMuscleLoads():{};const weighted=pool.map(m=>{const recentLoad=balancedHome?(movementMuscles[m.id]||[]).reduce((sum,muscle)=>sum+(loads[muscle]||0),0):0;return {m,w:(1+(m.id==='handrelease'&&push<40?2:0)+(m.id==='situps'&&sit<40?2:0))/(1+recentLoad*1.4)}});let n=Math.random()*weighted.reduce((a,x)=>a+x.w,0);for(const x of weighted){n-=x.w;if(n<=0)return x.m}return pool[0]}
-const movementInstructions={"squat": ["Stand with feet about shoulder width, toes slightly out.", "Bend hips and knees, then drive through the whole foot to stand.", "Keep knees tracking over toes; do not collapse inward.", "Partial: shorten depth; jump: land softly and reset; pistol: use support and a comfortable single-leg depth."], "lunge": ["Stand tall with feet hip width.", "Step backward, bend both knees, then push through the front foot to return; alternate sides.", "Keep front knee aligned with toes and torso steady.", "Assisted: hold stable support; jump/switch: change legs in the air only if you can land softly."], "split": ["Take a staggered stance with rear heel raised.", "Lower straight down and rise through the front foot; switch sides halfway.", "Avoid wobbling or pushing the front knee inward.", "Shallow: reduce depth; pulses: small controlled movements near bottom; jump: land in a stable split stance."], "skaterjump": ["Stand with knees soft and room on either side.", "Move sideways onto one leg, bringing the other behind for balance; alternate.", "Keep landing knee aligned and hips level.", "Steps/lunges: stay grounded; hops/bounds: land softly and pause if needed."], "bridge": ["Lie on your back, knees bent, feet flat.", "Brace and squeeze glutes to lift hips, then lower slowly.", "Avoid arching the lower back.", "March: alternate lifting feet; single-leg: extend one leg; hold: maintain the raised position."], "hinge": ["Stand tall with knees slightly bent.", "Push hips backward with a long spine, then squeeze glutes to stand.", "Do not round the back or twist hips.", "Single-leg: extend free leg behind; knee drive: bring it forward on return; hop: only with stable landings."], "hamwalk": ["Lie on your back with knees bent and lift hips.", "Take small heel steps away from hips, then walk back.", "Keep hips level; stop before the back arches.", "Hold: stay still; short/full: adjust distance; eccentric: slow the outward steps."], "calfraise": ["Stand near stable support, feet facing forward.", "Rise onto balls of feet, pause, lower heels slowly.", "Avoid rolling ankles outward.", "Single-leg: use one foot; slow: lengthen lowering; explosive: rise briskly without losing control."], "pogo": ["Stand upright with soft knees and feet hip width.", "Make small springy ankle-driven hops, landing quietly.", "Keep hops low and avoid stiff landings.", "Forward-backward: use small distances; single-leg: use one foot only if stable."], "pushups": ["Place hands beneath or slightly outside shoulders, brace trunk.", "Lower chest toward floor, then press back up.", "Keep hips from sagging and elbows angled back rather than flared.", "Knee: support on knees; diamond: hands close; archer: shift chest toward one hand, alternate sides."], "handrelease": ["Start in a straight-arm plank, hands near shoulders.", "Lower chest and thighs to the floor together. Lift your hands and extend your arms straight out to the sides until they are parallel with the ground. Bring your hands back beneath your shoulders, then press up as one unit.", "Avoid snaking upward or bouncing off the floor.", "Knee: support on knees; tempo: lower slowly; explosive: press briskly while maintaining control. Follow cadre instructions for official test form."], "widepush": ["Set hands slightly wider than shoulders.", "Lower chest with control and press up.", "Avoid extreme hand width or flared elbows.", "Knee: support on knees; slow: lengthen descent; explosive: press briskly, reset safely."], "plyopush": ["Start in a stable plank with hands near shoulders.", "Lower under control, then press quickly.", "Land with soft elbows and stop before losing control.", "Knee: support on knees; fast: keep hands grounded; plyometric/clap: only lift hands if you can land safely."], "pikepush": ["Place hands on floor and raise hips into an inverted V.", "Bend elbows to lower head toward floor, then press away.", "Keep neck neutral; never rest weight on head.", "Hold: keep elbows straight; deep: increase comfortable range; eccentric: lower slowly."], "shouldertaps": ["Start in a plank with feet wide for balance.", "Lift one hand to tap opposite shoulder, replace it and alternate.", "Keep hips square and minimize rocking.", "Kneeling: knees down; narrow stance: feet closer; single-leg: lift one foot only if stable."], "snowangel": ["Lie face down, forehead near floor, arms by sides.", "Sweep arms outward and overhead, then return slowly.", "Avoid shrugging or arching the back.", "Partial: shorten sweep; slow: move deliberately; hold: pause in a comfortable raised position."], "superman": ["Lie face down with neck neutral.", "Gently lift chest and/or limbs a small distance, then lower.", "Avoid forcing the lower back into a large arch.", "Chest lift: legs stay down; hold/pulses: small range; alternating: lift opposite arm and leg."], "situps": ["Lie on back with knees bent and feet supported as appropriate.", "Brace, curl torso upward, then lower under control.", "Do not pull on neck or use uncontrolled momentum.", "Partial: lift shoulders only; butterfly: soles together; V-up: raise legs and torso together. Follow cadre instructions for test form."], "legraise": ["Lie on back with arms at sides.", "Raise legs, then lower only as far as you can keep trunk stable.", "Avoid arching lower back.", "Bent-knee: bend knees; eccentric: lower slowly; hollow: maintain a braced trunk."], "deadbug": ["Lie on back, hips and knees bent, arms toward ceiling.", "Extend opposite arm and leg, return and alternate.", "Keep ribs down and lower back stable.", "Hold: stay still; extended-leg: straighten leg farther; slow: pause at extension."], "hollow": ["Lie on back and gently brace ribs toward pelvis.", "Lift shoulders and legs to a comfortable position; hold or rock as assigned.", "Stop if lower back lifts or neck strains.", "Tuck: bend knees; full: extend limbs; rocks: small controlled rocking; dead bug hold: knees above hips."], "sideplank": ["Lie on side with elbow directly beneath shoulder.", "Lift hips into a straight line and hold; switch sides halfway.", "Avoid shoulder collapse or rotating forward.", "Knee: bend bottom knee; dips: lower and raise hips; star: lift top leg if stable."], "bicycle": ["Lie on back with knees bent and hands lightly supporting head.", "Bring opposite shoulder toward knee while extending other leg; alternate.", "Do not pull neck or rush rotation.", "Slow: pause each side; extended: reach leg farther; V-sit: sit balanced and rotate torso gently."], "burpee": ["Stand with clear space around you.", "Squat, place hands down, move feet to plank, return feet and stand.", "Keep trunk braced and land softly.", "Step-back: step each foot; push-up: add controlled press; tuck jump: only if landing remains stable."], "mountain": ["Start in high plank with hands under shoulders.", "Drive one knee toward chest, return and alternate.", "Keep hips level and shoulders over hands.", "Slow: step feet; fast: increase cadence; cross-body: aim knee toward opposite elbow; add push-up only when assigned."], "bearcrawl": ["Start on hands and knees, hands beneath shoulders.", "Hover knees slightly; for crawls move opposite hand and foot together.", "Keep back level and path clear.", "Hold: stay still; forward-backward/multidirectional: take short controlled steps."], "inchworm": ["Stand with feet hip width.", "Hinge, walk hands to plank, then walk back and stand.", "Bend knees as needed; avoid sagging hips.", "Short: reduce reach; push-up: add at plank; jump: land softly after standing."], "jumpjack": ["Stand tall with arms at sides.", "Move feet apart as arms rise, then return.", "Keep knees soft and land quietly.", "Step: alternate stepping out; power: increase effort; squat: add shallow squat on wide stance."], "highknees": ["Stand tall with elbows bent.", "Alternate knee drives with opposite arm swing.", "Keep feet landing beneath hips; avoid leaning backward.", "March: no jumping; fast: increase cadence; acceleration: build speed only in clear space."], "broadjump": ["Stand with feet hip width and clear landing space.", "Hinge, swing arms and jump forward, landing with bent hips and knees.", "Reset balance before repeating; avoid locked knees.", "Long steps: no jump; pause: stabilize each landing; repeated/vertical combo: only with controlled landings."], "tuckjump": ["Stand with feet hip width and knees soft.", "Lower into a shallow squat, jump and land softly.", "Stop if landings become noisy or unstable.", "Knee drive: stand and lift one knee; jump squat: no tuck; tuck: bring knees up briefly; repeated: reset as needed."], "pullupbar": ["Grip a secure bar with clear space below.", "Start with controlled shoulders; pull elbows down to raise body, then lower.", "Avoid swinging, kipping or dropping from bar.", "Hang: hold; scapular: move shoulder blades with straight elbows; pull-up: raise chin toward bar without craning neck."], "wall_sit": ["Stand against a wall and step feet forward.", "Slide down to a comfortable knee bend and hold.", "Keep feet flat and knees aligned; breathe steadily.", "Shallow/deep: adjust depth; single-leg biased: shift some load only if stable."], "stepups": ["Face a stable low step with clear footing.", "Place whole foot on step, stand tall, then step down slowly; alternate.", "Avoid pushing off excessively or letting knee cave inward.", "Slow: control descent; knee drive: lift free knee at top without losing balance."], "dbrow": ["Support one hand on a stable surface, hinge with flat back.", "Pull dumbbell toward hip, then lower slowly; switch sides.", "Avoid twisting or shrugging.", "Choose a light load that permits full control."], "bandrow": ["Use a secure band anchor and inspect band for damage.", "Pull elbows back toward ribs, pause, return slowly.", "Avoid leaning back or letting band snap.", "Adjust resistance by changing tension safely."], "kbsquat": ["Hold kettlebell close to chest with both hands.", "Squat to comfortable depth and stand through whole foot.", "Keep trunk braced and knees aligned.", "Use a light load and stop before form deteriorates."], "benchpush": ["Place hands on a stable bench that cannot slide.", "Lower chest toward bench, then press up.", "Maintain straight trunk and controlled elbows.", "Use a higher stable surface to reduce difficulty."]};
+const movementInstructions={"assisted-single-squat": ["Stand on one leg beside a wall or sturdy chair and hold it lightly. Keep the free leg in front of you.", "Bend the standing knee and sit your hips back a small distance, then press through that foot to stand. Complete half the assigned repetitions or time on this leg, then switch legs for the other half.", "Keep the standing knee lined up with your toes and use your hand for balance. Do not drop lower than you can control.", "Use more support or make the squat shallower."], "cossack-squat": ["Stand with feet wide apart, toes pointing mostly forward, and hands in front for balance.", "Shift your hips back and bend your right knee while keeping your left leg straight. Press back to the middle, then bend your left knee while keeping your right leg straight. Alternate sides.", "Keep both heels down and each bent knee pointed the same way as its toes. Use a comfortable depth.", "Take a narrower stance or make each side shallower."], "alternating-superman": ["Lie face down with arms reaching overhead and legs straight. Look at the floor so your neck stays relaxed.", "Keep your hips on the floor. Lift your left arm and right leg a few inches, then lower them. Next lift your right arm and left leg, then lower them. Continue switching sides one pair at a time.", "Use a small lift and keep your pelvis still. Do not rock or arch your lower back.", "If lifting an arm and leg together feels uncomfortable, lift one limb at a time or use a small chest lift."],"squat": ["Stand with feet about shoulder width, toes slightly out.", "Bend hips and knees, then drive through the whole foot to stand.", "Keep knees tracking over toes; do not collapse inward.", "Partial: shorten depth; jump: land softly and reset; pistol: use support and a comfortable single-leg depth."], "lunge": ["Stand tall with feet hip width.", "Step backward, bend both knees, then push through the front foot to return; alternate sides.", "Keep front knee aligned with toes and torso steady.", "Assisted: hold stable support; jump/switch: change legs in the air only if you can land softly."], "split": ["Take a staggered stance with rear heel raised.", "Lower straight down and rise through the front foot; switch sides halfway.", "Avoid wobbling or pushing the front knee inward.", "Shallow: reduce depth; pulses: small controlled movements near bottom; jump: land in a stable split stance."], "skaterjump": ["Stand with knees soft and room on either side.", "Move sideways onto one leg, bringing the other behind for balance; alternate.", "Keep landing knee aligned and hips level.", "Steps/lunges: stay grounded; hops/bounds: land softly and pause if needed."], "bridge": ["Lie on your back, knees bent, feet flat.", "Brace and squeeze glutes to lift hips, then lower slowly.", "Avoid arching the lower back.", "March: alternate lifting feet; single-leg: extend one leg; hold: maintain the raised position."], "hinge": ["Stand tall with knees slightly bent.", "Push hips backward with a long spine, then squeeze glutes to stand.", "Do not round the back or twist hips.", "Single-leg: extend free leg behind; knee drive: bring it forward on return; hop: only with stable landings."], "hamwalk": ["Lie on your back with knees bent and lift hips.", "Take small heel steps away from hips, then walk back.", "Keep hips level; stop before the back arches.", "Hold: stay still; short/full: adjust distance; eccentric: slow the outward steps."], "calfraise": ["Stand near stable support, feet facing forward.", "Rise onto balls of feet, pause, lower heels slowly.", "Avoid rolling ankles outward.", "Single-leg: use one foot; slow: lengthen lowering; explosive: rise briskly without losing control."], "pogo": ["Stand upright with soft knees and feet hip width.", "Make small springy ankle-driven hops, landing quietly.", "Keep hops low and avoid stiff landings.", "Forward-backward: use small distances; single-leg: use one foot only if stable."], "pushups": ["Place hands beneath or slightly outside shoulders, brace trunk.", "Lower chest toward floor, then press back up.", "Keep hips from sagging and elbows angled back rather than flared.", "Knee: support on knees; diamond: hands close; archer: shift chest toward one hand, alternate sides."], "handrelease": ["Start in a straight-arm plank, hands near shoulders.", "Lower chest and thighs to the floor together. Lift your hands and extend your arms straight out to the sides until they are parallel with the ground. Bring your hands back beneath your shoulders, then press up as one unit.", "Avoid snaking upward or bouncing off the floor.", "Knee: support on knees; tempo: lower slowly; explosive: press briskly while maintaining control. Follow cadre instructions for official test form."], "widepush": ["Set hands slightly wider than shoulders.", "Lower chest with control and press up.", "Avoid extreme hand width or flared elbows.", "Knee: support on knees; slow: lengthen descent; explosive: press briskly, reset safely."], "plyopush": ["Start in a stable plank with hands near shoulders.", "Lower under control, then press quickly.", "Land with soft elbows and stop before losing control.", "Knee: support on knees; fast: keep hands grounded; plyometric/clap: only lift hands if you can land safely."], "pikepush": ["Place hands on floor and raise hips into an inverted V.", "Bend elbows to lower head toward floor, then press away.", "Keep neck neutral; never rest weight on head.", "Hold: keep elbows straight; deep: increase comfortable range; eccentric: lower slowly."], "shouldertaps": ["Start in a plank with feet wide for balance.", "Lift one hand to tap opposite shoulder, replace it and alternate.", "Keep hips square and minimize rocking.", "Kneeling: knees down; narrow stance: feet closer; single-leg: lift one foot only if stable."], "snowangel": ["Lie face down, forehead near floor, arms by sides.", "Sweep arms outward and overhead, then return slowly.", "Avoid shrugging or arching the back.", "Partial: shorten sweep; slow: move deliberately; hold: pause in a comfortable raised position."], "superman": ["Lie face down with neck neutral.", "Gently lift chest and/or limbs a small distance, then lower.", "Avoid forcing the lower back into a large arch.", "Chest lift: legs stay down; hold/pulses: small range; alternating: lift opposite arm and leg."], "situps": ["Lie on back with knees bent and feet supported as appropriate.", "Brace, curl torso upward, then lower under control.", "Do not pull on neck or use uncontrolled momentum.", "Partial: lift shoulders only; butterfly: soles together; V-up: raise legs and torso together. Follow cadre instructions for test form."], "legraise": ["Lie on back with arms at sides.", "Raise legs, then lower only as far as you can keep trunk stable.", "Avoid arching lower back.", "Bent-knee: bend knees; eccentric: lower slowly; hollow: maintain a braced trunk."], "deadbug": ["Lie on back, hips and knees bent, arms toward ceiling.", "Extend opposite arm and leg, return and alternate.", "Keep ribs down and lower back stable.", "Hold: stay still; extended-leg: straighten leg farther; slow: pause at extension."], "hollow": ["Lie on back and gently brace ribs toward pelvis.", "Lift shoulders and legs to a comfortable position; hold or rock as assigned.", "Stop if lower back lifts or neck strains.", "Tuck: bend knees; full: extend limbs; rocks: small controlled rocking; dead bug hold: knees above hips."], "sideplank": ["Lie on side with elbow directly beneath shoulder.", "Lift hips into a straight line and hold; switch sides halfway.", "Avoid shoulder collapse or rotating forward.", "Knee: bend bottom knee; dips: lower and raise hips; star: lift top leg if stable."], "bicycle": ["Lie on back with knees bent and hands lightly supporting head.", "Bring opposite shoulder toward knee while extending other leg; alternate.", "Do not pull neck or rush rotation.", "Slow: pause each side; extended: reach leg farther; V-sit: sit balanced and rotate torso gently."], "burpee": ["Stand with clear space around you.", "Squat, place hands down, move feet to plank, return feet and stand.", "Keep trunk braced and land softly.", "Step-back: step each foot; push-up: add controlled press; tuck jump: only if landing remains stable."], "mountain": ["Start in high plank with hands under shoulders.", "Drive one knee toward chest, return and alternate.", "Keep hips level and shoulders over hands.", "Slow: step feet; fast: increase cadence; cross-body: aim knee toward opposite elbow; add push-up only when assigned."], "bearcrawl": ["Start on hands and knees, hands beneath shoulders.", "Hover knees slightly; for crawls move opposite hand and foot together.", "Keep back level and path clear.", "Hold: stay still; forward-backward/multidirectional: take short controlled steps."], "inchworm": ["Stand with feet hip width.", "Hinge, walk hands to plank, then walk back and stand.", "Bend knees as needed; avoid sagging hips.", "Short: reduce reach; push-up: add at plank; jump: land softly after standing."], "jumpjack": ["Stand tall with arms at sides.", "Move feet apart as arms rise, then return.", "Keep knees soft and land quietly.", "Step: alternate stepping out; power: increase effort; squat: add shallow squat on wide stance."], "highknees": ["Stand tall with elbows bent.", "Alternate knee drives with opposite arm swing.", "Keep feet landing beneath hips; avoid leaning backward.", "March: no jumping; fast: increase cadence; acceleration: build speed only in clear space."], "broadjump": ["Stand with feet hip width and clear landing space.", "Hinge, swing arms and jump forward, landing with bent hips and knees.", "Reset balance before repeating; avoid locked knees.", "Long steps: no jump; pause: stabilize each landing; repeated/vertical combo: only with controlled landings."], "tuckjump": ["Stand with feet hip width and knees soft.", "Lower into a shallow squat, jump and land softly.", "Stop if landings become noisy or unstable.", "Knee drive: stand and lift one knee; jump squat: no tuck; tuck: bring knees up briefly; repeated: reset as needed."], "pullupbar": ["Grip a secure bar with clear space below.", "Start with controlled shoulders; pull elbows down to raise body, then lower.", "Avoid swinging, kipping or dropping from bar.", "Hang: hold; scapular: move shoulder blades with straight elbows; pull-up: raise chin toward bar without craning neck."], "wall_sit": ["Stand against a wall and step feet forward.", "Slide down to a comfortable knee bend and hold.", "Keep feet flat and knees aligned; breathe steadily.", "Shallow/deep: adjust depth; single-leg biased: shift some load only if stable."], "stepups": ["Face a stable low step with clear footing.", "Place whole foot on step, stand tall, then step down slowly; alternate.", "Avoid pushing off excessively or letting knee cave inward.", "Slow: control descent; knee drive: lift free knee at top without losing balance."], "dbrow": ["Support one hand on a stable surface, hinge with flat back.", "Pull dumbbell toward hip, then lower slowly; switch sides.", "Avoid twisting or shrugging.", "Choose a light load that permits full control."], "bandrow": ["Use a secure band anchor and inspect band for damage.", "Pull elbows back toward ribs, pause, return slowly.", "Avoid leaning back or letting band snap.", "Adjust resistance by changing tension safely."], "kbsquat": ["Hold kettlebell close to chest with both hands.", "Squat to comfortable depth and stand through whole foot.", "Keep trunk braced and knees aligned.", "Use a light load and stop before form deteriorates."], "benchpush": ["Place hands on a stable bench that cannot slide.", "Lower chest toward bench, then press up.", "Maintain straight trunk and controlled elbows.", "Use a higher stable surface to reduce difficulty."]};
 function generatedMovementInstructions(m){
   const d=exerciseDatabase.get(m.id)||m,p=d.pattern||m.group,n=moveName(m,levelFor(m)).toLowerCase(),gear=d.gear||'',setup=gear?`Set up the ${gear.toLowerCase()} securely and clear the space around it.`:'Choose a stable, nonslip surface and clear enough space to move.';
   if(/pull|row|chin-up|hang|pulldown|face-pull/.test(p+' '+n))return [setup,'Keep your chest lifted and shoulders away from your ears. Pull your elbows toward your ribs or bend them to move your body, then return slowly.','Do not swing, shrug, or let equipment snap back.','Use a lighter resistance, a shorter range, or a supported version.'];
@@ -4842,7 +4880,196 @@ function generatedMovementInstructions(m){
   }
   return [setup+' Begin in a comfortable position and move slowly through one practice repetition.','Follow the direction in the movement name, then return to the starting position with control.','Stay balanced, breathe normally, and do not force a stretch or joint range.','Use a smaller movement, slower pace, or stable support.'];
 }
-function demo(m,lv){const a=movementInstructions[m.id]||generatedMovementInstructions(m);const name=moveName(m,lv);return `<div class="runmeta instructions"><strong>${h(name)} · How to perform</strong><ol><li><b>Set up:</b> ${h(a[0])}</li><li><b>Perform:</b> ${h(a[1])}</li></ol><p><b>Form check:</b> ${h(a[2])}</p><p><b>Variation guide:</b> ${h(a[3])}</p>${modified(m,lv)?'<p><b>Modified combination:</b> Follow the movement name for the added action; perform it slowly and omit it if you cannot maintain form.</p>':''}<p><b>Effort:</b> Breathe steadily; count only controlled repetitions. Stop if pain or form breakdown occurs.</p></div>`}
+const movementSpecificInstructions={
+  'crazy-7s':[
+    'Start in a high plank with palms flat under shoulders, arms straight, legs extended, and feet about hip width apart. Keep the floor clear.',
+    'Drive your right knee toward your left elbow. Keeping that knee bent, lift your hips to bring the knee toward your left armpit, as high as you can without losing control. Lower your hips until the knee reaches the left elbow again, then extend that leg back to plank. Repeat on the other side: left knee to right elbow, lift hips toward right armpit, lower to elbow, then return to plank.',
+    'Keep hands planted and shoulders over wrists. Lift the hips only as far as needed to bring the knee toward the armpit; do not twist sharply or let the supporting shoulder collapse.',
+    'Step one foot forward at a time and use a smaller hip lift. If wrists are uncomfortable, place hands on a sturdy raised surface.'
+  ],
+  'scapular-pushups':[
+    'Start on hands and knees with palms under shoulders and knees under hips. Keep elbows straight and fingers spread.',
+    'Without bending your elbows, let your chest sink a little between your shoulders. Then press the floor away so your upper back gently rounds. Repeat this small shoulder-blade glide.',
+    'Keep the movement small and your neck relaxed. Elbows stay straight; this is not a chest-lowering push-up.',
+    'Do the same small movement standing with palms against a wall.'
+  ],
+  'negative-pullups':[
+    'Use a secure pull-up bar and a stable step positioned directly below it. Step up until your chin is above the bar; hold the bar with hands about shoulder width and palms facing away. Do not jump to reach the top.',
+    'Move your feet off the step and lower your body slowly until your arms are straight. Put your feet back on the step before returning to the top; do not jump up for the next repetition.',
+    'Keep your body quiet and shoulders controlled. Stop the lowering before you lose your grip, and never drop from the bar.',
+    'Use a lower step so your feet can share some of your weight, or practice a supported hang.'
+  ],
+  'hanging-leg-raise':[
+    'Hang from a secure bar with hands about shoulder width, arms straight, shoulders gently active, and legs together. Make sure there is clear space below and around you.',
+    'With knees straight, tighten your middle and raise both legs in front of you as high as you can without swinging. Lower them slowly to the starting hang, stopping before your body begins to sway.',
+    'Use a still start and finish; do not kick or swing to create momentum. Keep a secure grip and lower under control.',
+    'Bend your knees and raise them toward your chest, or practice a still hang if you cannot control the lowering.'
+  ],
+  'hanging-knee-raise':[
+    'Hang from a secure bar with hands about shoulder width, arms straight, and legs together. Leave clear space below you.',
+    'Bend both knees and draw them toward your chest without swinging. Lower both feet slowly until your legs hang beneath you again.',
+    'Keep your grip secure and body quiet. Do not kick or drop your legs.',
+    'Raise your knees only partway, or use a seated knee raise on a sturdy chair.'
+  ],
+  'copenhagen-plank':[
+    'Lie on your side beside a sturdy bench. Place the top leg on the bench with the bench supporting the inner thigh just above the knee. Put your bottom elbow directly beneath your shoulder and bend the bottom knee.',
+    'Press the top leg gently into the bench and lift your hips until your shoulder, hip, and supported knee form a straight line. Hold still, then lower your hips. Turn over and repeat on the other side.',
+    'Keep your shoulder stacked over your elbow and your hips facing forward. Use a low, immovable bench and stop if the inner thigh or shoulder hurts.',
+    'Keep the bottom knee on the floor and lift only a small distance, or hold a side plank from bent knees without the bench.'
+  ],
+  'pallof-press':[
+    'Secure a resistance band at chest height to a sturdy anchor. Stand side-on to the anchor with feet about shoulder width, both hands holding the band at the center of your chest. Step away until the band is gently taut.',
+    'Press both hands straight out from your chest, pause, and bring them back in. Complete the assigned repetitions, turn around so the other side faces the anchor, and repeat.',
+    'Keep your chest and hips facing forward; resist the band pulling you toward the anchor. Use light tension and keep the anchor secure.',
+    'Stand closer to the anchor or press only halfway out. If no safe anchor is available, do not use the band.'
+  ],
+  'band-chest-press':[
+    'Anchor the band behind you at chest height and check that the anchor and band are secure and undamaged. Face away from the anchor, hold one end in each hand at chest level, and step forward until the band is gently taut. Stand with one foot slightly ahead.',
+    'Press both hands forward until your arms are nearly straight, then bring your hands back to chest level slowly.',
+    'Keep wrists straight and ribs over hips. Do not let the band snap back or use an unverified anchor.',
+    'Use a lighter band or stand closer to the anchor.'
+  ],
+  'band-chest-fly':[
+    'Anchor a resistance band behind you at chest height and inspect it. Face away from the anchor, hold an end in each hand with arms open slightly in front of your sides and elbows softly bent.',
+    'Bring your hands together in front of your chest in a wide arc. Slowly open your arms back to the starting position without letting them travel behind your body.',
+    'Keep the same gentle elbow bend and shoulders relaxed. Use a safe anchor and prevent the band from snapping back.',
+    'Use less band tension and make a shorter arc.'
+  ],
+  'band-external-rotation':[
+    'Attach a light band at elbow height. Stand side-on to the anchor, with the working arm farthest from it. Bend that elbow to 90 degrees and keep it against your side; hold the band with the forearm across your stomach.',
+    'Keeping the elbow pinned to your side, rotate your hand outward away from your stomach. Return slowly to the start. Finish the assigned repetitions, turn around, and work the other arm.',
+    'Keep your elbow at your side and torso still. Use very light tension and a secure anchor.',
+    'Shorten the outward movement or perform without a band.'
+  ],
+  'band-pull-apart':[
+    'Stand tall holding a light resistance band in both hands at shoulder height, arms straight in front, hands about shoulder width, palms down. Check the band for damage.',
+    'Pull your hands apart until the band approaches your chest, keeping arms level. Slowly return your hands in front without letting the band snap.',
+    'Keep shoulders down, elbows soft, and ribs over hips. Stop before the arms move behind your body.',
+    'Use a lighter band or begin with your hands farther apart.'
+  ],
+  'bandrow':[
+    'Anchor a resistance band at lower-chest height. Face the anchor, hold one end in each hand, and step back until the band is taut. Stand with feet steady and arms reaching forward.',
+    'Pull both hands toward your lower ribs, keeping elbows close to your sides. Pause briefly, then reach forward slowly.',
+    'Keep your torso upright and do not lean back. Check the anchor and band; do not allow a snap-back.',
+    'Use a lighter band or stand closer to the anchor.'
+  ],
+  'single-band-row':[
+    'Anchor a resistance band at waist height. Face the anchor, hold it in one hand, and step back until gently taut. Place the opposite foot forward and rest the free hand on that thigh.',
+    'Pull the band hand toward the same-side hip, then slowly reach forward. Complete the assigned repetitions, then switch hands and front foot.',
+    'Keep your shoulders and hips facing the anchor; do not twist or shrug. Confirm the anchor is secure.',
+    'Stand closer to the anchor or use a lighter band.'
+  ],
+  'world-greatest-stretch':[
+    'Stand with feet hip width and clear floor space. Step your right foot forward into a comfortable split stance and place both hands on the floor just inside the right foot.',
+    'Keep the left leg behind you. Gently lower the left hip, then turn your chest to the right and reach the right hand upward. Return the hand to the floor, step back to standing, and repeat with the left foot forward.',
+    'Use a comfortable step length and keep the front foot flat. Rotate only as far as comfortable; do not force the stretch.',
+    'Keep both hands on a sturdy raised surface and make the step and turn smaller.'
+  ],
+  'cat-cow':[
+    'Start on hands and knees with hands below shoulders and knees below hips. Keep fingers spread and look at the floor.',
+    'Breathe out and gently round your back, letting your head lower. Then breathe in and gently let your belly lower as you lift your chest and gaze slightly. Continue slowly between the two shapes.',
+    'Move your back through a comfortable range and keep pressure even through both hands and knees. Do not throw your head back.',
+    'Make the movement smaller or do it seated with hands resting on your thighs.'
+  ],
+  'thoracic-rotation':[
+    'Start on hands and knees with hands below shoulders and knees below hips. Place your right hand lightly behind your head.',
+    'Turn your right elbow down toward your left hand, then rotate your chest and elbow upward. Return the right hand to the floor and repeat on the left.',
+    'Keep hips over knees and turn through the upper back without pulling on your neck.',
+    'Keep the moving hand on your chest and make a smaller turn.'
+  ],
+  'open-book':[
+    'Lie on your left side with knees bent and stacked in front of your hips. Reach both arms straight in front with palms together.',
+    'Keeping knees stacked, sweep your right arm in an arc across your body toward the floor behind you and turn your chest to follow it. Return the arm to the start. Finish the assigned repetitions, then lie on your right side and repeat.',
+    'Keep knees together and supported; turn only as far as comfortable. Do not force the top shoulder to the floor.',
+    'Place a pillow between your knees and make a shorter arm sweep.'
+  ],
+  'hip-90-90':[
+    'Sit on the floor with knees bent and feet wider than hips. Place hands behind you for support and keep your chest lifted.',
+    'Let both knees fall together toward one side, then guide them back through the middle to the other side. Move slowly between sides.',
+    'Keep both sitting bones on the floor as much as comfortable; use your hands for support and do not push the knees down.',
+    'Sit on a folded towel or move only one knee at a time.'
+  ],
+  'hip-flexor-mobility':[
+    'Kneel on a folded towel with your right knee down and left foot flat in front, left knee over the ankle. Keep your torso upright and hands on your hips.',
+    'Gently tighten your stomach and tuck your belt line slightly, then shift your hips forward a few inches until you feel a mild stretch at the front of the right hip. Return to the start. Switch legs after the assigned time or repetitions.',
+    'Keep the front foot flat and do not arch your lower back. The stretch should be mild, not painful.',
+    'Use a shorter split stance or hold a sturdy support.'
+  ],
+  'ankle-rock':[
+    'Stand in a split stance facing a wall, right foot forward and left foot behind. Keep both feet pointing forward and both heels on the floor.',
+    'Bend the right knee toward the wall over the middle toes, then move it back until straight. Repeat, then switch the front foot.',
+    'Keep the front heel down and knee tracking in line with the toes. Do not force the knee to the wall.',
+    'Stand closer to the wall or hold it for balance.'
+  ],
+  'deep-squat-hold':[
+    'Stand facing a sturdy support with feet a little wider than hips and toes turned out slightly. Hold the support with both hands.',
+    'Bend your knees and lower into a comfortable squat while keeping heels down. Stay there for the assigned time, breathing steadily, then use the support to stand.',
+    'Keep knees pointed the same direction as toes. Stop at a comfortable depth; do not pull yourself lower.',
+    'Use a higher seat or reduce the depth and duration.'
+  ],
+  'adductor-rockback':[
+    'Start on hands and knees. Extend your right leg out to the side with the foot flat and toes pointing forward; keep the left knee under your hip.',
+    'Keeping your back comfortable, slowly move your hips back toward your left heel, then return forward over your hands. Complete the assigned repetitions and switch legs.',
+    'Keep the extended foot flat and the movement gentle. Stop before discomfort at the inner thigh or knee.',
+    'Bend the extended knee slightly or shorten the backward movement.'
+  ],
+  'hamstring-sweep':[
+    'Stand tall with your right heel placed a short step in front, toes lifted. Keep the left knee soft and hands near your hips.',
+    'Push your hips back slightly and sweep both hands toward the right foot, then stand tall. Repeat, then switch legs.',
+    'Keep your back long and reach only to a comfortable point; this is a moving stretch, not a bounce.',
+    'Use a smaller reach or rest your hands on your thighs.'
+  ],
+  'shoulder-circle':[
+    'Stand tall with feet steady and arms relaxed at your sides.',
+    'Lift both shoulders gently toward your ears, roll them backward and down, then forward and up. After the assigned time, reverse the direction.',
+    'Keep the circles smooth and comfortable; do not force the shoulders or hold your breath.',
+    'Make smaller circles or move one shoulder at a time.'
+  ],
+  'wall-angel':[
+    'Stand with your back against a wall, feet a small step forward. Rest the back of your head and upper back near the wall. Bend elbows to about 90 degrees with upper arms out to the sides.',
+    'Slide your arms upward as far as comfortable while keeping them near the wall, then slide them back down to the starting position.',
+    'Keep ribs relaxed and do not arch your back to force your hands onto the wall.',
+    'Stand slightly farther from the wall or use a smaller arm path.'
+  ],
+  'scapular-circle':[
+    'Stand or sit upright with arms relaxed by your sides and neck loose.',
+    'Without bending your elbows, gently move both shoulders forward, upward, backward, and down in a smooth circle. After the assigned time, reverse direction.',
+    'Keep the circles comfortable and do not shrug hard or move through pain.',
+    'Make smaller circles or do one shoulder at a time.'
+  ],
+  'wrist-mobility':[
+    'Sit or stand with elbows bent by your sides and forearms in front. Make loose fists without squeezing.',
+    'Slowly circle both wrists in one direction, then reverse. Keep the forearms mostly still.',
+    'Use smooth, pain-free circles. Do not force the wrist to its end range.',
+    'Make smaller circles or open your hands and move one wrist at a time.'
+  ],
+  'dynamic-leg-swing':[
+    'Stand beside a wall or sturdy rail and hold it with your left hand. Keep your torso upright and stand on your left leg.',
+    'Swing your right leg forward and backward in a small, relaxed arc while keeping the standing foot planted. After the assigned time or repetitions, turn around and hold with your right hand to swing the left leg.',
+    'Keep the swing controlled and hips facing forward. Do not kick hard or lean back.',
+    'Make a smaller arc or keep the moving toes touching the floor.'
+  ],
+  'dynamic-lunge-rotation':[
+    'Stand tall with feet hip width and hands together in front of your chest. Leave enough clear space around you.',
+    'Step your right foot back and lower into a comfortable split stance. Turn your chest gently toward the front leg, return to center, then step back to standing. Alternate legs.',
+    'Keep the front foot flat and knee in line with toes. Make the turn small and avoid twisting the front knee.',
+    'Use a shorter step, stay higher, or hold a sturdy support.'
+  ],
+  'child-pose':[
+    'Kneel on the floor with knees comfortably apart and tops of feet resting down. Place hands on the floor in front.',
+    'Slowly move your hips toward your heels and reach your hands forward. Rest in the position for the assigned time, then walk your hands back and sit upright.',
+    'Keep the stretch gentle and breathe easily. Place padding under knees or stop if the position hurts.',
+    'Keep hips higher, place a pillow between hips and heels, or rest your forearms on a raised surface.'
+  ],
+  'downward-dog':[
+    'Start on hands and knees with hands slightly ahead of shoulders and fingers spread.',
+    'Tuck your toes and lift your knees, sending your hips up and back until your body forms a comfortable inverted V. Keep knees bent if needed. Hold for the assigned time, then lower knees to the floor.',
+    'Press through your hands, keep your neck relaxed, and do not force heels to the floor or lock your knees.',
+    'Keep knees bent, shorten the hold, or place hands on a sturdy raised surface.'
+  ]
+};
+const sideMovementIds=new Set(['crazy-7s','pallof-press','band-external-rotation','single-band-row','bandrow']);
+function demo(m,lv){const name=moveName(m,lv),a=movementSpecificInstructions[m.id]||movementInstructions[m.id]||generatedMovementInstructions(m),db=exerciseDatabase.get(m.id)||m,isHold=db.contraction==='isometric'||db.metric==='time'||holdVariant(name),side=sideMovementIds.has(m.id)||/side|single|alternat|unilateral|one-arm|one-leg/i.test(name)||!!db.unilateral;return `<div class="runmeta instructions"><strong>${h(name)} · How to perform</strong><ol><li><b>Set up:</b> ${h(a[0])}</li><li><b>Perform:</b> ${h(a[1])}</li></ol><p><b>Form check:</b> ${h(a[2])}</p><p><b>Counting:</b> ${isHold?'This is a timed hold or timed movement: keep the assigned position or move continuously for the full interval; do not count repetitions.':`Count one repetition after you complete the full movement and return to its start position.`}</p>${side?'<p><b>Side switching:</b> Complete the assigned repetitions or time on one side, then switch. For alternating movements, one repetition is one complete movement on each side.</p>':''}<p><b>Easier variation:</b> ${h(a[3])}</p><p><b>Effort:</b> Breathe steadily; stop if pain or form breakdown occurs.</p></div>`}
 function addExtras(){const root=$('#stage article');if(!root)return;
   if(state.mode==='pt'&&state.ptSession?.buddy){
     const cue=document.createElement('p');cue.className='runmeta';

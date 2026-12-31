@@ -59,7 +59,7 @@ async function open(state,legacyKey,setup=true,app='move-mix-v1.25.html'){
   }
   if(setup&&at('#ptStation option[value="court"]'))set('#ptStation','court');
   const version=at('meta[name="move-mix-version"]').content;
-  assert(version==='2.0.34','Version meta');
+  assert(version==='2.0.39','Version meta');
   assert(at('#appVersion').textContent==='Move Mix v'+version,'Footer version does not match the running release');
   assert(localStorage.getItem(keys[0]),'App did not initialize. Check the browser console and CSP script hash.');
 }
@@ -210,7 +210,7 @@ async function run(){
       click('#guideBack');assert(at('#ptBody').textContent.includes('Nutrition & Hydration'),'Back from the last step did not return to the prior module');
       click('#guideSkip');assert(read().guideSeen,'Skip did not save guide state');
       assert(at('#closeWhatsNew'),'New profile did not get the update overview');
-      assert(at('#ptBody').textContent.includes('2.0.34')&&at('#ptBody').textContent.includes('2.0.33')&&at('#ptBody').textContent.includes('2.0.32')&&!at('#ptBody').textContent.includes('2.0.31')&&doc.querySelectorAll('#recentUpdateList li').length===3,'Update overview must show this release and exactly the two preceding releases');
+      assert(at('#ptBody').textContent.includes('2.0.39')&&at('#ptBody').textContent.includes('2.0.38')&&at('#ptBody').textContent.includes('2.0.37')&&!at('#ptBody').textContent.includes('2.0.36')&&doc.querySelectorAll('#recentUpdateList li').length===3,'Update overview must show this release and exactly the two preceding releases');
       click('#closeWhatsNew');
       await open(undefined,undefined,false);
       assert(!at('#ptDialog').open&&read().profile==='BCL','Lost identity');
@@ -244,8 +244,8 @@ async function run(){
       assert(read().attendanceReports.length===2&&r.completion==='ended early'&&r.events.filter(e=>e.type==='exercise').length===1,'Attendance includes skipped work or duplicates');
       assert(r.assessment.hrpu===19&&r.assessment.situps===null&&r.status==='pending','Attendance score or status');
       await open();assert(read().attendanceReports[0].id===r.id,'Lost pending report');assert(doc.querySelector('#attendanceHomeOpen')&&!doc.querySelector('#attendanceHome'),'PT attendance tool missing or duplicate large card remains');click('#attendanceHomeOpen');assert(at('#ptBody').textContent.includes('pending'),'Home attendance module did not open local reports');click('#dismissPt');
-      click('#preferencesBtn');click('#feedbackFormBtn');set('#fbName','');set('#fbDescription','Synthetic layout test');click('#queueFeedback');click('#queueFeedback');
-      assert(read().feedbackReports.length===1&&read().feedbackReports[0].name===''&&!('assessment' in read().feedbackReports[0]),'Feedback duplication or data leakage');
+      click('#preferencesBtn');click('#feedbackFormBtn');set('#fbDescription','Synthetic layout test','input');win.open=()=>({});click('#continueFeedback');click('#continueFeedback');
+      assert(read().feedbackReports.length===1&&read().feedbackReports[0].name==='Example Cadet'&&read().feedbackReports[0].status==='pending'&&!('assessment' in read().feedbackReports[0]),'Feedback duplication, saved name, pending status, or data leakage');
       click('#dismissPt');click('#winterHomeOpen');assert(at('#ptBody').textContent.includes('Cardiovascular endurance')&&at('#ptBody').textContent.includes('January 12, 2027'),'Home challenge module is missing benchmark or corrected deadline');assert(read().winter.sessions.length===1,'Completed work was not logged automatically for Move Mix');click('#dismissPt');click('#winterBtn');assert(at('#ptBody').textContent.includes('Upper-body endurance'),'Preferences challenge shortcut missing');
     });
     await test('Microsoft Forms attendance prefill, opt-in, Mountain date, and individual fallback',async()=>{
@@ -279,6 +279,31 @@ async function run(){
       click('#preferencesBtn');click('#attendanceList');click('[data-report="att-solo"]');openedUrl='';win.open=(url)=>{openedUrl=url;return {};};click('#ptBody #submitAttendance');
       const individual=new URL(openedUrl).searchParams;
       assert(individual.get(ids.name)==='Solo Cadet'&&individual.get(ids.hrpu)===''&&individual.get(ids.situps)==='0'&&individual.get(ids.buddyName)===''&&individual.get(ids.buddyHrpu)===''&&individual.get(ids.buddySitups)==='','Individual blank buddy support or zero/missing score distinction');
+    });
+    await test('Feedback Microsoft Forms prefill encodes saved names and multiline special characters',async()=>{
+      const name="Riley O'Neil-Smith Cadet";
+      const description='Line one: 50% & value=alpha+beta?\nLine two: “quoted” #tag / café 🏃';
+      await open({cadetName:name,profile:'BC',feedbackReports:[]});
+      click('#preferencesBtn');click('#feedbackFormBtn');
+      assert(at('#ptBody').textContent.includes('name, today’s date')&&at('#ptBody').textContent.includes('does not confirm submission'),'Disclosure does not explain the fields or receipt limit');
+      let openedUrl='';win.open=(url)=>{openedUrl=url;return {};};click('#continueFeedback');
+      assert(!openedUrl&&read().feedbackReports.length===0&&at('#reportStatus').textContent.includes('Enter a feedback description'),'Empty feedback was accepted or launched');
+      set('#fbDescription',description,'input');
+      assert(read().feedbackDraft?.description===description,'Input draft was not saved locally');
+      click('#dismissPt');click('#preferencesBtn');click('#feedbackFormBtn');
+      assert(at('#fbDescription').value===description,'Draft did not survive closing and reopening the dialog');
+      click('#continueFeedback');
+      assert(openedUrl.startsWith('https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=m278xvtRqEi3eZ7lZLQEE38IFtdwTfJCnhi4PtK7Lu5UN1M2WDFEMzNJSVo0UjFZSDNZU1FXTTRENi4u'),'Continue did not open the requested form');
+      const params=new URL(openedUrl).searchParams;
+      const fields={name:'r6fb02b68f848410f95af9d72b25999dc',date:'r71bc4206f92e4e7692b9f548c8763236',version:'r286ae6b2b8c14c2091ee3012b5018953',description:'rc5314c47f2aa4d2bb917d07cd5952c21'};
+      assert(params.get(fields.name)===name,'Name field lost spaces, apostrophe, or hyphen');
+      assert(/^"\d{4}-\d{2}-\d{2}"$/.test(params.get(fields.date)||''),'Date field was not JSON-quoted YYYY-MM-DD');
+      assert(params.get(fields.version)===at('meta[name="move-mix-version"]').content&&params.get(fields.version)===read().feedbackReports[0].version,'Version did not come from the running app');
+      assert(Object.values(fields).every(field=>params.has(field))&&Object.keys(fields).length===4,'Not all four approved fields were added to the Forms URL');
+      assert(params.get(fields.description)===description,'Multiline feedback or special characters changed after URL encoding');
+      assert(read().feedbackReports.length===1&&read().feedbackReports[0].status==='pending','Opening Forms marked the report submitted or lost its local copy');
+      click('#newFeedback');set('#fbDescription','Second independent report','input');click('#continueFeedback');
+      assert(read().feedbackReports.length===2&&read().feedbackReports.every(report=>report.status==='pending'),'A second feedback report was not saved independently');
     });
     await test('Winter tracker saves dated entries and embeds selected evidence locally',async()=>{
       await open(null);click('#winterHomeOpen');
@@ -818,6 +843,36 @@ async function run(){
       const oldPlan={version:1,objective:'growth',method:'classic',equipmentMode:'bodyweight',items:[{id:'pushups',level:1,reps:8,seconds:35,rest:60,set:1,variation:'Classic sets'}],index:0,completed:0,sinceRun:0,runEvery:99};await open({mode:'home',stage:'move',current:{id:'pushups'},homePlan:oldPlan,sessionStarted:now-1000,moveEnd:now+35000});assert(read().homePlan?.objective==='strength'&&read().stage==='move','Update did not preserve and map an active legacy Home plan');
       await open({mode:'home',homeRun:'no',trainingObjective:'strength',trainingMethod:'classic'});click('#startBtn');await finishHomeWarmup();click('#startNow');const neverId=read().current.id;click('#neverAgain');assert(read().homeNeverAgain.includes(neverId)&&at('#neverAgain').disabled,'Never again did not save a local home exclusion');click('#endWorkout');await open();click('#startBtn');assert(read().homePlan&&!read().homePlan.items.some(item=>item.id===neverId),'Never again movement returned to a later home plan');
     });
+    await test('Assisted single-leg squat and Cossack Squat explain switching and side-to-side form',async()=>{
+      await open(runningStage('RB',{current:{id:'assisted-single-squat'}}));
+      const assisted=at('#stage .instructions').textContent;
+      assert(assisted.includes('switch legs for the other half'),'Assisted single-leg squat omitted the halfway leg switch');
+      await open(runningStage('RB',{current:{id:'cossack-squat'}}));
+      const cossack=at('#stage .instructions').textContent;
+      assert(cossack.includes('bend your right knee')&&cossack.includes('bend your left knee')&&cossack.includes('Alternate sides'),'Cossack Squat did not explain the alternating side sequence');
+    });
+    await test('Alternating Superman explains the opposite arm and leg sequence',async()=>{
+      await open(runningStage('RB',{current:{id:'alternating-superman'}}));
+      const instructions=at('#stage .instructions').textContent;
+      assert(instructions.includes('left arm and right leg')&&instructions.includes('right arm and left leg')&&instructions.includes('switching sides one pair at a time'),'Alternating Superman instructions do not explain both pairings and the switch');
+    });
+    await test('Standard Home movement rest is 15 seconds',async()=>{
+      await open({mode:'home',homeRun:'no',trainingObjective:'balanced',trainingMethod:'classic',homeEquipmentMode:'bodyweight'});
+      click('#startBtn');
+      const rests=read().homePlan.items.map(item=>item.rest);
+      assert(rests.length>0&&rests.every(seconds=>seconds===15),'Standard balanced Home plan did not use 15-second movement rests');
+    });
+    await test('Exercise instructions explain Crazy 7s, static holds, and equipment setup',async()=>{
+      await open();click('#exerciseLibraryBtn');
+      const cardFor=name=>[...doc.querySelectorAll('#bankCards .exercise')].find(card=>card.textContent.includes(name));
+      let card=cardFor('Crazy 7s');let instructions=card.querySelector('.instructions').textContent;
+      assert(instructions.includes('left armpit')&&instructions.includes('lift your hips')&&instructions.includes('right knee')&&instructions.includes('Side switching'),'Crazy 7s omitted its described sequence or side switch');
+      card=cardFor('Copenhagen planks');instructions=card.querySelector('.instructions').textContent;
+      assert(instructions.includes('inner thigh')&&instructions.includes('timed hold')&&instructions.includes('Easier variation'),`Copenhagen plank did not distinguish its hold and supported setup: ${instructions}`);
+      card=cardFor('Negative pull-ups');instructions=card.querySelector('.instructions').textContent;
+      assert(instructions.includes('stable step')&&instructions.includes('lower your body slowly'),'Negative pull-up omitted its step-assisted starting position or lowering action');
+      click('#closeModal');
+    });
     await test('Home equipment selector is conditional and required in equipment mode',async()=>{
       await open({mode:'home',homeRun:'no',trainingObjective:'strength',trainingMethod:'classic',homeEquipmentMode:'bodyweight',gear:[]});
       assert(at('#gearChoices').hidden,'Equipment list appeared for an equipment-free Home workout');
@@ -994,7 +1049,7 @@ async function run(){
       click('#backToHome');
       assert(at('#session').hidden&&!at('#modeSetup').hidden&&!at('#startBtn').disabled,'Back to home did not return to workout setup');
       assert(read().completedHome&&read().calendar.length===1&&read().performanceLog.some(row=>row.reps===18),'Back to home did not preserve the completed workout');
-      assert(at('#appVersion').textContent==='Move Mix v2.0.34','The version was missing after returning home');
+      assert(at('#appVersion').textContent==='Move Mix v2.0.39','The version was missing after returning home');
     });
     await test('Failed finisher saves preserve results for backup and retry',async()=>{
       await open(runningStage('RB',{mode:'home',stage:'finisher',finisher:true}));

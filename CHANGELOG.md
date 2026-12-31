@@ -1,3 +1,33 @@
+## 2.0.39 · Development candidate
+
+- Integrated feedback drafts with the requested Microsoft Forms endpoint. The form URL contains only the saved name, browser-local YYYY-MM-DD date, running app version, and feedback description; the date value is JSON-quoted before URL encoding.
+- Save feedback drafts locally while typing, retain multiple reports, require a nonempty description, and state clearly that Move Mix cannot verify Forms submission.
+- Verification: `python3 tests/run_browser.py` passed all 66 browser scenarios; 177 same-origin manifest requests carried no query data, cookies, or referrers. Coverage includes required-description validation, spaces, apostrophes, hyphens, multiline and special-character feedback, local draft recovery, actual running version, and multiple reports. The form host was inaccessible to the web inspection tool, so actual rendering inside Microsoft Forms could not be independently observed.
+
+## 2.0.38 · Development candidate
+
+- Added movement-specific instructions for Crazy 7s, scapular push-ups, hanging knee and leg raises, negative pull-ups, Copenhagen planks, Pallof presses, resistance-band exercises, and mobility drills.
+- Added explicit counting guidance that distinguishes timed holds and timed movement from repetition work, plus side-switch cues for unilateral and alternating movements.
+- Preserved workout generation and saved-data keys.
+- Verification: `python3 tests/run_browser.py` passed all 65 browser scenarios; 176 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+- The full inventory and per-movement status are in `EXERCISE_AUDIT.md`. Shared/generated instructions remain for entries listed there; those are still outstanding before the requested comprehensive rewrite is complete.
+
+## 2.0.37 · Development candidate
+
+- Clarified Assisted Single-Leg Squats with an explicit switch after half the assigned repetitions or time.
+- Rewrote Cossack Squat instructions to describe the wide stance and alternating bent-knee sides.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 64 browser scenarios; 175 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
+## 2.0.36 · Development candidate
+
+- Clarified Alternating Superman instructions with the opposite arm and leg pairings, the order to switch sides, and a small-range form cue.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 63 browser scenarios; 173 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
+## 2.0.35 · Development candidate
+
+- Set the standard rest between regular Home movements to 15 seconds. Strength, mobility, EMOM, and explosive rest timings keep their objective-specific values.
+- Updated the app version and CSP hash. Verification: `python3 tests/run_browser.py` passed all 62 browser scenarios; 172 same-origin manifest requests carried no query data, cookies, or referrers. Physical iOS Safari, Android Chrome, and on-site checks remain pending.
+
 ## 2.0.34 · Development candidate
 
 - Made the footer version a manual update check that bypasses the automatic check cooldown and reports whether an update is available or the app is current.
